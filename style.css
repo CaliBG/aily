@@ -142,6 +142,9 @@ h1{animation-delay:.07s}.subtitle,.bottom{animation-delay:.15s}.phones{animation
 .platform>p,.platform>details{margin-left:52px}
 .platform summary{width:fit-content;cursor:pointer;list-style:none;font-size:13px;font-weight:500;color:#b6caff;display:flex;align-items:center;gap:7px}
 .platform summary::-webkit-details-marker{display:none}
+.store-help img{margin:12px 0 16px;border-radius:10px;max-width:100%;height:auto}
+.store-help .phone-label,#ios.current .store-help :is(.scan-label,img){display:none}
+#ios.current .store-help .phone-label{display:inline}
 .platform summary:after{content:"";width:6px;height:6px;margin:0 4px 3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .24s}
 .platform details[open] summary:after{transform:translateY(3px) rotate(225deg)}
 .platform details p{margin:12px 0 0}
