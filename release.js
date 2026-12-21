@@ -1,1 +1,1 @@
-window.ailyPackage={"file":"AILY-3.0-17-arm64.apk","sha256":"b3bc4554295a7648fa37876b25effb0355a9173ebcefddf3b3789c9ca0822198","size":6501078}
+window.ailyPackage={"file":"AILY-4.1.2-20-android-arm64.apk","sha256":"0520817cba070d50cbb84c56067d3f6c5ef858758ab4de50bfc790d91dd0f23a","size":6501074}

@@ -1,40 +1,36 @@
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const tabs = [...document.querySelectorAll('.tabs button')]
-function select(id,focus=false) {
-  for(const tab of tabs){
-    const active = tab.getAttribute('aria-controls') === id
-    tab.setAttribute('aria-selected',active)
-    tab.tabIndex = active ? 0 : -1
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active
-    if (active && focus) tab.focus({preventScroll:true})
+// Every download remains reachable when platform hints are absent or JavaScript is disabled.
+const ua = navigator.userAgent
+const os = navigator.userAgentData?.platform || navigator.platform || ''
+const platform = /android|harmony/i.test(ua) ? 'android'
+  : /iPhone|iPod|iPad/i.test(ua) || (/Mac/i.test(os) && navigator.maxTouchPoints > 1) ? 'ios'
+  : /^Win/i.test(os) ? 'windows'
+  : /^Mac/i.test(os) ? 'mac' : null
+if (platform) {
+  const entry = document.getElementById(platform)
+  const primary = q('[data-primary]')
+  const secondary = q('[data-secondary]')
+  entry.classList.add('current')
+  if (platform === 'ios' || platform === 'android') {
+    const other = document.getElementById(platform === 'ios' ? 'android' : 'ios')
+    entry.parentNode.prepend(entry, other)
   }
+  primary.setAttribute('href', '#' + platform)
+  primary.querySelector('span').textContent = '获取 ' + entry.querySelector('h3').textContent + ' 版'
+  primary.querySelector('use').setAttribute('href', entry.querySelector('use').getAttribute('href'))
+  secondary.setAttribute('href', '#download')
+  secondary.textContent = '所有平台'
+  if (platform === 'windows') q('.desktop-preview img').src = 'assets/desktop-win-412.png'
 }
-tabs.forEach((tab,i)=>{
-  tab.addEventListener('click',()=>select(tab.getAttribute('aria-controls')))
-  tab.addEventListener('keydown', e=>{
-    const n = {ArrowLeft:(i+2)%3, ArrowRight:(i+1)%3, Home:0, End:2}[e.key]
-    if(n!=null){e.preventDefault();select(tabs[n].getAttribute('aria-controls'),true)}
-  })
-})
-const platform = /harmony|huawei|openharmony/i.test(navigator.userAgent) ? 'harmony' : /android/i.test(navigator.userAgent) ? 'android' : 'ios'
-select(platform)
-q('[data-select]').onclick=()=>select(platform==='harmony' ? 'harmony' : 'android')
-document.querySelectorAll('.package').forEach(el=>{
-  const r=window.ailyPackage
-  if(!r || !/^[0-9a-f]{64}$/.test(r.sha256)) {el.textContent="安装包准备中";return}
-  const a=document.createElement('a')
-  a.className='cta main';a.href='downloads/'+r.file;a.download=r.file
-  a.textContent='下载 APK · '+(r.size/1048576).toFixed(1)+' MB'
-  const details=document.createElement('details')
-  const summary=document.createElement('summary')
-  summary.textContent='安装说明与 SHA-256 校验'
-  const p=document.createElement('p')
-  p.textContent='下载后在系统文件管理器中打开，按提示安装。打开 AILY，从侧边栏进入设置，填写内测码。'
-  const code=document.createElement('code')
-  code.textContent=r.sha256
-  details.append(summary,p,code);el.append(a,details)
-})
+function revealCompatibility() {
+  if (location.hash !== '#harmony') return
+  q('#android details').open = true
+  q('#harmony').scrollIntoView({block:'center'})
+}
+revealCompatibility()
+window.addEventListener('hashchange', revealCompatibility)
+
 const movie=q('video'), button=q('#watch')
 function setPlay(playing){
   q('#watch span').textContent=playing?'暂停播放':movie.ended?'重新播放':movie.currentTime?'继续播放':'播放对话'
