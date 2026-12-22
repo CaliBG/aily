@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>隐私说明 · AILY</title><link rel="stylesheet" href="style.css?v=412"><link rel="icon" href="assets/favicon.png">
-<style>main{max-width:780px;padding:64px 24px 100px;margin:auto}a{text-decoration:underline;text-underline-offset:5px}h2{font-size:52px;margin:48px 0}h3{margin:42px 0 12px;font-size:24px}p{color:#c7ccda;line-height:1.9;margin-bottom:22px}</style></head>
-<body><main><a href="./index.html">返回 AILY</a>
-<h2>隐私说明</h2><p>此页说明 AILY 官网、Windows 版、Mac 版和 Android 内测版的数据使用方式。兼容 APK 的鸿蒙设备使用同一安装包。iPhone 版请查看 <a href="https://calibg.github.io/aily-legal/privacy.html">iOS 隐私政策</a>。</p>
-<h3>官网与下载</h3><p>官网展示的是预设对话和演示录屏。网页不要求填写 API 密钥或邀请码，也没有接入广告或行为分析脚本。访问页面和下载文件需向 GitHub Pages、GitHub Releases 或 App Store 发出网络请求。</p>
-<h3>Windows 和 Mac 版</h3><p>对话、模型和设置保存在当前电脑上。API 密钥通过系统提供的加密服务保存。使用本地模型时，推理在电脑上完成。下载模型时，应用会连接相应的文件托管服务。</p>
+<title>隐私说明 · AILY</title><link rel="stylesheet" href="style.css?v=1222g"><link rel="icon" href="assets/favicon.png">
+</head>
+<body class="legal"><main><a class="back-link" href="./index.html">← 返回 AILY</a>
+<h1>隐私说明</h1><p>此页说明 AILY 官网、Windows 版、Mac 版和 Android 内测版的数据使用方式。兼容 APK 的鸿蒙设备使用同一安装包。iPhone 版请查看 <a href="https://calibg.github.io/aily-legal/privacy.html">iOS 隐私政策</a>。</p>
+<h2>官网与下载</h2><p>官网展示的是预设对话和演示录屏。网页不要求填写 API 密钥或邀请码，也没有接入广告或行为分析脚本。访问页面和下载文件需向 GitHub Pages、GitHub Releases 或 App Store 发出网络请求。</p>
+<h2>Windows 和 Mac 版</h2><p>对话、模型和设置保存在当前电脑上。API 密钥通过系统提供的加密服务保存。使用本地模型时，推理在电脑上完成。下载模型时，应用会连接相应的文件托管服务。</p>
 <p>使用云端模型发送消息或重新生成回复时，所选 API 服务商会收到必要的上下文，其中可能包括在本地模型下输入的内容。使用支持图片的云端模型时，附加的图片也可能发送到相应接口。如需隔离本地内容，请新建对话。</p>
 <p>使用桌面听写时，应用在获得麦克风权限后录音，在本机使用 Whisper 转成草稿。发送前可以编辑或清空草稿。</p>
-<h3>Android 版的对话与附件</h3><p>聊天记录和选中的图片存储在应用私有目录。文本附件会读入草稿。可以在侧边栏删除对话。清除应用数据或卸载会移除本机记录、配置及已导入的模型，请先保存重要内容。</p>
-<h3>Android 版的本地模型</h3><p>使用 GGUF 模型生成文字时，推理在手机上进行。下载模型会连接你选定的下载站。请先了解模型的许可条款和文件大小。</p>
-<h3>Android 版的云端与切换模型</h3><p>发送消息或重新生成回复时，配置的接口将收到必要的对话历史、系统提示词和相关图片。包括同一对话中此前在本地输入的内容。想隔离这些内容时，请先新建对话。API 密钥使用 Android 密钥库中的密钥加密保存，并在请求时用于相应接口的身份验证。请只使用你信任的服务商和接口地址。局域网 Ollama 的 HTTP 连接没有传输加密。</p>
-<h3>Android 版的语音和相机</h3><p>听写时需要麦克风权限，识别和朗读使用系统服务，可能由设备上的服务商联网处理。点对号后，识别出的文字会直接发往当前模型。拍照时将打开系统相机。手动分享的内容由你选择的应用接收。</p>
-<h3>Android 版的内测与反馈</h3><p>内测邀请码在本机验证。内测不包含第三方 API 用量。遇到问题可联系 <a href="https://calibg.github.io/aily-legal/">AILY 技术支持</a>。请勿在反馈中附上密钥或私人对话。</p></main></body></html>
+<h2>Android 版的对话与附件</h2><p>聊天记录和选中的图片存储在应用私有目录。文本附件会读入草稿。可以在侧边栏删除对话。清除应用数据或卸载会移除本机记录、配置及已导入的模型，请先保存重要内容。</p>
+<h2>Android 版的本地模型</h2><p>使用 GGUF 模型生成文字时，推理在手机上进行。下载模型会连接你选定的下载站。请先了解模型的许可条款和文件大小。</p>
+<h2>Android 版的云端与切换模型</h2><p>发送消息或重新生成回复时，配置的接口将收到必要的对话历史、系统提示词和相关图片。包括同一对话中此前在本地输入的内容。想隔离这些内容时，请先新建对话。API 密钥使用 Android 密钥库中的密钥加密保存，并在请求时用于相应接口的身份验证。请只使用你信任的服务商和接口地址。局域网 Ollama 的 HTTP 连接没有传输加密。</p>
+<h2>Android 版的语音和相机</h2><p>听写时需要麦克风权限，识别和朗读使用系统服务，可能由设备上的服务商联网处理。点对号后，识别出的文字会直接发往当前模型。拍照时将打开系统相机。手动分享的内容由你选择的应用接收。</p>
+<h2>Android 版的内测与反馈</h2><p>内测邀请码在本机验证。内测不包含第三方 API 用量。遇到问题可联系 <a href="https://calibg.github.io/aily-legal/">AILY 技术支持</a>。请勿在反馈中附上密钥或私人对话。</p></main></body></html>

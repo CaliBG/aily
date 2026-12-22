@@ -10,18 +10,20 @@ const platform = /android|harmony/i.test(ua) ? 'android'
 if (platform) {
   const entry = document.getElementById(platform)
   const primary = q('[data-primary]')
-  const secondary = q('[data-secondary]')
   entry.classList.add('current')
   if (platform === 'ios' || platform === 'android') {
     const other = document.getElementById(platform === 'ios' ? 'android' : 'ios')
     entry.parentNode.prepend(entry, other)
   }
   primary.setAttribute('href', '#' + platform)
-  primary.querySelector('span').textContent = '获取 ' + entry.querySelector('h3').textContent + ' 版'
+  primary.querySelector('span').textContent = '下载 ' + entry.querySelector('h3').textContent + ' 版'
   primary.querySelector('use').setAttribute('href', entry.querySelector('use').getAttribute('href'))
-  secondary.setAttribute('href', '#download')
-  secondary.textContent = '所有平台'
+  if (platform === 'mac') entry.parentNode.prepend(entry)
   if (platform === 'windows') q('.desktop-preview img').src = 'assets/desktop-win-412.png'
+} else {
+  const secondary=q('[data-secondary]')
+  secondary.setAttribute('href','#experience')
+  secondary.querySelector('span').textContent='观看演示'
 }
 function revealCompatibility() {
   if (location.hash !== '#harmony') return
@@ -31,91 +33,167 @@ function revealCompatibility() {
 revealCompatibility()
 window.addEventListener('hashchange', revealCompatibility)
 
-const movie=q('video'), button=q('#watch')
+const mast=q('.masthead'), menu=q('.menu'), links=[...document.querySelectorAll('#navigation a')]
+const phoneLayout=matchMedia('(max-width:700px)')
+function toggleMenu(open) {
+  mast.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  menu.setAttribute('aria-label',open?'关闭导航':'打开导航')
+}
+menu.onclick=event=>{
+  const open=!mast.classList.contains('open')
+  toggleMenu(open)
+  if(open&&event.detail===0)links[0].focus()
+}
+mast.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)})
+document.addEventListener('click',e=>{if(!mast.contains(e.target))toggleMenu(false)})
+document.addEventListener('focusin',e=>{if(!mast.contains(e.target))toggleMenu(false)})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&mast.classList.contains('open')){toggleMenu(false);menu.focus()}
+})
+phoneLayout.addEventListener('change',()=>toggleMenu(false))
+const sections=links.map(a=>document.getElementById(a.hash.slice(1)))
+let scrollFrame
+function updateNavigation(){
+  scrollFrame=0
+  mast.classList.toggle('scrolled',scrollY>16)
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+  const idx=bottom?sections.length-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
+  links.forEach((a,i)=>{
+    if(i===idx)a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+}
+function updateOnFrame(){if(!scrollFrame) scrollFrame=requestAnimationFrame(updateNavigation)}
+addEventListener('scroll',updateOnFrame,{passive:true})
+addEventListener('resize',updateOnFrame)
+updateNavigation()
+
+// Projected from the same curve as the glass. Keep all text and downloads usable during the drawing.
+const sculpture=q('.sculpture'), object=q('.object'), crystal=q('.object img')
+function draw(){
+  if(reduced.matches||document.hidden)return
+  object.classList.remove('drawing')
+  void object.offsetWidth
+  object.classList.add('drawing')
+}
+function configureMotion(){
+  object.classList.remove('drawing')
+  sculpture.disabled=reduced.matches
+  if(reduced.matches)sculpture.removeAttribute('title')
+  else sculpture.title='重播标志动画'
+}
+configureMotion()
+reduced.addEventListener('change',configureMotion)
+sculpture.addEventListener('click',draw)
+object.addEventListener('animationend',e=>{if(e.animationName==='form')object.classList.remove('drawing')})
+if(!location.hash && !reduced.matches && performance.getEntriesByType('navigation')[0]?.type!=='back_forward') {
+  // Never hide an already painted logo while waiting for the first frame.
+  if(crystal.complete||performance.now()<1100)draw()
+}
+sculpture.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||reduced.matches)return
+  const box=sculpture.getBoundingClientRect()
+  object.style.setProperty('--dx',((e.clientX-box.left)/box.width-.5)*28+'px')
+  object.style.setProperty('--dy',((e.clientY-box.top)/box.height-.5)*22+'px')
+})
+sculpture.addEventListener('pointerleave',()=>{object.style.removeProperty('--dx');object.style.removeProperty('--dy')})
+
+const previews={
+  context:['start.png','安卓端新对话','桌面与手机端界面预览'],
+  local:['local.png','本地推理的统计面板','安卓端 · 本地推理'],
+  cloud:['ios-cloud.png','iPhone 上选择云端模型后的对话界面','iPhone · 云端模型'],
+  controls:['controls.png','温度、上下文与采样参数','iPhone · 本地模型设置']
+}
+const tools=[...document.querySelectorAll('.tools article')]
+const showcase=q('.showcase'), featureImage=q('.small-device img')
+function showFeature(name,focusPreview=false){
+  const [src,alt,label]=previews[name]
+  showcase.dataset.show=name
+  featureImage.alt=alt
+  if(featureImage.getAttribute('src')!=='assets/'+src)featureImage.src='assets/'+src
+  q('.preview-label').textContent=label
+  for(const tool of tools){
+    const active=tool.dataset.view===name, text=tool.querySelector('div')
+    tool.querySelector('button').setAttribute('aria-expanded',String(active))
+    text.hidden=!active
+    text.classList.toggle('active-description',active)
+  }
+  if(focusPreview&&phoneLayout.matches&&showcase.getBoundingClientRect().bottom<innerHeight*.23){
+    showcase.scrollIntoView({block:'start'})
+  }
+}
+tools.forEach(t=>{
+  const button=t.querySelector('button')
+  button.onclick=()=>{
+    if(button.getAttribute('aria-expanded')==='true'){
+      button.setAttribute('aria-expanded','false')
+      t.querySelector('div').hidden=true
+    }else showFeature(t.dataset.view,true)
+  }
+})
+showFeature('context')
+
+// Both clips are first-party recordings. Only play when the visitor asks.
+const movie=q('#movie'), button=q('#watch'), note=q('#note')
+const demos=[...document.querySelectorAll('.demo-select button')]
+const clips=[
+  {file:'demo.mp4',poster:'reply.png',title:'从一句英文，<br>写到一片海。',
+   description:'让 AILY 先写一句关于海的英文，再沿用这句话，展开成一段中文散文。',
+   note:'iOS 模拟器录屏 · 预设回复演示',label:'AILY 对话逐字渐显演示'},
+  {file:'local.mp4',poster:'local.png',title:'让手机，<br>自己来回答。',
+   description:'让本地模型重新回答同一个问题。输入框上方的统计面板，会显示生成速度、词元数量和内存占用。',
+   note:'安卓模拟器录屏 · SmolVLM 256M 本地推理',label:'安卓本地模型重新生成回复'}
+]
 function setPlay(playing){
   q('#watch span').textContent=playing?'暂停播放':movie.ended?'重新播放':movie.currentTime?'继续播放':'播放对话'
   q('#watch i').classList.toggle('pause',playing)
 }
+function clock(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
+function updateTime(){
+  q('.time').textContent=Number.isFinite(movie.duration)?clock(movie.currentTime)+' / '+clock(movie.duration):''
+}
+movie.addEventListener('loadedmetadata',updateTime)
+movie.addEventListener('timeupdate',updateTime)
 movie.addEventListener('pause',()=>setPlay(false))
 movie.addEventListener('ended',()=>setPlay(false))
 movie.addEventListener('playing',()=>setPlay(true))
 button.onclick=async()=>{
-  if(movie.paused){
-    try{
-      if(movie.ended) movie.currentTime=0
-      await movie.play()
-      if(innerWidth<=740) movie.scrollIntoView({block:'center'})
-    }catch{q('#note').innerHTML='<a href="assets/demo.mp4">打开 MP4 录屏</a>'}
-  }else movie.pause()
-}
-if ('IntersectionObserver' in window){
-  const view=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
-    if(target===movie && !isIntersecting) movie.pause()
-    else if(isIntersecting){target.classList.add('visible');view.unobserve(target)}
-  }),{rootMargin:'0px 0px 5% 0px'})
-  document.querySelectorAll('.in,video').forEach(el=>view.observe(el))
-  document.documentElement.classList.add('js')
-}
-const paragraph=q('.explainer')
-const original=paragraph.textContent
-paragraph.setAttribute('aria-label',original)
-paragraph.replaceChildren(...[...original].map(ch=>{
-  const s=document.createElement('span');s.textContent=ch;s.setAttribute('aria-hidden','true');return s
-}))
-let pending=false
-function redraw(){
-  pending=false
-  const y=paragraph.getBoundingClientRect().top
-  const t=reduced.matches?1.1:(innerHeight*.91-y)/(innerHeight*.48)
-  Array.from(paragraph.children).forEach((el,i)=>el.style.opacity=Math.min(1,Math.max(.43,.45+6*(t-i/original.length))))
-}
-function onScroll(){if(!pending){pending=true;requestAnimationFrame(redraw)}}
-addEventListener('scroll',onScroll,{passive:true});redraw()
-const hero=q('.hero'), phones=q('.phones')
-hero.addEventListener('pointermove', e=>{
-  if(reduced.matches||e.pointerType!=='mouse')return
-  const box=hero.getBoundingClientRect()
-  phones.style.transform='translate3d('+((e.clientX/box.width-.5)*28)+'px,'+(((e.clientY-box.top)/box.height-.5)*12)+'px,0)'
-})
-hero.addEventListener('pointerleave',()=>phones.style.transform='')
-// The two traces share the same envelope. Each strand is interpolated
-// across both curves so they read as a single woven voice waveform.
-const canvas=q('#wave'),ctx=canvas.getContext('2d')
-function paint(){
-  const w=canvas.clientWidth, h=canvas.clientHeight
-  if(!w||!h)return
-  const scale=Math.min(2,devicePixelRatio)
-  canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale)
-  const gradient=ctx.createLinearGradient(0,0,w,0)
-  for(const [p,c] of [[0,'#2467ff'],[.15,'#558eff'],[.38,'#4476ff'],[.58,'#5064ff'],[.8,'#7755fa'],[1,'#4470ff']])gradient.addColorStop(p,c)
-  ctx.strokeStyle=gradient;ctx.globalCompositeOperation='lighter'
-  for(let l=0;l<=68;l++){
-    const s=l/68
-    ctx.beginPath()
-    for(let i=0;i<=340;i++){
-      const x=i/340
-      const y= .53 + Math.sin(x*10.6-.85)*.12 + Math.sin(x*15.9+.9+s*.9)*.055 +
-      ((s-.5)*.49)*Math.sin(x*12.9+1.25) + .025*Math.sin(s*3.4+x*10)
-      ctx.lineTo(x*w,y*h)
-    }
-    ctx.globalAlpha=.11+.37*Math.pow(Math.abs(2*s-1),6)
-    ctx.lineWidth=.78;ctx.stroke()
+  if(!movie.paused){movie.pause();return}
+  try{
+    if(movie.ended)movie.currentTime=0
+    const started=movie.play()
+    if(phoneLayout.matches)movie.scrollIntoView({block:'center'})
+    await started
+  }catch(error){
+    if(error.name==='AbortError')return
+    const fallback=document.createElement('a')
+    fallback.href=movie.getAttribute('src')
+    fallback.textContent='打开 MP4 录屏'
+    note.replaceChildren(fallback)
   }
 }
-paint()
-addEventListener('resize',()=>{paint();onScroll()})
-reduced.addEventListener('change',redraw)
-const demos=[...document.querySelectorAll('.demo-select button')]
+movie.onclick=()=>button.click()
 demos.forEach((control,i)=>control.onclick=()=>{
   if(control.getAttribute('aria-pressed')==='true')return
+  const clip=clips[i]
   demos.forEach(b=>b.setAttribute('aria-pressed',String(control===b)))
   movie.pause()
   movie.parentNode.classList.toggle('droid',!!i)
-  q('.demo h2').innerHTML=i?'模型在手机里，<br>答案在眼前。':'一句话，<br>写成一段海风。'
-  q('.description').textContent=i?'用本地模型重新回答一个问题。生成速度、词元数量和内存占用，都在输入框上方。':'先写一句英文，再用它写一段中文散文。看文字如何逐渐浮现。'
-  q('#note').textContent=i?'安卓模拟器录屏 · SmolVLM 256M 本地推理':'iOS 模拟器录屏 · 预设回复演示'
-  movie.src=i?'assets/local.mp4':'assets/demo.mp4'
-  movie.poster=i?'assets/local.png':'assets/reply.png'
-  movie.setAttribute('aria-label',i?'安卓本地模型重新生成回复':'AILY 对话逐字渐显演示')
-  movie.load();setPlay(false)
+  q('#demo-title').innerHTML=clip.title
+  q('.description').textContent=clip.description
+  note.textContent=clip.note
+  movie.poster='assets/'+clip.poster
+  movie.src='assets/'+clip.file
+  movie.setAttribute('aria-label',clip.label)
+  movie.load()
+  setPlay(false)
+  updateTime()
 })
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+    if(entry.intersectionRatio<.08)movie.pause()
+  },{rootMargin:'-64px 0px 0px',threshold:[0,.08]}).observe(movie)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()})
+document.documentElement.classList.add('js')
