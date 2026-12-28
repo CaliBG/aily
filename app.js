@@ -1,5 +1,6 @@
 const english = document.documentElement.lang === 'en'
 const mediaVersion = '?v=boarding36'
+const filmVersion = '?v=trip24'
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -236,8 +237,8 @@ if (typeof reel.showModal === 'function') {
     const cut = matchMedia('(max-aspect-ratio:4/5)').matches ? 'v' : 'h'
     const film = 'assets/launch/film-' + (english ? 'en' : 'zh') + cut
     reel.classList.toggle('portrait', cut === 'v')
-    spot.poster = film + '.jpg' + mediaVersion
-    spot.src = film + '.mp4' + mediaVersion
+    spot.poster = film + '.jpg' + filmVersion
+    spot.src = film + '.mp4' + filmVersion
     alternative.href = spot.src
     alternative.hidden = true
     reel.showModal()
