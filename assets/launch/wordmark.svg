@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3119 646"><defs><symbol id="i-aily" viewBox="35 35 954 901">
+  <path id="ribbon" d="M268 383C296 368 321 362 353 351C360 267 407 147 512 143C621 147 674 279 671 377C673 499 621 617 535 708C557 727 578 743 605 758C699 650 755 526 756 377C755 224 673 65 512 58C347 66 267 231 268 383Z"/>
+  <use href="#ribbon" transform="rotate(120 512 557)"/><use href="#ribbon" transform="rotate(240 512 557)"/>
+</symbol>
+</defs><defs><linearGradient id="ice" x1=".14" y1=".03" x2=".84" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e2edff"/><stop offset="1" stop-color="#9fc1ff"/></linearGradient></defs>
+        <use href="#i-aily" x="0" y="-7" width="707" height="668" fill="url(#ice)"/>
+        <path fill="url(#ice)" d="M821 644 1069 0H1320L1568 644H1316L1270 524H1119L1073 644ZM1145 359H1243L1194 236ZM1606 644V0H1848V644ZM1906 644V0H2148V460H2411V644ZM2642 644V410L2409 0H2661L2763 205L2865 0H3117L2884 410V644Z"/>
+      </svg>

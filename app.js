@@ -1,3 +1,5 @@
+const english = document.documentElement.lang === 'en'
+const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 // Every download remains reachable when platform hints are absent or JavaScript is disabled.
@@ -16,14 +18,14 @@ if (platform) {
     entry.parentNode.prepend(entry, other)
   }
   primary.setAttribute('href', '#' + platform)
-  primary.querySelector('span').textContent = '下载 ' + entry.querySelector('h3').textContent + ' 版'
-  primary.querySelector('use').setAttribute('href', entry.querySelector('use').getAttribute('href'))
+  const product=entry.querySelector('h3').textContent
+  primary.querySelector('span').textContent = ui('下载 '+product+' 版','Get for '+product)
   if (platform === 'mac') entry.parentNode.prepend(entry)
-  if (platform === 'windows') q('.desktop-preview img').src = 'assets/desktop-win-412.png'
+  if (platform === 'windows') q('.desktop-preview img').src = ui('assets/launch/windows-zh.webp','assets/launch/windows-en.webp')
 } else {
   const secondary=q('[data-secondary]')
-  secondary.setAttribute('href','#experience')
-  secondary.querySelector('span').textContent='观看演示'
+  secondary.setAttribute('href','#features')
+  secondary.querySelector('span').textContent=ui('了解功能','See features')
 }
 function revealCompatibility() {
   if (location.hash !== '#harmony') return
@@ -33,12 +35,12 @@ function revealCompatibility() {
 revealCompatibility()
 window.addEventListener('hashchange', revealCompatibility)
 
-const mast=q('.masthead'), menu=q('.menu'), links=[...document.querySelectorAll('#navigation a')]
-const phoneLayout=matchMedia('(max-width:700px)')
+const mast=q('.masthead'), menu=q('.menu'), links=[...document.querySelectorAll('#navigation a[href^="#"]')]
+const phoneLayout=matchMedia('(max-width:820px)')
 function toggleMenu(open) {
   mast.classList.toggle('open',open)
   menu.setAttribute('aria-expanded',String(open))
-  menu.setAttribute('aria-label',open?'关闭导航':'打开导航')
+  menu.setAttribute('aria-label',open?ui('关闭导航','Close menu'):ui('打开导航','Open menu'))
 }
 menu.onclick=event=>{
   const open=!mast.classList.contains('open')
@@ -58,7 +60,7 @@ function updateNavigation(){
   scrollFrame=0
   mast.classList.toggle('scrolled',scrollY>16)
   const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2
-  const idx=bottom?sections.length-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
+  const idx=bottom||q('#download').getBoundingClientRect().top<=innerHeight*.34?-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
   links.forEach((a,i)=>{
     if(i===idx)a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -81,15 +83,20 @@ function configureMotion(){
   object.classList.remove('drawing')
   sculpture.disabled=reduced.matches
   if(reduced.matches)sculpture.removeAttribute('title')
-  else sculpture.title='重播标志动画'
+  else sculpture.title=ui('重播标志动画','Replay logo animation')
 }
 configureMotion()
 reduced.addEventListener('change',configureMotion)
 sculpture.addEventListener('click',draw)
 object.addEventListener('animationend',e=>{if(e.animationName==='form')object.classList.remove('drawing')})
-if(!location.hash && !reduced.matches && performance.getEntriesByType('navigation')[0]?.type!=='back_forward') {
-  // Never hide an already painted logo while waiting for the first frame.
-  if(crystal.complete||performance.now()<1100)draw()
+if ('IntersectionObserver' in window) {
+  const watchLogo = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && crystal.complete) {
+      draw()
+      watchLogo.disconnect()
+    }
+  }, {threshold:.38})
+  watchLogo.observe(sculpture)
 }
 sculpture.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||reduced.matches)return
@@ -99,16 +106,22 @@ sculpture.addEventListener('pointermove',e=>{
 })
 sculpture.addEventListener('pointerleave',()=>{object.style.removeProperty('--dx');object.style.removeProperty('--dy')})
 
-const previews={
-  context:['start.png','安卓端新对话','桌面与手机端界面预览'],
-  local:['local.png','本地推理的统计面板','安卓端 · 本地推理'],
-  cloud:['ios-cloud.png','iPhone 上选择云端模型后的对话界面','iPhone · 云端模型'],
-  controls:['controls.png','温度、上下文与采样参数','iPhone · 本地模型设置']
+const previews=english?{
+  context:['Choosing a model in one iPhone conversation','Desktop and iPhone · Sample chat'],
+  local:['Downloading or importing a model','iPhone · Local model library'],
+  cloud:['First draft of a sign for a late-night bookshop','iPhone · Cloud model'],
+  controls:['Temperature, context and sampling parameters','iPhone · Local model settings']
+}:{
+  context:['在同一段对话里选择模型','桌面端与 iPhone · 示例对话'],
+  local:['本地模型管理中的下载与导入选项','iPhone · 本地模型库'],
+  cloud:['云端模型为深夜书店写的第一稿招牌','iPhone · 云端模型'],
+  controls:['温度、上下文与采样参数','iPhone · 本地模型设置']
 }
 const tools=[...document.querySelectorAll('.tools article')]
 const showcase=q('.showcase'), featureImage=q('.small-device img')
 function showFeature(name,focusPreview=false){
-  const [src,alt,label]=previews[name]
+  const [alt,label]=previews[name]
+  const src='launch/'+name+ui('-zh.webp','-en.webp')
   showcase.dataset.show=name
   featureImage.alt=alt
   if(featureImage.getAttribute('src')!=='assets/'+src)featureImage.src='assets/'+src
@@ -137,7 +150,14 @@ showFeature('context')
 // Both clips are first-party recordings. Only play when the visitor asks.
 const movie=q('#movie'), button=q('#watch'), note=q('#note')
 const demos=[...document.querySelectorAll('.demo-select button')]
-const clips=[
+const clips=english?[
+  {file:'demo.mp4',poster:'reply.png',title:'One line about<br>the sea.',
+   description:'Start with a sentence in English. Ask AILY to turn it into a short passage in Chinese, in the same chat.',
+   note:'iOS simulator · Scripted example in Chinese',label:'A writing example on iPhone'},
+  {file:'local.mp4',poster:'local.png',title:'On your phone.<br>On its own.',
+   description:'Ask the local model to try again. See the generation speed, token count and memory use above the input field.',
+   note:'Android simulator · Local inference with SmolVLM 256M',label:'Regenerating an answer locally on Android'}
+]:[
   {file:'demo.mp4',poster:'reply.png',title:'从一句英文，<br>写到一片海。',
    description:'让 AILY 先写一句关于海的英文，再沿用这句话，展开成一段中文散文。',
    note:'iOS 模拟器录屏 · 预设回复演示',label:'AILY 对话逐字渐显演示'},
@@ -146,7 +166,9 @@ const clips=[
    note:'安卓模拟器录屏 · SmolVLM 256M 本地推理',label:'安卓本地模型重新生成回复'}
 ]
 function setPlay(playing){
-  q('#watch span').textContent=playing?'暂停播放':movie.ended?'重新播放':movie.currentTime?'继续播放':'播放对话'
+  q('#watch span').textContent=english?
+    (playing?'Pause':movie.ended?'Replay':movie.currentTime?'Resume':'Play demo'):
+    playing?'暂停播放':movie.ended?'重新播放':movie.currentTime?'继续播放':'播放对话'
   q('#watch i').classList.toggle('pause',playing)
 }
 function clock(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
@@ -169,7 +191,7 @@ button.onclick=async()=>{
     if(error.name==='AbortError')return
     const fallback=document.createElement('a')
     fallback.href=movie.getAttribute('src')
-    fallback.textContent='打开 MP4 录屏'
+    fallback.textContent=ui('打开 MP4 录屏','Open MP4 recording')
     note.replaceChildren(fallback)
   }
 }
@@ -197,3 +219,121 @@ if('IntersectionObserver' in window){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()})
 document.documentElement.classList.add('js')
+
+
+// The clip is user-initiated. Its mp4 is never fetched on initial page load.
+const reel = q('.trailer-dialog')
+const teaser = q('.trailer')
+const spot = reel.querySelector('video')
+const alternative = reel.querySelector('.player-fallback')
+if (typeof reel.showModal === 'function') {
+  const showAlternative = () => { if (reel.open) alternative.hidden = false }
+  teaser.addEventListener('click', event => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
+    event.preventDefault()
+    movie.pause()
+    const cut = matchMedia('(max-aspect-ratio:4/5)').matches ? 'v' : 'h'
+    const film = 'assets/launch/film-' + (english ? 'en' : 'zh') + cut
+    reel.classList.toggle('portrait', cut === 'v')
+    spot.poster = film + '.jpg'
+    spot.src = film + '.mp4'
+    alternative.href = spot.src
+    alternative.hidden = true
+    reel.showModal()
+    spot.play().catch(error => { if (error.name !== 'AbortError') showAlternative() })
+  })
+  spot.addEventListener('error', showAlternative)
+  reel.querySelector('button').onclick = () => reel.close()
+  reel.addEventListener('click', e => {
+    if (e.target !== reel) return
+    const rect = reel.getBoundingClientRect()
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) reel.close()
+  })
+  reel.addEventListener('close', () => {
+    spot.pause()
+    spot.removeAttribute('src')
+    spot.load()
+    teaser.focus({preventScroll: true})
+  })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) spot.pause() })
+}
+const languageLink = q('.lang')
+const languagePage = languageLink.getAttribute('href')
+const updateLanguageLink = () => { languageLink.href = languagePage + location.hash }
+window.addEventListener('hashchange', updateLanguageLink)
+updateLanguageLink()
+
+// A small pre-rendered glyph atlas keeps the wave inexpensive on mobile.
+function signal(canvas) {
+  const context = canvas.getContext('2d')
+  const atlas = document.createElement('canvas')
+  const brush = atlas.getContext('2d')
+  if (!context || !brush) return
+  const glyphs = ['·','+','=','x','0','1','8','S']
+  const colors = ['#3654ff','#458bff','#cfebff','#538bff','#469ee6','#d4eaff']
+  let w=0, h=0, step=0, cell=0, running=0, previous=0, time=0, visible=true
+  function paint(){
+    const band = Math.min(h*.251,148)
+    context.clearRect(0,0,w,h)
+    const columns = Math.ceil(w/step)
+    for (let c=0; c<columns; c++) {
+      const x = c / columns
+      const wave = .35*Math.sin(x*8-time*.24) + .21*Math.sin(x*15+time*.21)
+      const center = h*.465 + band*wave
+      for(let r=Math.max(0,Math.floor((center-band)/step)); r<(center+band)/step; r++){
+        const seed = Math.imul(c+1,73856093) ^ Math.imul(r+1,19349663)
+        if ((seed >>> 0)%997 > 821) continue
+        const y=(r*step-center)/band
+        const intensity = Math.pow(Math.max(0,1-Math.abs(y)),1.27)
+        const light = .5+.5*Math.sin(x*19+y*5-time*.68)
+        const index = Math.round(intensity*(.58+.42*light)*(glyphs.length-1))
+        const tint = Math.floor((x*.58+light*.42)*colors.length)
+        context.globalAlpha = intensity * .77
+        context.drawImage(atlas,index*cell,tint*cell,cell,cell,c*step,r*step,step,step)
+      }
+    }
+    context.globalAlpha=1
+  }
+  function resize() {
+    const ratio=Math.min(window.devicePixelRatio||1,2)
+    w=canvas.clientWidth
+    h=canvas.clientHeight
+    step=w<820?16:18
+    cell=Math.ceil(step*ratio)
+    canvas.width=Math.round(w*ratio)
+    canvas.height=Math.round(h*ratio)
+    context.setTransform(ratio,0,0,ratio,0,0)
+    atlas.width=glyphs.length*cell
+    atlas.height=colors.length*cell
+    brush.font='500 '+Math.round(cell*.78)+'px ui-monospace, monospace'
+    brush.textAlign='center'
+    brush.textBaseline='middle'
+    colors.forEach((color,r)=>{
+      brush.fillStyle=color
+      glyphs.forEach((glyph,c)=>brush.fillText(glyph,(c+.5)*cell,(r+.54)*cell))
+    })
+    paint()
+  }
+  function tick(now) {
+    if (!previous || now-previous>=1000/24) {
+      time+=previous?Math.min(100,now-previous)/1000:0
+      previous=now
+      paint()
+    }
+    running=requestAnimationFrame(tick)
+  }
+  function sync(){
+    cancelAnimationFrame(running)
+    previous=0
+    if (visible&&!document.hidden&&!reduced.matches&&!reel.open) running=requestAnimationFrame(tick)
+  }
+  resize()
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas)
+  else window.addEventListener('resize',resize)
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
+  document.addEventListener('visibilitychange',sync)
+  reduced.addEventListener('change',sync)
+  new MutationObserver(sync).observe(reel,{attributes:true,attributeFilter:['open']})
+  sync()
+}
+signal(q('.signal'))

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · AILY</title>
+<link rel="stylesheet" href="style.css?v=1228">
+<link rel="icon" href="assets/favicon.png">
+<link rel="alternate" hreflang="zh-Hans" href="privacy.html">
+</head>
+<body class="legal">
+<main>
+<a class="back-link" href="./en.html">← Back to AILY</a>
+<a class="back-link" lang="zh-CN" hreflang="zh-Hans" style="float:right" href="privacy.html">中文</a>
+<h1>Privacy</h1>
+<p>This notice covers the AILY website, the Windows and Mac apps, and the Android private beta. HarmonyOS devices that support APKs use the same Android package. For iPhone, see the <a href="https://calibg.github.io/aily-legal/privacy.html">iOS privacy policy</a>.</p>
+<h2>Website and downloads</h2>
+<p>The site shows sample conversations and recorded demos. It does not ask for an API key or invitation code. It has no advertising or behavioral analytics scripts. Visiting the site or downloading a file sends requests to GitHub Pages, GitHub Releases or the App Store.</p>
+<h2>Windows and Mac</h2>
+<p>Conversations, models and settings stay on this computer. The app stores API keys using the operating system’s encryption services. Local inference runs on your computer. Downloading a model connects to the service hosting that file.</p>
+<p>When you send a message or regenerate an answer with a cloud model, your provider receives the relevant context. This may include messages you previously entered while using a local model. Cloud models that support images may also receive attachments. To keep local work separate, start a new chat.</p>
+<p>Desktop dictation records audio with your permission and uses Whisper on your computer to create a draft. You can edit or clear the draft before sending it.</p>
+<h2>Android chats and attachments</h2>
+<p>The app stores conversations and selected images in its private directory and reads text attachments into your draft. You can delete chats in the sidebar. Clearing app data or uninstalling the app removes your local chats, settings and imported models. Save anything important first.</p>
+<h2>Local models on Android</h2>
+<p>GGUF models generate text on your phone. Downloading a model connects to the host you choose. Review the model’s license and file size before downloading.</p>
+<h2>Cloud models and switching on Android</h2>
+<p>When you send a message or regenerate a response using a cloud provider, the configured endpoint receives the relevant conversation history, system prompt and images. This can include messages entered earlier in the same chat while using a local model. Start a new chat to keep that material separate.</p>
+<p>The app uses a key from Android Keystore to encrypt your stored API key and uses the API key to authenticate requests to the configured endpoint. Use providers and endpoints you trust. HTTP connections to Ollama on your local network are unencrypted.</p>
+<h2>Voice and camera on Android</h2>
+<p>Dictation needs microphone access. Speech recognition and read-aloud use system services, which may process data online through your device’s provider. Tapping the checkmark sends the recognized text directly to the current model. Taking a photo opens the system camera. If you share content, the app you choose receives it.</p>
+<h2>Android beta and feedback</h2>
+<p>The app checks invitation codes locally. The beta does not cover third-party API usage. For help, contact <a href="https://calibg.github.io/aily-legal/">AILY Support</a>. Keep API keys and private conversations out of feedback.</p>
+</main>
+</body></html>
