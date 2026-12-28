@@ -1,6 +1,6 @@
 const english = document.documentElement.lang === 'en'
 const mediaVersion = '?v=boarding36'
-const filmVersion = '?v=trip24'
+const filmVersion = english ? '?v=trip24' : '?v=story24'
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
