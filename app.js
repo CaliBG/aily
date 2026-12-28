@@ -1,6 +1,6 @@
 const english = document.documentElement.lang === 'en'
-const mediaVersion = english ? '?v=boarding36' : '?v=cabin16'
-const filmVersion = english ? '?v=trip24' : '?v=cabin16'
+const mediaVersion = '?v=flight19-r1'
+const filmVersion = mediaVersion
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -23,11 +23,9 @@ if (platform) {
   const product=entry.querySelector('h3').textContent
   primary.querySelector('span').textContent = ui('下载 '+product+' 版','Get for '+product)
   if (platform === 'mac') entry.parentNode.prepend(entry)
-  if (platform === 'windows') q('.desktop-preview img').src = ui('assets/launch/windows-zh.webp','assets/launch/windows-en.webp') + mediaVersion
-} else {
-  const secondary=q('[data-secondary]')
-  secondary.setAttribute('href','#features')
-  secondary.querySelector('span').textContent=ui('了解功能','See features')
+
+  const icon = {mac:'apple',windows:'i-windows',ios:'apple',android:'i-android'}[platform]
+  primary.querySelector('use').setAttribute('href','#'+icon)
 }
 function revealCompatibility() {
   if (location.hash !== '#harmony') return
@@ -47,7 +45,7 @@ function toggleMenu(open) {
 menu.onclick=event=>{
   const open=!mast.classList.contains('open')
   toggleMenu(open)
-  if(open&&event.detail===0)links[0].focus()
+  if(open&&event.detail===0) requestAnimationFrame(()=>links[0].focus())
 }
 mast.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)})
 document.addEventListener('click',e=>{if(!mast.contains(e.target))toggleMenu(false)})
@@ -57,12 +55,18 @@ document.addEventListener('keydown',e=>{
 })
 phoneLayout.addEventListener('change',()=>toggleMenu(false))
 const sections=links.map(a=>document.getElementById(a.hash.slice(1)))
+const handset=q('.hero-object')
+function updateHero(){
+  if (reduced.matches) {handset.style.removeProperty('--lift');return}
+  if (scrollY<innerHeight*1.45) handset.style.setProperty('--lift',Math.round(Math.min(scrollY,innerHeight)*.075)+'px')
+}
 let scrollFrame
 function updateNavigation(){
   scrollFrame=0
   mast.classList.toggle('scrolled',scrollY>16)
+  updateHero()
   const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2
-  const idx=bottom||q('#download').getBoundingClientRect().top<=innerHeight*.34?-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
+  const idx=bottom?sections.length-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
   links.forEach((a,i)=>{
     if(i===idx)a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -108,46 +112,104 @@ sculpture.addEventListener('pointermove',e=>{
 })
 sculpture.addEventListener('pointerleave',()=>{object.style.removeProperty('--dx');object.style.removeProperty('--dy')})
 
-const previews=english?{
-  context:['Choosing a model in one iPhone conversation','Desktop and iPhone · Sample chat'],
-  local:['Downloading or importing a model','iPhone · Local model library'],
-  cloud:['Cloud provider menu with a custom compatible endpoint','iPhone · Cloud APIs'],
-  controls:['Temperature, context and sampling parameters','iPhone · Local model settings']
-}:{
-  context:['在同一段对话里选择模型','桌面端与 iPhone · 示例对话'],
-  local:['本地模型管理中的下载与导入选项','iPhone · 本地模型库'],
-  cloud:['云端服务商菜单和自定义兼容接口选项','iPhone · 云端 API'],
-  controls:['温度、上下文与采样参数','iPhone · 本地模型设置']
+// Keep the two feature previews in sync without linking the two devices.
+const previews=english ? {
+  context:['Choose a model in the current chat','Sample Nasdaq-100 conversation'],
+  local:['Download or import a model','Model library, sizes and downloads'],
+  cloud:['Choose an API or custom endpoint','Cloud provider, protocol, endpoint and model'],
+  controls:['Temperature, context and sampling parameters','Local generation settings']
+} : {
+  context:['在当前对话中选择模型','纳斯达克 100 指数示例对话'],
+  local:['本地模型的下载与导入','模型库、文件大小和下载入口'],
+  cloud:['选择云端服务或自定义接口','云端服务、接口协议、地址和模型名称'],
+  controls:['温度、上下文和采样参数','本地模型与生成参数']
 }
 const tools=[...document.querySelectorAll('.tools article')]
-const showcase=q('.showcase'), featureImage=q('.small-device img')
+const showcase=q('.showcase')
 function showFeature(name,focusPreview=false){
-  const [alt,label]=previews[name]
-  const src='launch/'+name+ui('-zh.webp','-en.webp') + mediaVersion
+  const suffix=name+ui('-zh.webp','-en.webp')+mediaVersion
+  const prefix=ui('iMac 界面，','iMac preview, ')
+  const [mobile,mac]=previews[name]
   showcase.dataset.show=name
-  featureImage.alt=alt
-  if(featureImage.getAttribute('src')!=='assets/'+src)featureImage.src='assets/'+src
-  q('.preview-label').textContent=label
+  ;[[q('.small-device img'),'assets/launch/',mobile],[q('.imac-app'),'assets/studio/',prefix+mac]].forEach(([img,folder,alt])=>{
+    img.alt=alt
+    if(img.getAttribute('src')!==folder+suffix){
+      img.src=folder+suffix
+      const expected=img.src
+      img.decode().then(()=>{
+        if(!reduced.matches&&img.src===expected)img.animate?.([{opacity:.42},{opacity:1}],{duration:345,easing:'ease-out'})
+      }).catch(()=>{})
+    }
+  })
   for(const tool of tools){
     const active=tool.dataset.view===name, text=tool.querySelector('div')
     tool.querySelector('button').setAttribute('aria-expanded',String(active))
     text.hidden=!active
     text.classList.toggle('active-description',active)
   }
-  if(focusPreview&&phoneLayout.matches&&showcase.getBoundingClientRect().bottom<innerHeight*.23){
-    showcase.scrollIntoView({block:'start'})
+  if(focusPreview&&phoneLayout.matches&&showcase.getBoundingClientRect().top<30){
+    showcase.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
   }
 }
-tools.forEach(t=>{
-  const button=t.querySelector('button')
-  button.onclick=()=>{
-    if(button.getAttribute('aria-expanded')==='true'){
-      button.setAttribute('aria-expanded','false')
-      t.querySelector('div').hidden=true
-    }else showFeature(t.dataset.view,true)
+for(const item of tools){
+  const control=item.querySelector('button')
+  control.onclick=()=>{
+    if(control.getAttribute('aria-expanded')==='true'){
+      control.setAttribute('aria-expanded','false')
+      item.querySelector('div').hidden=true
+    }else showFeature(item.dataset.view,true)
   }
-})
+}
 showFeature('context')
+
+const pitch=q('.hero')
+pitch.addEventListener('pointermove',event=>{
+  if(reduced.matches||event.pointerType!=='mouse'||phoneLayout.matches)return
+  const b=pitch.getBoundingClientRect()
+  handset.style.setProperty('--px',((event.clientX/b.width-.5)*22).toFixed(1)+'px')
+  handset.style.setProperty('--py',(((event.clientY-b.top)/b.height-.5)*16).toFixed(1)+'px')
+})
+function clearTilt(){
+  handset.style.removeProperty('--px')
+  handset.style.removeProperty('--py')
+  updateHero()
+}
+pitch.addEventListener('pointerleave',clearTilt)
+reduced.addEventListener('change',clearTilt)
+if('IntersectionObserver' in window){
+  const chapter=new IntersectionObserver(items=>{
+    for(const item of items)if(item.isIntersecting){
+      if(!reduced.matches)item.target.classList.add(item.target.matches('.answers')?'answer-in':'in-view')
+      chapter.unobserve(item.target)
+    }
+  },{threshold:.28})
+  document.querySelectorAll('h2.cursor,.answers').forEach(el=>chapter.observe(el))
+}
+
+// Native touch scrolling, with equivalent controls for mouse and keyboard.
+const gallery=q('#story'),arrows=q('.arrows')
+const [back,next]=arrows.querySelectorAll('button')
+function measureStory(){
+  const more=gallery.scrollWidth-gallery.clientWidth
+  arrows.hidden=more<2
+  gallery.tabIndex=more<2?-1:0
+  back.disabled=gallery.scrollLeft<4
+  next.disabled=gallery.scrollLeft>=more-4
+}
+function flipPage(dir){
+  const step=gallery.children[1].offsetLeft-gallery.children[0].offsetLeft
+  gallery.scrollTo({left:(Math.round(gallery.scrollLeft/step)+dir)*step,behavior:reduced.matches?'instant':'smooth'})
+}
+gallery.addEventListener('keydown',event=>{
+  if(arrows.hidden||!['ArrowLeft','ArrowRight'].includes(event.key))return
+  event.preventDefault()
+  flipPage(event.key==='ArrowRight'?1:-1)
+})
+back.onclick=()=>flipPage(-1)
+next.onclick=()=>flipPage(1)
+gallery.addEventListener('scroll',measureStory,{passive:true})
+addEventListener('resize',measureStory)
+measureStory()
 
 // Both clips are first-party recordings. Only play when the visitor asks.
 const movie=q('#movie'), button=q('#watch'), note=q('#note')
@@ -242,6 +304,7 @@ if (typeof reel.showModal === 'function') {
     alternative.href = spot.src
     alternative.hidden = true
     reel.showModal()
+    updatePlayback()
     spot.play().catch(error => { if (error.name !== 'AbortError') showAlternative() })
   })
   spot.addEventListener('error', showAlternative)
@@ -256,6 +319,7 @@ if (typeof reel.showModal === 'function') {
     spot.removeAttribute('src')
     spot.load()
     teaser.focus({preventScroll: true})
+    updatePlayback()
   })
   document.addEventListener('visibilitychange', () => { if (document.hidden) spot.pause() })
 }
@@ -265,77 +329,153 @@ const updateLanguageLink = () => { languageLink.href = languagePage + location.h
 window.addEventListener('hashchange', updateLanguageLink)
 updateLanguageLink()
 
-// A small pre-rendered glyph atlas keeps the wave inexpensive on mobile.
-function signal(canvas) {
-  const context = canvas.getContext('2d')
-  const atlas = document.createElement('canvas')
-  const brush = atlas.getContext('2d')
-  if (!context || !brush) return
-  const glyphs = ['·','+','=','x','0','1','8','S']
-  const colors = ['#3654ff','#458bff','#cfebff','#538bff','#469ee6','#d4eaff']
-  let w=0, h=0, step=0, cell=0, running=0, previous=0, time=0, visible=true
-  function paint(){
-    const band = Math.min(h*.251,148)
-    context.clearRect(0,0,w,h)
-    const columns = Math.ceil(w/step)
-    for (let c=0; c<columns; c++) {
-      const x = c / columns
-      const wave = .35*Math.sin(x*8-time*.24) + .21*Math.sin(x*15+time*.21)
-      const center = h*.465 + band*wave
-      for(let r=Math.max(0,Math.floor((center-band)/step)); r<(center+band)/step; r++){
-        const seed = Math.imul(c+1,73856093) ^ Math.imul(r+1,19349663)
-        if ((seed >>> 0)%997 > 821) continue
-        const y=(r*step-center)/band
-        const intensity = Math.pow(Math.max(0,1-Math.abs(y)),1.27)
-        const light = .5+.5*Math.sin(x*19+y*5-time*.68)
-        const index = Math.round(intensity*(.58+.42*light)*(glyphs.length-1))
-        const tint = Math.floor((x*.58+light*.42)*colors.length)
-        context.globalAlpha = intensity * .77
-        context.drawImage(atlas,index*cell,tint*cell,cell,cell,c*step,r*step,step,step)
-      }
-    }
-    context.globalAlpha=1
+// MacBook playback is local, silent and optional. The poster and script work without media.
+const coding=q('#coding'),transport=q('.transport'),run=q('.run-code'),range=transport.querySelector('input')
+const steps=[...document.querySelectorAll('button[data-seek]')],pointer=q('.pointer')
+const stepNote=document.createElement('p')
+stepNote.className='step-note'
+steps.at(-1).after(stepNote)
+const codeLength=11.6
+let inSight=false, requested=false, stopped=false, frameID=0, currentStep=-1
+let startAt=null
+const clamp01=v=>Math.min(1,Math.max(0,v))
+function ease(t){const x=clamp01(t);return x*x*(3-2*x)}
+function drawTimeline(){
+  frameID=0
+  const time=startAt??coding.currentTime
+  const index=steps.filter(b=>time>=Number(b.dataset.seek)).length-1
+  if(currentStep!==index){
+    currentStep=index
+    stepNote.textContent=steps[index].querySelector('span').textContent
+    steps.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
   }
-  function resize() {
-    const ratio=Math.min(window.devicePixelRatio||1,2)
-    w=canvas.clientWidth
-    h=canvas.clientHeight
-    step=w<820?16:18
-    cell=Math.ceil(step*ratio)
-    canvas.width=Math.round(w*ratio)
-    canvas.height=Math.round(h*ratio)
-    context.setTransform(ratio,0,0,ratio,0,0)
-    atlas.width=glyphs.length*cell
-    atlas.height=colors.length*cell
-    brush.font='500 '+Math.round(cell*.78)+'px ui-monospace, monospace'
-    brush.textAlign='center'
-    brush.textBaseline='middle'
-    colors.forEach((color,r)=>{
-      brush.fillStyle=color
-      glyphs.forEach((glyph,c)=>brush.fillText(glyph,(c+.5)*cell,(r+.54)*cell))
-    })
-    paint()
-  }
-  function tick(now) {
-    if (!previous || now-previous>=1000/24) {
-      time+=previous?Math.min(100,now-previous)/1000:0
-      previous=now
-      paint()
-    }
-    running=requestAnimationFrame(tick)
-  }
-  function sync(){
-    cancelAnimationFrame(running)
-    previous=0
-    if (visible&&!document.hidden&&!reduced.matches&&!reel.open) running=requestAnimationFrame(tick)
-  }
-  resize()
-  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas)
-  else window.addEventListener('resize',resize)
-  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
-  document.addEventListener('visibilitychange',sync)
-  reduced.addEventListener('change',sync)
-  new MutationObserver(sync).observe(reel,{attributes:true,attributeFilter:['open']})
-  sync()
+  range.max=codeLength
+  range.value=time
+  range.style.setProperty('--played',clamp01(time/codeLength)*100+'%')
+  transport.querySelector('span').textContent=clock(time)+' / '+clock(codeLength)
+  if(!reduced.matches){
+    const t=ease((time-1)/.95),v=ease((time-8.25)/1.36)
+    pointer.style.left=(48+33.3*t-65.2*v)+'%'
+    pointer.style.top=(86+7.9*t-14.75*v-5.25*Math.sin(v*Math.PI))+'%'
+    pointer.style.opacity=String(ease((time-.8)/.35)*(1-ease((time-10.14)/.45)))
+    const pulse=Math.max(0,1-Math.min(Math.abs(time-2.04),Math.abs(time-9.76))/.13)
+    pointer.style.transform='scale('+(1-.27*pulse)+')'
+  }else pointer.style.opacity=0
+  if(!coding.paused&&!coding.ended) frameID=requestAnimationFrame(drawTimeline)
 }
-signal(q('.signal'))
+function renderTimeline(){
+  if(frameID)cancelAnimationFrame(frameID)
+  drawTimeline()
+}
+function playbackLabel(){
+  const playing=!coding.paused
+  run.querySelector('i').classList.toggle('pause',playing)
+  run.setAttribute('aria-label',playing?ui('暂停演示','Pause demo'):coding.ended?ui('重播演示','Replay demo'):ui('播放演示','Play demo'))
+  renderTimeline()
+}
+function ensureCode(){
+  if(!coding.hasAttribute('src')){
+    coding.muted=true
+    coding.src=coding.dataset.src+mediaVersion
+    coding.load()
+  }
+}
+function seekCode(time){
+  startAt=time
+  ensureCode()
+  if(coding.readyState>=1){
+    coding.currentTime=time
+    startAt=null
+  }
+  renderTimeline()
+}
+function playCode(){
+  ensureCode()
+  if(coding.ended)seekCode(0)
+  coding.play().catch(e=>{
+    if(e.name!=='AbortError'){stopped=true;requested=false;playbackLabel()}
+  })
+}
+function updatePlayback(){
+  const possible=inSight&&!document.hidden&&!reel.open&&movie.paused
+  if(possible&&!stopped&&!coding.ended&&(requested||(!reduced.matches&&!navigator.connection?.saveData))){
+    if(coding.paused)playCode()
+  }else if(!possible||stopped||reduced.matches&&!requested)coding.pause()
+}
+function toggleCode(){
+  if(coding.paused){stopped=false;requested=true;playCode()}
+  else{stopped=true;requested=false;coding.pause()}
+}
+run.addEventListener('click',toggleCode)
+coding.addEventListener('click',toggleCode)
+coding.addEventListener('loadedmetadata',()=>{
+  if(startAt!==null){coding.currentTime=startAt;startAt=null}
+  renderTimeline()
+})
+for(const event of ['playing','pause','seeked','ended'])coding.addEventListener(event,playbackLabel)
+coding.addEventListener('error',()=>{
+  if(!coding.src)return
+  transport.hidden=true
+  pointer.hidden=true
+  q('.sequence').classList.add('unavailable')
+  steps.forEach(el=>el.disabled=true)
+})
+transport.hidden=false
+range.addEventListener('input',()=>{
+  const position=Number(range.value)
+  stopped=true;requested=false
+  coding.pause()
+  seekCode(position)
+})
+for (const step of steps)step.addEventListener('click',()=>{
+  requested=true;stopped=false
+  seekCode(Number(step.dataset.seek))
+  playCode()
+  if(coding.getBoundingClientRect().top<0)coding.scrollIntoView({block:'center'})
+})
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+    inSight=entry.intersectionRatio>=.32
+    updatePlayback()
+  },{threshold:[0,.32,.9]}).observe(coding)
+}
+document.addEventListener('visibilitychange',updatePlayback)
+reduced.addEventListener('change',()=>{
+  if(reduced.matches)requested=false
+  updatePlayback()
+  renderTimeline()
+})
+movie.addEventListener('play',updatePlayback)
+movie.addEventListener('pause',updatePlayback)
+renderTimeline()
+
+const sample=q('#sample'),copy=q('.copy-code'),scriptText=sample.querySelector('code')
+function openSample(){
+  if(location.hash==='#sample')sample.open=true
+}
+q('.view-source').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  sample.open=true
+  if(event.detail===0)sample.querySelector('summary').focus({preventScroll:true})
+}
+openSample()
+window.addEventListener('hashchange',openSample)
+if(navigator.clipboard?.writeText){
+  copy.hidden=false
+  const notice=sample.querySelector('[role=status]')
+  let timeout
+  copy.onclick=async()=>{
+    clearTimeout(timeout)
+    try{
+      await navigator.clipboard.writeText(scriptText.textContent)
+      notice.textContent=ui('已复制 Python 代码','Python code copied')
+    }catch{
+      const selected=document.createRange(),sel=getSelection()
+      selected.selectNodeContents(scriptText)
+      sel.removeAllRanges()
+      sel.addRange(selected)
+      notice.textContent=ui('已选中代码，请手动复制。','Code selected. Use Copy to save it.')
+    }
+    timeout=setTimeout(()=>notice.textContent='',3400)
+  }
+}

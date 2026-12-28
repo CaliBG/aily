@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AILY — 本地与云端 AI 助手</title>
 <meta name="description" content="下载 Windows、Mac、iOS 和 Android 版 AILY，在同一段对话中切换本地 GGUF 模型和云端 AI。">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#050506">
 <meta name="apple-itunes-app" content="app-id=6792433955">
 <meta property="og:title" content="AILY · 本地与云端 AI 助手">
 <meta property="og:description" content="在本地模型与云端 API 之间切换，接续同一段对话。">
@@ -13,21 +13,21 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calibg.github.io/aily/">
-<meta property="og:image" content="https://calibg.github.io/aily/assets/launch/share-zh.jpg?v=cabin16">
-<meta property="og:image:alt" content="AILY 桌面端和手机端的对话界面">
+<meta property="og:image" content="https://calibg.github.io/aily/assets/launch/share-zh.jpg?v=flight19-r1">
+<meta property="og:image:alt" content="AILY 手机端，切换本地模型后继续解释纳斯达克 100 指数">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://calibg.github.io/aily/assets/launch/share-zh.jpg?v=cabin16">
+<meta name="twitter:image" content="https://calibg.github.io/aily/assets/launch/share-zh.jpg?v=flight19-r1">
 <link rel="canonical" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="zh-Hans" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="en" href="https://calibg.github.io/aily/en.html">
-<link rel="preload" as="image" imagesrcset="assets/launch/aily-zh-small.webp?v=cabin16 1090w, assets/launch/aily-zh.webp?v=cabin16 2000w" imagesizes="(max-width: 820px) 96vw, 52vw" type="image/webp">
-<link rel="preload" href="assets/kanit-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1228">
-<script src="app.js?v=cabin16" defer></script>
+<link rel="preload" as="image" imagesrcset="assets/launch/aily-zh-small.webp?v=flight19-r1 1250w, assets/launch/aily-zh.webp?v=flight19-r1 2260w" imagesizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" fetchpriority="high">
+<link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=flight19-r1">
+<script src="app.js?v=flight19-r1" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -53,83 +53,161 @@
   <nav class="page" aria-label="主导航">
     <a class="brand" href="#top" aria-label="AILY 首页"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a>
     <div id="navigation">
-      <a href="#models">支持的模型</a>
-      <a href="#features">产品功能</a>
-      <a href="#experience">对话演示</a>
-      <a href="https://github.com/CaliBG/aily/releases/tag/v4.1.3">版本更新</a>
-      <a href="https://calibg.github.io/aily-legal/">技术支持</a>
+      <a href="#mobile">手机端</a>
+      <a href="#desktop">电脑端</a>
+      <a href="#features">模型设置</a>
+      <a href="#experience">演示</a>
+      <a href="#download">下载</a>
     </div>
     <div class="nav-tools">
-      <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="EN · English">EN</a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
-      <a class="support" href="#download">下载<svg aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </nav>
 </header>
 <main>
   <section id="about" class="hero" aria-labelledby="hero-title">
-    <div class="page">
-      <img width="3119" height="646" class="wordmark" src="assets/launch/wordmark.svg" alt="AILY" fetchpriority="high">
-      <div class="hero-grid">
-        <canvas class="signal" aria-hidden="true"></canvas>
-        <div class="pitch">
-          <h1 id="hero-title">断网了，<br>接着问。</h1>
-          <p>有网用自己的 API。没网就切到提前下载的本地模型，前面聊过的事不用重说。</p>
-          <a class="more" href="#features">探索 AILY<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-        </div>
-        <div class="hero-actions">
-          <a class="cta main" data-primary href="#download"><span>下载 AILY</span></a>
-          <a class="cta other" data-secondary href="#download"><span>所有平台</span></a>
-          <a class="trailer" href="./assets/launch/film-zhh.mp4?v=cabin16" aria-label="观看 AILY 机上断网演示，16 秒">
-            <span class="still"><img src="assets/launch/film-zhh.jpg?v=cabin16" alt="" width="1600" height="900"><i aria-hidden="true"></i></span>
-            <span class="watch-line">观看短片 <time datetime="PT16S">0:16</time></span>
-          </a>
-        </div>
-        <figure class="product">
-          <img src="assets/launch/aily-zh.webp?v=cabin16" srcset="assets/launch/aily-zh-small.webp?v=cabin16 1090w, assets/launch/aily-zh.webp?v=cabin16 2000w" sizes="(max-width: 820px) 96vw, 52vw" width="2000" height="1240" fetchpriority="high" alt="Mac 和 iPhone 上的 AILY 界面示例，使用本地模型接着回答机上休息时间的问题">
-        </figure>
+    <div class="hero-light" aria-hidden="true"></div>
+    <figure class="hero-object">
+      <img width="2260" height="2644" fetchpriority="high" src="assets/launch/aily-zh.webp?v=flight19-r1" srcset="assets/launch/aily-zh-small.webp?v=flight19-r1 1250w, assets/launch/aily-zh.webp?v=flight19-r1 2260w" sizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" alt="AILY 手机端，切换本地模型后继续解释纳斯达克 100 指数">
+    </figure>
+    <div class="page pitch">
+      <h1 id="hero-title">网络断了，<br>对话<em>继续。</em></h1>
+      <p>云端 API 切到本地，接着聊。</p>
+      <div class="hero-actions">
+        <a class="cta main" data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>下载 AILY</span></a>
+        <a class="cta trailer" href="assets/launch/film-zhh.mp4?v=flight19-r1"><i class="play" aria-hidden="true"></i>观看短片 <time datetime="PT19S">0:19</time></a>
       </div>
     </div>
   </section>
   <dialog class="trailer-dialog" aria-label="AILY 产品短片">
     <div class="film-head">
-      <span>断网，接着问 <small>· 对话内容为演示</small></span>
+      <span>断网，接着答 <small>· 示例对话</small></span>
       <button type="button" aria-label="关闭短片">×</button>
     </div>
-    <video playsinline controls preload="none" aria-label="飞机上发送追问时断网，点用本地模型重答，接着计算还能睡多久。电脑上请 AILY 协助写代码"><track kind="captions" label="普通话" srclang="zh" src="assets/launch/voice-zh.vtt?v=cabin16"></video>
-    <a class="player-fallback" href="assets/launch/film-zhh.mp4?v=cabin16" hidden>打开短片 ↗</a>
+    <video playsinline controls preload="none" aria-label="云端回答到一半，飞机起飞后断网。手动切换到已下载的本地模型，发送「继续」。在 Mac 上请 AILY 写 Python 程序。"><track kind="captions" label="普通话" srclang="zh" src="assets/launch/voice-zh.vtt?v=flight19-r1"></video>
+    <a class="player-fallback" href="assets/launch/film-zhh.mp4?v=flight19-r1" hidden>打开短片 ↗</a>
   </dialog>
-  <section class="compat page" id="models" aria-labelledby="supported">
-    <h2 id="supported">支持的云端模型</h2>
-    <ul class="services">
-      <li><img src="assets/services/deepseek.svg" alt="" width="35" height="35" loading="lazy">DeepSeek</li>
-      <li><img src="assets/services/claude.svg" alt="" width="35" height="35" loading="lazy">Claude</li>
-      <li><img src="assets/services/gpt.svg" alt="" width="35" height="35" loading="lazy">OpenAI</li>
-      <li><img src="assets/services/gemini.svg" alt="" width="35" height="35" loading="lazy">Gemini</li>
-      <li><img src="assets/services/qwen.svg" alt="" width="35" height="35" loading="lazy">Qwen</li>
-      <li><img src="assets/services/zhipu.svg" alt="" width="35" height="35" loading="lazy">GLM</li>
-    </ul>
-    <p>也可用自己的 API 密钥，接入兼容 Anthropic Messages 或 OpenAI Chat Completions 的服务。</p>
-  </section>
-  <section class="features page" id="features" aria-labelledby="features-title">
-    <div class="feature-heading">
-      <p class="eyebrow">产品功能</p>
-      <h2 id="features-title">前面聊过的，<br><em>不用再说一遍。</em></h2>
-    </div>
-    <div class="feature-layout">
-      <div class="showcase" data-show="context">
-        <figure class="desktop-preview">
-          <img src="assets/launch/mac-zh.webp?v=cabin16" width="1300" height="868" loading="lazy" decoding="async" alt="桌面端示例。切换到本地模型后，仍记得想在落地前半小时醒来">
-        </figure>
-        <div class="device small-device">
-          <img src="assets/launch/context-zh.webp?v=cabin16" width="710" height="1544" loading="lazy" alt="iPhone 正在当前对话中切换模型">
-        </div>
-        <p class="preview-label">桌面与手机端界面预览</p>
+  <section id="mobile" class="mobile sky" aria-labelledby="mobile-title">
+    <div class="page">
+      <div class="question">
+        <h2 class="cursor" id="mobile-title">飞机起飞，回答停在逗号上。</h2>
+        <p>纳斯达克 100 指数是什么？</p>
       </div>
+      <div class="answers">
+        <figure class="cloud">
+          <figcaption><svg aria-hidden="true"><use href="#i-cloud"/></svg>云端 API</figcaption>
+          <blockquote>举个例子，甲的权重比乙大。如果两只股票涨幅一样，</blockquote>
+          <p><i></i>网络连接已中断</p>
+        </figure>
+        <figure class="local">
+          <figcaption><svg aria-hidden="true"><use href="#i-cpu"/></svg>本地模型</figcaption>
+          <blockquote>甲对指数的影响就更大。两只股票的涨幅相同，区别在于它们各自的权重。</blockquote>
+          <p><svg aria-hidden="true"><use href="#i-context"/></svg>切到本地，发送「继续」</p>
+        </figure>
+      </div>
+      <div class="story-header">
+        <h2 class="cursor">在原来的对话里接着问。</h2>
+        <div class="arrows" hidden>
+          <button type="button" aria-label="上一张" aria-controls="story"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" aria-label="下一张" aria-controls="story"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <div class="story" id="story" role="group" tabindex="0" aria-label="手机端切换模型示例">
+        <figure>
+          <img src="assets/studio/gate-zh.webp" srcset="assets/studio/gate-zh-sm.webp 582w, assets/studio/gate-zh.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="登机口，手机上的云端模型正在回答纳斯达克 100 指数是什么">
+          <figcaption><h3>登机前，连上云端。</h3><p>先按手机的内存和算力下载一个本地模型。有网时，用自己的 API 提问。</p></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/studio/seat-zh.webp" srcset="assets/studio/seat-zh-sm.webp 582w, assets/studio/seat-zh.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="飞机小桌板上，AILY 展开本地模型与云端 API 的切换菜单">
+          <figcaption><h3>起飞了，网络中断。</h3><p>回答停在半句。点开对话顶部的模型菜单，切到已下载的本地模型。</p></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/studio/flight-zh.webp" srcset="assets/studio/flight-zh-sm.webp 582w, assets/studio/flight-zh.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="飞机舷窗旁，本地模型沿用刚才的问题接着回答">
+          <figcaption><h3>发一句「继续」。</h3><p>本地模型读到上文，接着解释两只股票的权重。整段问答都在这部手机上。</p></figcaption>
+        </figure>
+      </div>
+      <p class="credit">iPhone 与 Android 端提供对话问答。画面为示例，实际回复因模型而异。</p>
+    </div>
+  </section>
+  <section class="computer" id="desktop" aria-labelledby="coding-title">
+    <div class="page">
+      <h2 class="cursor" id="coding-title">用 AILY 写 Python。</h2>
+      <p class="deck">在 Mac 或 Windows 上，把一份持仓表按行业汇总。</p>
+      <div class="computer-layout">
+        <figure class="notebook">
+          <img class="housing" src="assets/studio/macbook.webp" width="830" height="503" loading="lazy" alt="">
+          <div class="display">
+            <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>文件　编辑　显示　窗口　帮助</span><small>9:41</small></div>
+            <div class="app-window">
+              <video id="coding" muted playsinline preload="none" poster="assets/studio/code-zh.webp" data-src="assets/studio/code-zh.mp4" width="1410" height="1104" aria-label="在 Mac 版 AILY 输入编程需求，生成并复制按行业排序的 Python 代码"></video>
+              <svg class="pointer" viewBox="0 0 22 29" aria-hidden="true"><path d="M2 2v23l6-6 4 8 4-2-4-8h8Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="black"/></svg>
+            </div>
+          </div>
+          <figcaption>
+            <div class="transport" hidden>
+              <button type="button" class="run-code" aria-controls="coding" aria-label="播放演示"><i class="play" aria-hidden="true"></i></button>
+              <input type="range" min="0" max="11.6" step=".01" value="0" aria-label="编程演示进度">
+              <span>0:00 / 0:11</span>
+            </div>
+            <span class="credit">Mac 端演示回放 · 本地模型 Qwen3.5 0.8B</span>
+          </figcaption>
+        </figure>
+        <div class="sequence" role="group" aria-label="跳到编程演示的指定步骤">
+          <button type="button" data-seek="0" aria-controls="coding" aria-pressed="true"><b>写下需求</b><span>用 Python 读取 holdings.csv，按行业汇总权重，列出前三名。</span></button>
+          <button type="button" data-seek="2.47" aria-controls="coding" aria-pressed="false"><b>逐行生成</b><span>用 csv 读入每一行，把同一行业的权重加起来。</span></button>
+          <button type="button" data-seek="8.28" aria-controls="coding" aria-pressed="false"><b>复制结果</b><span>用 most_common(3) 取出前三名。复制代码，检查后再运行。</span></button>
+          <a class="view-source" href="#sample"><svg aria-hidden="true"><use href="#i-down"/></svg>查看完整代码</a>
+          <noscript><a href="assets/studio/code-zh.mp4">播放编程录屏</a></noscript>
+        </div>
+      </div>
+      <details id="sample">
+        <summary>holdings.py <span>示例代码</span></summary>
+        <div class="source-panel">
+          <pre tabindex="0"><code>import csv
+from collections import Counter
+
+# 读取 CSV 文件
+with open(&#x27;holdings.csv&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    reader = csv.DictReader(f)
+    totals = Counter()
+    for row in reader:
+        sector = row[&#x27;sector&#x27;]
+        weight = float(row[&#x27;weight&#x27;])
+        totals[sector] += weight
+
+# 打印前三名
+print(totals.most_common(3))</code></pre>
+          <div><p>示例读取当前目录下的 holdings.csv。sector 是行业名称，weight 是数值权重。</p>
+          <button type="button" class="copy-code cta" hidden>复制代码</button>
+          <a href="assets/studio/holdings.csv" download>下载示例 CSV<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+          <span role="status"></span></div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="page">
+      <h2 class="cursor" id="features-title">模型怎么用，你来选。</h2>
+      <p class="deck">带上自己的 API，或挑一个适合设备的本地模型。</p>
+      <div class="feature-layout">
+        <div class="showcase" data-show="context">
+          <figure class="desktop-preview">
+            <img class="housing" src="assets/studio/imac.webp" width="1024" height="1024" loading="lazy" alt="">
+            <div class="display">
+              <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>文件　编辑　显示　窗口　帮助</span><small>9:41</small></div>
+              <img class="imac-app" src="assets/studio/context-zh.webp?v=flight19-r1" width="1696" height="1280" loading="lazy" decoding="async" alt="iMac 上的 AILY 显示纳斯达克 100 指数对话">
+            </div>
+          </figure>
+          <div class="device small-device">
+            <img src="assets/launch/context-zh.webp?v=flight19-r1" width="710" height="1544" loading="lazy" alt="在 iPhone 的当前对话中选择模型">
+          </div>
+          <p class="preview-label">Mac 与 iPhone · 界面示例</p>
+        </div>
       <div class="tools" aria-label="切换功能预览">
         <article data-view="context">
           <h3><button aria-expanded="true" aria-controls="tool-context"><svg aria-hidden="true"><use href="#i-context"/></svg>同一段对话<span></span></button></h3>
-          <div id="tool-context"><p>航程 4 小时，我想在落地前半小时醒。追问「先看一小时电影，还能睡多久？」时，网络断了。点「用本地模型重答」，它还记得要留半小时，算出能睡 2 个半小时。</p><small>对话保存在当前设备，不会自动跨设备同步。</small></div>
+          <div id="tool-context"><p>在一段对话里提问，发现云端回答中断，手动切到本地并发送「继续」。模型会收到当前上下文里的问题和已生成的部分回答。</p><small>记录保存在当前设备，电脑和手机之间不会自动同步。</small></div>
         </article>
         <article data-view="local">
           <h3><button aria-expanded="false" aria-controls="tool-local"><svg aria-hidden="true"><use href="#i-cpu"/></svg>离线运行<span></span></button></h3>
@@ -145,8 +223,20 @@
         </article>
       </div>
     </div>
+    </div>
   </section>
-
+  <section class="compat page" id="models" aria-labelledby="supported">
+    <h2 id="supported">支持的云端模型</h2>
+    <ul class="services">
+      <li><img src="assets/services/deepseek.svg" alt="" width="35" height="35" loading="lazy">DeepSeek</li>
+      <li><img src="assets/services/claude.svg" alt="" width="35" height="35" loading="lazy">Claude</li>
+      <li><img src="assets/services/gpt.svg" alt="" width="35" height="35" loading="lazy">OpenAI</li>
+      <li><img src="assets/services/gemini.svg" alt="" width="35" height="35" loading="lazy">Gemini</li>
+      <li><img src="assets/services/qwen.svg" alt="" width="35" height="35" loading="lazy">Qwen</li>
+      <li><img src="assets/services/zhipu.svg" alt="" width="35" height="35" loading="lazy">GLM</li>
+    </ul>
+    <p>也可用自己的 API 密钥，接入兼容 Anthropic Messages 或 OpenAI Chat Completions 的服务。</p>
+  </section>
   <section id="experience" class="experience" aria-labelledby="demo-title">
     <div class="page demo">
       <div class="demo-copy">
@@ -175,7 +265,7 @@
   <div class="download-intro">
     <p class="eyebrow">下载中心</p>
     <h2 id="download-title">下载 AILY</h2>
-    <p>iPhone 和安卓只做问答，不会代你操作手机。用 Mac 或 Windows，还能请 AILY 帮忙写代码，比如计算机上休息时间的函数。</p>
+    <p>手机上接着问，电脑上还能写代码。选好你的设备，再下载适合它的模型。</p>
     <button class="sculpture" type="button" aria-label="重播 AILY 标志的绘制动画" title="重播标志动画">
           <span class="object">
             <img src="assets/aily-crystal.webp" width="1736" height="1736" alt="蓝色透明玻璃带交织成的 AILY 三环标志" decoding="async" loading="lazy">
@@ -192,7 +282,7 @@
         <svg aria-hidden="true"><use href="#i-windows"/></svg>
         <div><h3 id="windows-name">Windows</h3><span>4.1.3 测试版 · x64</span></div>
       </div>
-      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-win-x64.zip" aria-label="下载 Windows 版 AILY 4.1.3 ZIP">下载 ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-win-x64.zip" aria-label="下载 ZIP · Windows 版 AILY 4.1.3">下载 ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>Windows 10 或 11，支持 CPU 推理。<strong>测试版未签名，Windows 可能显示 SmartScreen 警告。</strong></p>
       <details><summary>安装说明与文件校验</summary>
         <p>完整解压 ZIP，保留所有文件夹，打开 <b>AILY.exe</b>。若提示缺少运行库，可安装微软提供的 <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener">Visual C++ x64 运行库</a>。</p>
@@ -205,7 +295,7 @@
         <svg aria-hidden="true"><use href="#apple"/></svg>
         <div><h3 id="mac-name">Mac</h3><span>4.1.3 · Apple 芯片</span></div>
       </div>
-      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-mac-arm64.zip" aria-label="下载 Mac 版 AILY 4.1.3 ZIP">下载 ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-mac-arm64.zip" aria-label="下载 ZIP · Mac 版 AILY 4.1.3">下载 ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>macOS 13.3 或更高版本。支持 Metal 加速，已通过 Apple 公证。</p>
       <details><summary>安装说明与文件校验</summary>
         <p>解压 ZIP，把 <b>AILY.app</b> 拖到「应用程序」文件夹。此版本适用于 M 系列芯片的 Mac。</p>
@@ -230,7 +320,7 @@
         <svg aria-hidden="true"><use href="#i-android"/></svg>
         <div><h3 id="android-name">Android</h3><span>4.1.3 内测版 · ARM64</span></div>
       </div>
-      <a class="cta get" href="downloads/AILY-4.1.3-21-android-arm64.apk" download aria-label="下载 Android 版 AILY 4.1.3 APK">下载 APK<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="downloads/AILY-4.1.3-21-android-arm64.apk" download aria-label="下载 APK · Android 版 AILY 4.1.3">下载 APK<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>Android 10 或更高版本。需要内测邀请码，可从 3.0 版直接升级。</p>
       <details><summary>安装说明与文件校验</summary>
         <p>打开下载的 APK，按系统提示安装。首次使用请从侧栏进入「设置」，填写内测码。</p>
@@ -244,5 +334,7 @@
 <p class="release-links"><a href="https://github.com/CaliBG/aily/releases/tag/v4.1.3">版本说明</a><span aria-hidden="true">·</span><a href="https://github.com/CaliBG/aily/releases/download/v4.1.3/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
 </section>
 </main>
-<footer class="page"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a><div><a href="privacy.html">隐私说明</a><a href="https://calibg.github.io/aily-legal/terms.html">用户协议</a><a href="https://calibg.github.io/aily-legal/">技术支持</a></div><small>© 2026 AILY</small></footer>
+<div class="outro">
+<footer class="page"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a><div><a href="privacy.html">隐私说明</a><a href="https://calibg.github.io/aily-legal/terms.html">用户协议</a><a href="https://calibg.github.io/aily-legal/">技术支持</a><a href="assets/launch/NOTICES.txt">制作说明</a></div><small>© 2026 AILY</small></footer>
+</div>
 </body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AILY — Local &amp; Cloud AI</title>
 <meta name="description" content="Get AILY for Mac, Windows, iPhone or Android. Switch between cloud AI and a local GGUF model in the same chat.">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#050506">
 <meta name="apple-itunes-app" content="app-id=6792433955">
 <meta property="og:title" content="AILY · Local &amp; Cloud AI">
 <meta property="og:description" content="Switch models in the same chat. Keep writing offline with a model you downloaded.">
@@ -13,21 +13,21 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calibg.github.io/aily/en.html">
-<meta property="og:image" content="https://calibg.github.io/aily/assets/launch/share-en.jpg?v=boarding36">
-<meta property="og:image:alt" content="AILY on desktop and mobile">
+<meta property="og:image" content="https://calibg.github.io/aily/assets/launch/share-en.jpg?v=flight19-r1">
+<meta property="og:image:alt" content="AILY on iPhone continuing a Nasdaq-100 answer with a local model">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://calibg.github.io/aily/assets/launch/share-en.jpg?v=boarding36">
+<meta name="twitter:image" content="https://calibg.github.io/aily/assets/launch/share-en.jpg?v=flight19-r1">
 <link rel="canonical" href="https://calibg.github.io/aily/en.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="en" href="https://calibg.github.io/aily/en.html">
-<link rel="preload" as="image" imagesrcset="assets/launch/aily-en-small.webp?v=boarding36 1090w, assets/launch/aily-en.webp?v=boarding36 2000w" imagesizes="(max-width: 820px) 96vw, 52vw" type="image/webp">
-<link rel="preload" href="assets/kanit-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1228">
-<script src="app.js?v=trip24" defer></script>
+<link rel="preload" as="image" imagesrcset="assets/launch/aily-en-small.webp?v=flight19-r1 1250w, assets/launch/aily-en.webp?v=flight19-r1 2260w" imagesizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" fetchpriority="high">
+<link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=flight19-r1">
+<script src="app.js?v=flight19-r1" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -53,83 +53,162 @@
   <nav class="page" aria-label="Main navigation">
     <a class="brand" href="#top" aria-label="AILY home"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a>
     <div id="navigation">
-      <a href="#models">Models</a>
-      <a href="#features">Features</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#desktop">Desktop</a>
+      <a href="#features">Models</a>
       <a href="#experience">Demos</a>
-      <a href="https://github.com/CaliBG/aily/releases/tag/v4.1.3">Release notes</a>
-      <a href="https://calibg.github.io/aily-legal/">Support</a>
+      <a href="#download">Download</a>
     </div>
     <div class="nav-tools">
       <a class="lang" href="index.html" hreflang="zh-Hans" lang="zh-Hans" aria-label="简体中文">中文</a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <a class="support" href="#download">Download<svg aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </nav>
 </header>
 <main>
   <section id="about" class="hero" aria-labelledby="hero-title">
-    <div class="page">
-      <img width="3119" height="646" class="wordmark" src="assets/launch/wordmark.svg" alt="AILY" fetchpriority="high">
-      <div class="hero-grid">
-        <canvas class="signal" aria-hidden="true"></canvas>
-        <div class="pitch">
-          <h1 id="hero-title">Switch models. <br>Keep talking.</h1>
-          <p>Plan a meeting in the cloud at the gate. Lose Wi-Fi? Switch to a downloaded model and keep going in the same chat.</p>
-          <a class="more" href="#features">Explore AILY<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-        </div>
-        <div class="hero-actions">
-          <a class="cta main" data-primary href="#download"><span>Get AILY</span></a>
-          <a class="cta other" data-secondary href="#download"><span>All platforms</span></a>
-          <a class="trailer" href="./assets/launch/film-enh.mp4?v=trip24" aria-label="Watch the AILY film, 24 seconds">
-            <span class="still"><img src="assets/launch/film-enh.jpg?v=trip24" alt="" width="1600" height="900"><i aria-hidden="true"></i></span>
-            <span class="watch-line">Watch the film <time datetime="PT24S">0:24</time></span>
-          </a>
-        </div>
-        <figure class="product">
-          <img src="assets/launch/aily-en.webp?v=boarding36" srcset="assets/launch/aily-en-small.webp?v=boarding36 1090w, assets/launch/aily-en.webp?v=boarding36 2000w" sizes="(max-width: 820px) 96vw, 52vw" width="2000" height="1240" fetchpriority="high" alt="AILY on Mac and iPhone showing a meeting rescheduled in the same chat">
-        </figure>
+    <div class="hero-light" aria-hidden="true"></div>
+    <figure class="hero-object">
+      <img width="2260" height="2644" fetchpriority="high" src="assets/launch/aily-en.webp?v=flight19-r1" srcset="assets/launch/aily-en-small.webp?v=flight19-r1 1250w, assets/launch/aily-en.webp?v=flight19-r1 2260w" sizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" alt="AILY on iPhone continuing a Nasdaq-100 answer with a local model">
+    </figure>
+    <div class="page pitch">
+      <h1 id="hero-title">Same chat.<br>Even <em>offline.</em></h1>
+      <p>From cloud API to local AI, mid-chat.</p>
+      <div class="hero-actions">
+        <a class="cta main" data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download AILY</span></a>
+        <a class="cta trailer" href="assets/launch/film-enh.mp4?v=flight19-r1"><i class="play" aria-hidden="true"></i>Watch film <time datetime="PT19S">0:19</time></a>
       </div>
     </div>
   </section>
   <dialog class="trailer-dialog" aria-label="AILY film">
     <div class="film-head">
-      <span>Same Chat, Offline <small>· Sample chat</small></span>
+      <span>Same chat, offline <small>· Sample chat</small></span>
       <button type="button" aria-label="Close film">×</button>
     </div>
-    <video playsinline controls preload="none" aria-label="Switching from a cloud API to a local model to reschedule a meeting offline"><track kind="captions" label="English" srclang="en" src="assets/launch/voice-en.vtt?v=trip24"></video>
-    <a class="player-fallback" href="assets/launch/film-enh.mp4?v=trip24" hidden>Open film ↗</a>
+    <video playsinline controls preload="none" aria-label="The cloud reply stops at takeoff. Choose a downloaded model and send Continue. On Mac, ask AILY to write Python."><track kind="captions" label="English" srclang="en" src="assets/launch/voice-en.vtt?v=flight19-r1"></video>
+    <a class="player-fallback" href="assets/launch/film-enh.mp4?v=flight19-r1" hidden>Open film ↗</a>
   </dialog>
-  <section class="compat page" id="models" aria-labelledby="supported">
-    <h2 id="supported">Cloud models</h2>
-    <ul class="services">
-      <li><img src="assets/services/deepseek.svg" alt="" width="35" height="35" loading="lazy">DeepSeek</li>
-      <li><img src="assets/services/claude.svg" alt="" width="35" height="35" loading="lazy">Claude</li>
-      <li><img src="assets/services/gpt.svg" alt="" width="35" height="35" loading="lazy">OpenAI</li>
-      <li><img src="assets/services/gemini.svg" alt="" width="35" height="35" loading="lazy">Gemini</li>
-      <li><img src="assets/services/qwen.svg" alt="" width="35" height="35" loading="lazy">Qwen</li>
-      <li><img src="assets/services/zhipu.svg" alt="" width="35" height="35" loading="lazy">GLM</li>
-    </ul>
-    <p>Use your API key with services compatible with Anthropic Messages or OpenAI Chat Completions.</p>
-  </section>
-  <section class="features page" id="features" aria-labelledby="features-title">
-    <div class="feature-heading">
-      <p class="eyebrow">Features</p>
-      <h2 id="features-title">New model. <br><em>Same conversation.</em></h2>
-    </div>
-    <div class="feature-layout">
-      <div class="showcase" data-show="context">
-        <figure class="desktop-preview">
-          <img src="assets/launch/mac-en.webp?v=boarding36" width="1300" height="868" loading="lazy" decoding="async" alt="A cloud agenda and an offline note in one desktop chat">
-        </figure>
-        <div class="device small-device">
-          <img src="assets/launch/context-en.webp?v=boarding36" width="710" height="1544" loading="lazy" alt="Choosing a model within the same iPhone conversation">
-        </div>
-        <p class="preview-label">Desktop and mobile</p>
+  <section id="mobile" class="mobile sky" aria-labelledby="mobile-title">
+    <div class="page">
+      <div class="question">
+        <h2 class="cursor" id="mobile-title">A reply cut short at takeoff.</h2>
+        <p>What is the Nasdaq-100?</p>
       </div>
+      <div class="answers">
+        <figure class="cloud">
+          <figcaption><svg aria-hidden="true"><use href="#i-cloud"/></svg>Cloud API</figcaption>
+          <blockquote>For example, say A has a larger weight than B. If both stocks rise by the same percentage,</blockquote>
+          <p><i></i>Connection lost</p>
+        </figure>
+        <figure class="local">
+          <figcaption><svg aria-hidden="true"><use href="#i-cpu"/></svg>Local model</figcaption>
+          <blockquote>A moves the index more. Both stocks rose by the same percentage. The difference is how much each one counts.</blockquote>
+          <p><svg aria-hidden="true"><use href="#i-context"/></svg>Switch to local and send “Continue.”</p>
+        </figure>
+      </div>
+      <div class="story-header">
+        <h2 class="cursor">Pick up where you left off.</h2>
+        <div class="arrows" hidden>
+          <button type="button" aria-label="Previous photo" aria-controls="story"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" aria-label="Next photo" aria-controls="story"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <div class="story" id="story" role="group" tabindex="0" aria-label="Changing models on your phone">
+        <figure>
+          <img src="assets/studio/gate-en.webp" srcset="assets/studio/gate-en-sm.webp 582w, assets/studio/gate-en.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="A phone at the gate showing a cloud reply about the Nasdaq-100">
+          <figcaption><h3>At the gate.</h3><p>Download a model that fits your phone before you board. While online, ask your question through your own API.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/studio/seat-en.webp" srcset="assets/studio/seat-en-sm.webp 582w, assets/studio/seat-en.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="Local and cloud model options in AILY on a tray table">
+          <figcaption><h3>At takeoff.</h3><p>The connection drops mid-sentence. Open the model menu at the top of the chat and select your downloaded model.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/studio/flight-en.webp" srcset="assets/studio/flight-en-sm.webp 582w, assets/studio/flight-en.webp 1020w" sizes="(max-width:700px) 76vw, min(27vw, 500px)" width="1020" height="1275" loading="lazy" decoding="async" alt="A phone by the airplane window continuing the same answer offline">
+          <figcaption><h3>Send “Continue.”</h3><p>The local model picks up the example about stock weights. Your question and the partial reply are right there on this phone.</p></figcaption>
+        </figure>
+      </div>
+      <p class="credit">iPhone and Android are for Q&amp;A. This is a sample conversation. Replies vary by model.</p>
+    </div>
+  </section>
+  <section class="computer" id="desktop" aria-labelledby="coding-title">
+    <div class="page">
+      <h2 class="cursor" id="coding-title">Write Python with AILY.</h2>
+      <p class="deck">Rank the sectors in a CSV by weight, on Mac or Windows.</p>
+      <div class="computer-layout">
+        <figure class="notebook">
+          <img class="housing" src="assets/studio/macbook.webp" width="830" height="503" loading="lazy" alt="">
+          <div class="display">
+            <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>File　Edit　View　Window　Help</span><small>9:41</small></div>
+            <div class="app-window">
+              <video id="coding" muted playsinline preload="none" poster="assets/studio/code-en.webp" data-src="assets/studio/code-en.mp4" width="1410" height="1104" aria-label="Entering a prompt in AILY on Mac, generating and copying a Python script to rank sectors"></video>
+              <svg class="pointer" viewBox="0 0 22 29" aria-hidden="true"><path d="M2 2v23l6-6 4 8 4-2-4-8h8Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="black"/></svg>
+            </div>
+          </div>
+          <figcaption>
+            <div class="transport" hidden>
+              <button type="button" class="run-code" aria-controls="coding" aria-label="Play demo"><i class="play" aria-hidden="true"></i></button>
+              <input type="range" min="0" max="11.6" step=".01" value="0" aria-label="Code demo timeline">
+              <span>0:00 / 0:11</span>
+            </div>
+            <span class="credit">Mac demo replay · Local Qwen3.5 0.8B</span>
+          </figcaption>
+        </figure>
+        <div class="sequence" role="group" aria-label="Jump to a step in the coding demo">
+          <button type="button" data-seek="0" aria-controls="coding" aria-pressed="true"><b>Describe the task</b><span>Write Python to rank the top 3 sectors by total weight in holdings.csv.</span></button>
+          <button type="button" data-seek="2.47" aria-controls="coding" aria-pressed="false"><b>Follow the code</b><span>Read the file one row at a time and add up weights for each sector.</span></button>
+          <button type="button" data-seek="8.28" aria-controls="coding" aria-pressed="false"><b>Copy the result</b><span>Use most_common(3) to get the leaders. Copy and review the script before running it.</span></button>
+          <a class="view-source" href="#sample"><svg aria-hidden="true"><use href="#i-down"/></svg>Read the full script</a>
+          <noscript><a href="assets/studio/code-en.mp4">Play the recording</a></noscript>
+        </div>
+      </div>
+      <details id="sample">
+        <summary>holdings.py <span>Sample code</span></summary>
+        <div class="source-panel">
+          <pre tabindex="0"><code>import csv
+from collections import Counter
+
+# Read the CSV
+with open(&#x27;holdings.csv&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    reader = csv.DictReader(f)
+    totals = Counter()
+    for row in reader:
+        sector = row[&#x27;sector&#x27;]
+        weight = float(row[&#x27;weight&#x27;])
+        totals[sector] += weight
+
+# Print top 3 sectors
+for sector, weight in totals.most_common(3):
+    print(f&quot;{sector}: {weight}&quot;)</code></pre>
+          <div><p>This example reads holdings.csv in the current directory. Each row needs a sector name and a numeric weight.</p>
+          <button type="button" class="copy-code cta" hidden>Copy code</button>
+          <a href="assets/studio/holdings.csv" download>Download sample CSV<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+          <span role="status"></span></div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="page">
+      <h2 class="cursor" id="features-title">Choose how AILY runs.</h2>
+      <p class="deck">Connect your own API or choose a local model for your device.</p>
+      <div class="feature-layout">
+        <div class="showcase" data-show="context">
+          <figure class="desktop-preview">
+            <img class="housing" src="assets/studio/imac.webp" width="1024" height="1024" loading="lazy" alt="">
+            <div class="display">
+              <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>File　Edit　View　Window　Help</span><small>9:41</small></div>
+              <img class="imac-app" src="assets/studio/context-en.webp?v=flight19-r1" width="1696" height="1280" loading="lazy" decoding="async" alt="A sample Nasdaq-100 conversation in AILY on iMac">
+            </div>
+          </figure>
+          <div class="device small-device">
+            <img src="assets/launch/context-en.webp?v=flight19-r1" width="710" height="1544" loading="lazy" alt="Choosing a model in an iPhone conversation">
+          </div>
+          <p class="preview-label">Mac and iPhone · Localized previews</p>
+        </div>
       <div class="tools" aria-label="Choose a feature">
         <article data-view="context">
           <h3><button aria-expanded="true" aria-controls="tool-context"><svg aria-hidden="true"><use href="#i-context"/></svg>Keep the context<span></span></button></h3>
-          <div id="tool-context"><p>At the gate, plan a 10 AM meeting using a cloud API. In flight, switch to a local model. “Push it back 30 min. Draft a note.” The new time is 10:30. Maya, Studio B and the agenda are all still there.</p><small>History stays on this device. Chats don’t sync automatically between devices.</small></div>
+          <div id="tool-context"><p>If the cloud reply stops midway, choose a downloaded model and send “Continue.” The local model gets your question and the unfinished answer in the current context.</p><small>Chat history stays on this device. It doesn’t sync across devices.</small></div>
         </article>
         <article data-view="local">
           <h3><button aria-expanded="false" aria-controls="tool-local"><svg aria-hidden="true"><use href="#i-cpu"/></svg>Work offline<span></span></button></h3>
@@ -145,8 +224,20 @@
         </article>
       </div>
     </div>
+    </div>
   </section>
-
+  <section class="compat page" id="models" aria-labelledby="supported">
+    <h2 id="supported">Cloud models</h2>
+    <ul class="services">
+      <li><img src="assets/services/deepseek.svg" alt="" width="35" height="35" loading="lazy">DeepSeek</li>
+      <li><img src="assets/services/claude.svg" alt="" width="35" height="35" loading="lazy">Claude</li>
+      <li><img src="assets/services/gpt.svg" alt="" width="35" height="35" loading="lazy">OpenAI</li>
+      <li><img src="assets/services/gemini.svg" alt="" width="35" height="35" loading="lazy">Gemini</li>
+      <li><img src="assets/services/qwen.svg" alt="" width="35" height="35" loading="lazy">Qwen</li>
+      <li><img src="assets/services/zhipu.svg" alt="" width="35" height="35" loading="lazy">GLM</li>
+    </ul>
+    <p>Use your API key with services compatible with Anthropic Messages or OpenAI Chat Completions.</p>
+  </section>
   <section id="experience" class="experience" aria-labelledby="demo-title">
     <div class="page demo">
       <div class="demo-copy">
@@ -175,7 +266,7 @@
   <div class="download-intro">
     <p class="eyebrow">Downloads</p>
     <h2 id="download-title">Get AILY</h2>
-    <p>Start a chat on your phone or computer.</p>
+    <p>Continue the conversation on your phone or write code at your desk. Pick your device, then download a local model that fits.</p>
     <button class="sculpture" type="button" aria-label="Replay the AILY logo animation" title="Replay logo animation">
           <span class="object">
             <img src="assets/aily-crystal.webp" width="1736" height="1736" alt="The three loops of the AILY logo in blue glass" decoding="async" loading="lazy">
@@ -192,7 +283,7 @@
         <svg aria-hidden="true"><use href="#i-windows"/></svg>
         <div><h3 id="windows-name">Windows</h3><span>4.1.3 beta · x64</span></div>
       </div>
-      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-win-x64.zip" aria-label="Download AILY 4.1.3 for Windows as a ZIP">Get ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-win-x64.zip" aria-label="Get ZIP · AILY 4.1.3 for Windows">Get ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>Windows 10 or 11 with CPU inference. <strong>This beta is unsigned. Windows may show a SmartScreen warning.</strong></p>
       <details><summary>Installation and checksum</summary>
         <p>Extract the whole ZIP, keeping all folders together. Run <b>AILY.exe</b>. If a runtime is missing, install Microsoft’s <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" rel="noopener">Visual C++ x64 Redistributable</a>.</p>
@@ -205,7 +296,7 @@
         <svg aria-hidden="true"><use href="#apple"/></svg>
         <div><h3 id="mac-name">Mac</h3><span>4.1.3 · Apple silicon</span></div>
       </div>
-      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-mac-arm64.zip" aria-label="Download AILY 4.1.3 for Mac as a ZIP">Get ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="https://github.com/CaliBG/aily/releases/download/v4.1.3/AILY-4.1.3-mac-arm64.zip" aria-label="Get ZIP · AILY 4.1.3 for Mac">Get ZIP<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>macOS 13.3 or later. Metal acceleration. Notarized by Apple.</p>
       <details><summary>Installation and checksum</summary>
         <p>Unzip the file and drag <b>AILY.app</b> to Applications. For Macs with an M-series chip.</p>
@@ -230,7 +321,7 @@
         <svg aria-hidden="true"><use href="#i-android"/></svg>
         <div><h3 id="android-name">Android</h3><span>4.1.3 private beta · ARM64</span></div>
       </div>
-      <a class="cta get" href="downloads/AILY-4.1.3-21-android-arm64.apk" download aria-label="Download the AILY 4.1.3 APK for Android">Get APK<svg aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="cta get" href="downloads/AILY-4.1.3-21-android-arm64.apk" download aria-label="Get APK · AILY 4.1.3 for Android">Get APK<svg aria-hidden="true"><use href="#i-download"/></svg></a>
       <p>Android 10 or later. Beta invitation required. You can update directly from version 3.0.</p>
       <details><summary>Installation and checksum</summary>
         <p>Open the APK and follow the installation prompts. On first use, open Settings in the sidebar and enter your invitation code.</p>
@@ -244,5 +335,7 @@
 <p class="release-links"><a href="https://github.com/CaliBG/aily/releases/tag/v4.1.3">Release notes</a><span aria-hidden="true">·</span><a href="https://github.com/CaliBG/aily/releases/download/v4.1.3/SHA256SUMS.txt">SHA-256 checksums</a></p>
 </section>
 </main>
-<footer class="page"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a><div><a href="privacy-en.html">Privacy</a><a href="https://calibg.github.io/aily-legal/terms.html">Terms</a><a href="https://calibg.github.io/aily-legal/">Support</a></div><small>© 2026 AILY</small></footer>
+<div class="outro">
+<footer class="page"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a><div><a href="privacy-en.html">Privacy</a><a href="https://calibg.github.io/aily-legal/terms.html">Terms</a><a href="https://calibg.github.io/aily-legal/">Support</a><a href="assets/launch/NOTICES.txt">Credits</a></div><small>© 2026 AILY</small></footer>
+</div>
 </body></html>
