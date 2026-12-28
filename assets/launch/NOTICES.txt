@@ -1,7 +1,6 @@
-AILY   /   Same Chat, Offline   /   断网，接着聊
+AILY   /   Same Chat, Offline   /   断网，接着问
 
-The AILY interface was captured using isolated examples. The meeting dialogue
-was written for the campaign. The English desktop placeholder was localized
+The AILY interface was captured using isolated examples. The travel photography scenario uses a sample cloud conversation. The reply was produced by Qwen3.5 0.8B using that context. Deixis 0.8B located the model library on two supplied demo screenshots. The desktop app marks the predicted position and leaves the click to the user. The English sample dialogue was written for the campaign. The English desktop placeholder was localized
 for this demonstration. Model responses vary. Screens may differ by platform.
 The film and the two product photographs use composited screen captures.
 The airport and cabin backgrounds, blue aircraft and keycap were created with image generation.
