@@ -1,10 +1,12 @@
-AILY   /   One More Chapter   /   书未眠
+AILY   /   Same Chat, Offline   /   断网，接着聊
 
-The AILY interface was captured using isolated examples. The bookshop dialogue
+The AILY interface was captured using isolated examples. The meeting dialogue
 was written for the campaign. The English desktop placeholder was localized
 for this demonstration. Model responses vary. Screens may differ by platform.
 The film and the two product photographs use composited screen captures.
-The airplane and bookshop settings were created with image generation.
+The airport and cabin backgrounds, blue aircraft and keycap were created with image generation.
+Native menus were captured separately and timed to the demonstration.
+The API examples require compatible chat protocols. No automatic failover or device sync is implied.
 
 The campaign uses AILY artwork and user-provided device presentation assets.
 The hand plate comes from the supplied AISLAND production. The MacBook Pro
@@ -12,8 +14,10 @@ artwork and Chroma Blue desktop wallpaper come from macOS. Apple retains
 ownership of its device artwork and trademarks. The Kanit font is by the
 Kanit Project Authors, SIL Open Font License 1.1.
 
-The Mandarin and English narration and instrumental soundtrack were made
-with Sound. Audio effects below are CC0 1.0. They were trimmed, faded,
+The Mandarin and English male narration and the instrumental score were made
+with Sound. The dialogue is edited from synthetic performances. The score
+uses two additional eight-second sections taken from the same track.
+The service icons are from LobeHub under the MIT license (2023). Audio effects below are CC0 1.0. They were trimmed, faded,
 retimed where applicable and mixed for these films.
 https://creativecommons.org/publicdomain/zero/1.0/
 

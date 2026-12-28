@@ -1,4 +1,5 @@
 const english = document.documentElement.lang === 'en'
+const mediaVersion = '?v=boarding36'
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -21,7 +22,7 @@ if (platform) {
   const product=entry.querySelector('h3').textContent
   primary.querySelector('span').textContent = ui('下载 '+product+' 版','Get for '+product)
   if (platform === 'mac') entry.parentNode.prepend(entry)
-  if (platform === 'windows') q('.desktop-preview img').src = ui('assets/launch/windows-zh.webp','assets/launch/windows-en.webp')
+  if (platform === 'windows') q('.desktop-preview img').src = ui('assets/launch/windows-zh.webp','assets/launch/windows-en.webp') + mediaVersion
 } else {
   const secondary=q('[data-secondary]')
   secondary.setAttribute('href','#features')
@@ -109,19 +110,19 @@ sculpture.addEventListener('pointerleave',()=>{object.style.removeProperty('--dx
 const previews=english?{
   context:['Choosing a model in one iPhone conversation','Desktop and iPhone · Sample chat'],
   local:['Downloading or importing a model','iPhone · Local model library'],
-  cloud:['First draft of a sign for a late-night bookshop','iPhone · Cloud model'],
+  cloud:['Cloud provider menu with a custom compatible endpoint','iPhone · Cloud APIs'],
   controls:['Temperature, context and sampling parameters','iPhone · Local model settings']
 }:{
   context:['在同一段对话里选择模型','桌面端与 iPhone · 示例对话'],
   local:['本地模型管理中的下载与导入选项','iPhone · 本地模型库'],
-  cloud:['云端模型为深夜书店写的第一稿招牌','iPhone · 云端模型'],
+  cloud:['云端服务商菜单和自定义兼容接口选项','iPhone · 云端 API'],
   controls:['温度、上下文与采样参数','iPhone · 本地模型设置']
 }
 const tools=[...document.querySelectorAll('.tools article')]
 const showcase=q('.showcase'), featureImage=q('.small-device img')
 function showFeature(name,focusPreview=false){
   const [alt,label]=previews[name]
-  const src='launch/'+name+ui('-zh.webp','-en.webp')
+  const src='launch/'+name+ui('-zh.webp','-en.webp') + mediaVersion
   showcase.dataset.show=name
   featureImage.alt=alt
   if(featureImage.getAttribute('src')!=='assets/'+src)featureImage.src='assets/'+src
@@ -235,8 +236,8 @@ if (typeof reel.showModal === 'function') {
     const cut = matchMedia('(max-aspect-ratio:4/5)').matches ? 'v' : 'h'
     const film = 'assets/launch/film-' + (english ? 'en' : 'zh') + cut
     reel.classList.toggle('portrait', cut === 'v')
-    spot.poster = film + '.jpg'
-    spot.src = film + '.mp4'
+    spot.poster = film + '.jpg' + mediaVersion
+    spot.src = film + '.mp4' + mediaVersion
     alternative.href = spot.src
     alternative.hidden = true
     reel.showModal()
