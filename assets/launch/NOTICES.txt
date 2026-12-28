@@ -1,9 +1,17 @@
 AILY   /   Same Chat, Offline   /   断网，接着问
 
-The AILY interface was captured using isolated examples. The travel photography scenario uses a sample cloud conversation. The reply was produced by Qwen3.5 0.8B using that context. Deixis 0.8B located the model library on two supplied demo screenshots. The desktop app marks the predicted position and leaves the click to the user. The English sample dialogue was written for the campaign. The English desktop placeholder was localized
+The Mandarin film is an edited product demonstration. Its flight and initial
+cloud chat are illustrative. The connection error was simulated in an
+isolated iPhone test. The local retry button and model change were captured
+in AILY. AILY's local Qwen3.5 0.8B run on a Mac produced the answer from the
+same conversation. We replayed it in the phone interface for clarity. The
+timing does not measure hardware performance. The model also generated a
+JavaScript function. A separately built demo page runs the function in a
+browser. The desktop sequence replays actions performed by a user.
+The English sample dialogue was written for the campaign. The English desktop placeholder was localized
 for this demonstration. Model responses vary. Screens may differ by platform.
 The film and the two product photographs use composited screen captures.
-The airport and cabin backgrounds, blue aircraft and keycap were created with image generation.
+The wing view, airport and cabin backgrounds, blue aircraft and keycap were created with image generation.
 Native menus were captured separately and timed to the demonstration.
 The API examples require compatible chat protocols. No automatic failover or device sync is implied.
 
