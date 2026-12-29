@@ -30,22 +30,20 @@
 .cover-devices img {width:100%;display:block}
 .cover-mac,.cover-phone {position:absolute;filter:drop-shadow(0 1.7cqw 1.65cqw #17357030)}
 .cover-mac {left:-1%;top:0;width:92%}
-.cover-mac>img {clip-path:inset(83.1% 0 0)}
+.cover-mac:after {content:"";position:absolute;inset:1.87% 13.8% 20.77%;background:#020204}
+.cover-mac>img {position:relative;z-index:1;pointer-events:none}
 .cover-mac:before {content:"";position:absolute;inset:93% 6% 5%;background:#0a1a4480;box-shadow:0 .6cqw .95cqw #0a183572;border-radius:50%}
+/* The front plate owns the camera cutout. Trace its opening at full browser resolution. */
 .cover-screen {
-  position:absolute;left:13.95%;width:72.1%;top:2.05%;aspect-ratio:1512/985;
-  background:#050507;border-radius:1.75% 1.75% 0 0 / 2.7% 2.7% 0 0;
-  box-shadow:0 0 0 1.03cqw #050507,0 0 0 1.16cqw #51525b,0 0 0 1.23cqw #b0b4bf;
+  position:absolute;left:14.09639%;top:2.18688%;width:71.80723%;height:76.73956%;
+  clip-path:url(#mac-aperture);overflow:hidden;z-index:2
 }
-.cover-screen>img {border-radius:inherit}
-.cover-screen:after {content:"";position:absolute;inset:99.95% -1.03cqw auto;height:2.4cqw;background:linear-gradient(#050507 25%,#18181c 95%,#09090b)}
+.cover-screen>img {height:100%}
 .cover-window {position:absolute;top:8.8%;width:68%;left:16%;box-shadow:0 1cqw 2.2cqw #0005;overflow:hidden;border-radius:.92cqw}
 .cover-phone {width:24%;right:4%;bottom:0}
-.cover-phone:before {content:"";position:absolute;inset:96% 13% 1%;background:#1d29545e;box-shadow:0 .48cqw .75cqw #05143066;border-radius:50%;z-index:-1}
-.cover-phone>div {position:absolute;inset:2.54% 5.48%;overflow:hidden;background:#fafafa;clip-path:url(#phone-edge)}
-.cover-phone>div img {height:100%}
-.cover-phone .status {height:auto;position:absolute;top:0;left:0;width:100%;background:linear-gradient(white,#f7f7f7);fill:#111}
-.cover-phone>div:after {content:"";position:absolute;bottom:1.04%;left:33%;width:34%;height:.57%;background:#101018;border-radius:99px}
+.cover-phone:before {content:"";position:absolute;inset:97% 13% 1%;background:#1d295428;box-shadow:0 .48cqw .75cqw #05143035;border-radius:50%;z-index:-1}
+.cover-phone>svg {display:block;width:100%;height:auto;aspect-ratio:986/1998}
+.cover-phone text {font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
 @media(min-width:821px){.masthead #navigation{position:absolute;left:50%;transform:translateX(-50%)}}
 @media(max-width:1000px){.nav-get{display:none}}
 @media(max-width:820px){

@@ -27,14 +27,16 @@
 <link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=display-5">
 <link rel="stylesheet" href="studio.css?v=display-5">
-<link rel="stylesheet" href="cover.css?v=light-7">
+<link rel="stylesheet" href="cover.css?v=fit-8">
 <script src="cover.js?v=light-7" defer></script>
 <script src="app.js?v=light-7" defer></script>
 <script src="studio.js?v=display-5" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
-<clipPath id="phone-edge" clipPathUnits="objectBoundingBox"><path d="M.214 0H.786C.87 0 .898 .006 .93 .018S1 .054 1 .099V.901C1 .946 .962 .97 .93 .982S.87 1 .786 1H.214C.13 1 .102 .994 .07 .982S0 .946 0 .901V.099C0 .054 .038 .03 .07 .018S.13 0 .214 0Z"/></clipPath>
+<clipPath id="mac-aperture" clipPathUnits="objectBoundingBox">
+  <path d="M0 1V.024Q0 0 .0155 0H.434Q.438 0 .438 .006V.022Q.438 .036 .447 .036H.553Q.562 .036 .562 .022V.006Q.562 0 .566 0H.9845Q1 0 1 .024V1Z"/>
+</clipPath>
 <symbol id="apple" viewBox="0 0 24 24"><path d="M17.1 1c.15 1.4-.43 2.83-1.27 3.85-.88 1.02-2.31 1.81-3.76 1.7-.19-1.38.55-2.87 1.34-3.76C14.24 1.85 15.83 1.1 17.1 1ZM20.95 17.17c-.45 1.12-.66 1.62-1.23 2.54-.81 1.26-1.96 2.87-3.39 2.9-1.26.02-1.59-.83-3.32-.82-1.71.01-2.08.85-3.34.83-1.44-.02-2.51-1.47-3.32-2.73-2.28-3.52-2.54-7.64-1.13-9.81C6.21 8.54 7.77 7.6 9.23 7.6c1.49 0 2.43.82 3.67.82 1.2 0 1.94-.82 3.65-.82 1.31 0 2.69.72 3.68 1.97-3.25 1.78-2.69 6.43.72 7.6Z"/></symbol>
 <symbol id="i-android" viewBox="0 0 24 24"><path d="M17.74 8.41 19.9 4.7a.48.48 0 0 0-.83-.49l-2.18 3.76a12.45 12.45 0 0 0-9.78 0L4.93 4.21a.48.48 0 0 0-.83.49l2.16 3.71A11.5 11.5 0 0 0 .5 17.67h23a11.5 11.5 0 0 0-5.76-9.26ZM6.73 14.33a1 1 0 1 1 .01-2 1 1 0 0 1-.01 2Zm10.54 0a1 1 0 1 1 .01-2 1 1 0 0 1-.01 2Z" fill-rule="evenodd"/></symbol>
 <symbol id="i-windows" viewBox="0 0 24 24"><path d="M2 2h9.25v9.25H2zm10.75 0H22v9.25h-9.25zM2 12.75h9.25V22H2zm10.75 0H22V22h-9.25z"/></symbol>
@@ -84,7 +86,7 @@
       <figure class="cover-devices" role="img" aria-label="MacBook Pro 和 iPhone 上的 AILY，演示从云端切到本地模型后继续回答">
         <div class="cover-mac">
           <div class="cover-screen">
-            <img src="assets/cover/pro-zh.webp" alt="">
+            <img src="assets/cover/pro-zh.webp?v=fit-8" alt="">
             <div class="cover-window">
               <img fetchpriority="high" src="assets/studio/context-zh.webp" alt="">
               <span class="window-lights"><i></i><i></i><i></i></span>
@@ -93,15 +95,29 @@
           <img src="assets/cover/macbook-pro-space-gray.png" alt="">
         </div>
         <div class="cover-phone">
-          <img src="assets/stage/phone.webp" alt="">
-          <div><img src="assets/stage/chat-zh.webp" alt=""><svg class="status" viewBox="0 0 402 56" aria-hidden="true">
-              <text x="76" y="37" text-anchor="middle" font-size="17" font-weight="600">10:14</text>
+          <svg viewBox="0 0 986 1998" aria-hidden="true">
+            <defs>
+              <!-- Body bounds 27,19 to 959,1979. Follow the housing, inset 30 on each edge. -->
+              <clipPath id="phone-edge">
+                <path d="M200 49H786C865 49 929 113 929 192V1806C929 1885 865 1949 786 1949H200C121 1949 57 1885 57 1806V192C57 113 121 49 200 49Z"/>
+              </clipPath>
+              <linearGradient id="status-bg" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f7f7f7"/></linearGradient>
+            </defs>
+            <image href="assets/stage/phone.webp" width="986" height="1998"/>
+            <g clip-path="url(#phone-edge)">
+              <image href="assets/stage/chat-zh.webp" x="57" y="49" width="872" height="1900" preserveAspectRatio="none"/>
+              <g transform="translate(57 49) scale(2.169154)" fill="#111">
+                <rect width="402" height="56" fill="url(#status-bg)"/>
+                <text x="76" y="37" text-anchor="middle" font-size="17" font-weight="600">10:14</text>
               <rect x="138" y="12" width="126" height="37" rx="18.5" fill="#020204"/>
               <circle cx="245" cy="30.5" r="8" fill="#0c101a"/><circle cx="246" cy="29" r="3.6" fill="#162443"/>
               <path d="M298 34v-3m5 3v-6m5 6v-9m5 9V22" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
               <path d="M319 26q9-8 18 0m-15 4q6-5 12 0m-9 4q3-3 6 0" fill="none" stroke="#111" stroke-width="3"/>
               <rect x="344" y="23" width="25" height="12" rx="3.5" fill="none" stroke="#888"/><rect x="346" y="25" width="21" height="8" rx="2"/><path d="M370 27q4 2 0 4" fill="#777"/>
-            </svg></div>
+              </g>
+              <rect x="345" y="1918" width="296" height="11" rx="5.5" fill="#101018"/>
+            </g>
+          </svg>
         </div>
       </figure>
     </div>
