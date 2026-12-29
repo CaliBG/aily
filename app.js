@@ -24,7 +24,7 @@ function prepareNavigation(){
 }
 prepareNavigation()
 const english = document.documentElement.lang === 'en'
-const mediaVersion = '?v=flight19-r1'
+const mediaVersion = '?v=display-4'
 const filmVersion = mediaVersion
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
@@ -102,34 +102,6 @@ addEventListener('scroll',updateOnFrame,{passive:true})
 addEventListener('resize',updateOnFrame)
 updateNavigation()
 
-// A single-colour signature, also fully readable without JS.
-const markButton=q('.brand-motion'), signature=q('.signature')
-function draw(){
-  if(reduced.matches||document.hidden)return
-  signature.classList.remove('drawing')
-  void signature.offsetWidth
-  signature.classList.add('drawing')
-}
-function configureMotion(){
-  signature.classList.remove('drawing')
-  markButton.disabled=reduced.matches
-  if(reduced.matches)markButton.removeAttribute('title')
-  else markButton.title=ui('重播标志动画','Replay logo animation')
-}
-configureMotion()
-reduced.addEventListener('change',configureMotion)
-markButton.addEventListener('click',draw)
-signature.addEventListener('animationend',event=>{if(event.animationName==='sign')signature.classList.remove('drawing')})
-if ('IntersectionObserver' in window) {
-  const watchLogo = new IntersectionObserver(entries => {
-    if (entries.at(-1).isIntersecting) {
-      draw()
-      watchLogo.disconnect()
-    }
-  }, {threshold:.38})
-  watchLogo.observe(markButton)
-}
-
 // Keep the two feature previews in sync without linking the two devices.
 const previews=english ? {
   context:['Choose a model in the current chat','Sample Nasdaq-100 conversation'],
@@ -150,11 +122,11 @@ function showFeature(name){
   const [mobile,mac]=previews[name]
   showcase.dataset.show=name
   showcase.closest(".phone-scene").dataset.current=name
-  ;[[q('.small-device img'),'assets/launch/',mobile],[q('.imac-app'),'assets/studio/',prefix+mac]].forEach(([img,folder,alt])=>{
+  ;[[q('.small-device img'),'assets/launch/',mobile],[q('.desktop-app'),'assets/studio/',prefix+mac]].forEach(([img,folder,alt])=>{
     img.alt=alt
     if(img.getAttribute('src')!==folder+suffix){
       img.src=folder+suffix
-      if(img.classList.contains('imac-app'))return
+      if(img.classList.contains('desktop-app'))return
       const expected=img.src
       img.decode().then(()=>{
         if(!reduced.matches&&img.src===expected)img.animate?.([{opacity:.42},{opacity:1}],{duration:345,easing:'ease-out'})
@@ -204,276 +176,45 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('h2.cursor,.answers').forEach(el=>chapter.observe(el))
 }
 
-// Native touch scrolling, with equivalent controls for mouse and keyboard.
-const gallery=q('#story'),arrows=q('.arrows')
-const [back,next]=arrows.querySelectorAll('button')
-function measureStory(){
-  const more=gallery.scrollWidth-gallery.clientWidth
-  arrows.hidden=more<2
-  gallery.tabIndex=more<2?-1:0
-  back.disabled=gallery.scrollLeft<4
-  next.disabled=gallery.scrollLeft>=more-4
-}
-function flipPage(dir){
-  const step=gallery.children[1].offsetLeft-gallery.children[0].offsetLeft
-  gallery.scrollTo({left:(Math.round(gallery.scrollLeft/step)+dir)*step,behavior:reduced.matches?'instant':'smooth'})
-}
-gallery.addEventListener('keydown',event=>{
-  if(arrows.hidden||!['ArrowLeft','ArrowRight'].includes(event.key))return
-  event.preventDefault()
-  flipPage(event.key==='ArrowRight'?1:-1)
-})
-back.onclick=()=>flipPage(-1)
-next.onclick=()=>flipPage(1)
-gallery.addEventListener('scroll',measureStory,{passive:true})
-addEventListener('resize',measureStory)
-measureStory()
-
-// Both clips are first-party recordings. Only play when the visitor asks.
-const movie=q('#movie'), button=q('#watch'), note=q('#note')
-const demos=[...document.querySelectorAll('.demo-select button')]
-const clips=english?[
-  {file:'demo.mp4',poster:'reply.png',title:'One line about<br>the sea.',
-   description:'Start with a sentence in English. Ask AILY to turn it into a short passage in Chinese, in the same chat.',
-   note:'iOS simulator · Scripted example in Chinese',label:'A writing example on iPhone'},
-  {file:'local.mp4',poster:'local.png',title:'On your phone.<br>On its own.',
-   description:'Ask the local model to try again. See the generation speed, token count and memory use above the input field.',
-   note:'Android simulator · Local inference with SmolVLM 256M',label:'Regenerating an answer locally on Android'}
-]:[
-  {file:'demo.mp4',poster:'reply.png',title:'从一句英文，<br>写到一片海。',
-   description:'让 AILY 先写一句关于海的英文，再沿用这句话，展开成一段中文散文。',
-   note:'iOS 模拟器录屏 · 预设回复演示',label:'AILY 对话逐字渐显演示'},
-  {file:'local.mp4',poster:'local.png',title:'让手机，<br>自己来回答。',
-   description:'让本地模型重新回答同一个问题。输入框上方的统计面板，会显示生成速度、词元数量和内存占用。',
-   note:'安卓模拟器录屏 · SmolVLM 256M 本地推理',label:'安卓本地模型重新生成回复'}
-]
-function setPlay(playing){
-  q('#watch span').textContent=english?
-    (playing?'Pause':movie.ended?'Replay':movie.currentTime?'Resume':'Play demo'):
-    playing?'暂停播放':movie.ended?'重新播放':movie.currentTime?'继续播放':'播放对话'
-  q('#watch i').classList.toggle('pause',playing)
-}
-function clock(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
-function updateTime(){
-  q('.time').textContent=Number.isFinite(movie.duration)?clock(movie.currentTime)+' / '+clock(movie.duration):''
-}
-movie.addEventListener('loadedmetadata',updateTime)
-movie.addEventListener('timeupdate',updateTime)
-movie.addEventListener('pause',()=>setPlay(false))
-movie.addEventListener('ended',()=>setPlay(false))
-movie.addEventListener('playing',()=>setPlay(true))
-button.onclick=async()=>{
-  if(!movie.paused){movie.pause();return}
-  try{
-    if(movie.ended)movie.currentTime=0
-    const started=movie.play()
-    if(phoneLayout.matches)movie.scrollIntoView({block:'center'})
-    await started
-  }catch(error){
-    if(error.name==='AbortError')return
-    const fallback=document.createElement('a')
-    fallback.href=movie.getAttribute('src')
-    fallback.textContent=ui('打开 MP4 录屏','Open MP4 recording')
-    note.replaceChildren(fallback)
-  }
-}
-movie.onclick=()=>button.click()
-demos.forEach((control,i)=>control.onclick=()=>{
-  if(control.getAttribute('aria-pressed')==='true')return
-  const clip=clips[i]
-  demos.forEach(b=>b.setAttribute('aria-pressed',String(control===b)))
-  movie.pause()
-  movie.parentNode.classList.toggle('droid',!!i)
-  q('#demo-title').innerHTML=clip.title
-  q('.description').textContent=clip.description
-  note.textContent=clip.note
-  movie.poster='assets/'+clip.poster
-  movie.src='assets/'+clip.file
-  movie.setAttribute('aria-label',clip.label)
-  movie.load()
-  setPlay(false)
-  updateTime()
-})
-if('IntersectionObserver' in window){
-  new IntersectionObserver(entries=>{
-    if(entries.at(-1).intersectionRatio<.08)movie.pause()
-  },{rootMargin:'-64px 0px 0px',threshold:[0,.08]}).observe(movie)
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()})
 document.documentElement.classList.add('js')
-
-// The clip is user-initiated. Its mp4 is never fetched on initial page load.
-const reel = q('.trailer-dialog')
-const teaser = q('.trailer')
-const spot = reel.querySelector('video')
-const alternative = reel.querySelector('.player-fallback')
-if (typeof reel.showModal === 'function') {
-  const showAlternative = () => { if (reel.open) alternative.hidden = false }
-  teaser.addEventListener('click', event => {
-    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
-    event.preventDefault()
-    movie.pause()
-    const cut = matchMedia('(max-aspect-ratio:4/5)').matches ? 'v' : 'h'
-    const film = 'assets/launch/film-' + (english ? 'en' : 'zh') + cut
-    reel.classList.toggle('portrait', cut === 'v')
-    spot.poster = film + '.jpg' + filmVersion
-    spot.src = film + '.mp4' + filmVersion
-    alternative.href = spot.src
-    alternative.hidden = true
-    reel.showModal()
-    updatePlayback()
-    spot.play().catch(error => { if (error.name !== 'AbortError') showAlternative() })
-  })
-  spot.addEventListener('error', showAlternative)
-  reel.querySelector('button').onclick = () => reel.close()
-  reel.addEventListener('click', e => {
-    if (e.target !== reel) return
-    const rect = reel.getBoundingClientRect()
-    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) reel.close()
-  })
-  reel.addEventListener('close', () => {
-    spot.pause()
-    spot.removeAttribute('src')
-    spot.load()
-    teaser.focus({preventScroll: true})
-    updatePlayback()
-  })
-  document.addEventListener('visibilitychange', () => { if (document.hidden) spot.pause() })
-}
 const languageLink = q('.lang')
 const languagePage = languageLink.getAttribute('href')
 const updateLanguageLink = () => { languageLink.href = languagePage + location.hash }
 window.addEventListener('hashchange', updateLanguageLink)
 updateLanguageLink()
 
-// MacBook playback is local, silent and optional. The poster and script work without media.
-const coding=q('#coding'),transport=q('.transport'),run=q('.run-code'),range=transport.querySelector('input')
-const steps=[...document.querySelectorAll('button[data-seek]')],pointer=q('.pointer')
+const steps=[...document.querySelectorAll('button[data-seek]')]
 const stepNote=document.createElement('p')
 stepNote.className='step-note'
 steps.at(-1).after(stepNote)
-const codeLength=11.6
-let inSight=false, requested=false, stopped=false, frameID=0, currentStep=-1
-let startAt=null
 const clamp01=v=>Math.min(1,Math.max(0,v))
 function ease(t){const x=clamp01(t);return x*x*(3-2*x)}
-function drawTimeline(){
-  frameID=0
-  const time=startAt??coding.currentTime
-  const index=steps.filter(b=>time>=Number(b.dataset.seek)).length-1
-  if(currentStep!==index){
-    currentStep=index
-    stepNote.textContent=steps[index].querySelector('span').textContent
-    steps.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
-  }
-  range.max=codeLength
-  range.value=time
-  range.style.setProperty('--played',clamp01(time/codeLength)*100+'%')
-  transport.querySelector('span').textContent=clock(time)+' / '+clock(codeLength)
-  if(!reduced.matches){
-    const t=ease((time-1)/.95),v=ease((time-8.25)/1.36)
-    pointer.style.left=(48+33.3*t-65.2*v)+'%'
-    pointer.style.top=(86+7.9*t-14.75*v-5.25*Math.sin(v*Math.PI))+'%'
-    pointer.style.opacity=String(ease((time-.8)/.35)*(1-ease((time-10.14)/.45)))
-    const pulse=Math.max(0,1-Math.min(Math.abs(time-2.04),Math.abs(time-9.76))/.13)
-    pointer.style.transform='scale('+(1-.27*pulse)+')'
-  }else pointer.style.opacity=0
-  if(!coding.paused&&!coding.ended) frameID=requestAnimationFrame(drawTimeline)
-}
-function renderTimeline(){
-  if(frameID)cancelAnimationFrame(frameID)
-  drawTimeline()
-}
-function playbackLabel(){
-  const playing=!coding.paused
-  run.querySelector('i').classList.toggle('pause',playing)
-  run.setAttribute('aria-label',playing?ui('暂停演示','Pause demo'):coding.ended?ui('重播演示','Replay demo'):ui('播放演示','Play demo'))
-  renderTimeline()
-}
-function ensureCode(){
-  if(!coding.hasAttribute('src')){
-    coding.muted=true
-    coding.src=coding.dataset.src+mediaVersion
-    coding.load()
-  }
-}
-function seekCode(time){
-  startAt=time
-  ensureCode()
-  if(coding.readyState>=1){
-    coding.currentTime=time
-    startAt=null
-  }
-  renderTimeline()
-}
-function playCode(){
-  if(requested&&!q('.studio').hasAttribute('data-live')){
-    const box=coding.getBoundingClientRect(),safe=mast.getBoundingClientRect().bottom+16
-    if(box.top<safe||box.bottom>innerHeight-6){
-      const top=window.scrollY+box.top-safe
-      window.scrollTo({top,behavior:'instant'})
-    }
-  }
-  ensureCode()
-  if(coding.ended)seekCode(0)
-  coding.play().catch(e=>{
-    if(e.name!=='AbortError'){stopped=true;requested=false;playbackLabel()}
-  })
-}
-function updatePlayback(){
-  const possible=inSight&&!coding.closest("[inert]")&&!document.hidden&&!document.querySelector("dialog[open]")&&movie.paused
-  if(possible&&!stopped&&!coding.ended&&(requested||(!reduced.matches&&!navigator.connection?.saveData))){
-    if(coding.paused)playCode()
-  }else if(!possible||stopped||reduced.matches&&!requested)coding.pause()
-}
-function toggleCode(){
-  if(coding.paused){stopped=false;requested=true;playCode()}
-  else{stopped=true;requested=false;coding.pause()}
-}
-run.addEventListener('click',toggleCode)
-coding.addEventListener('click',toggleCode)
-coding.addEventListener('loadedmetadata',()=>{
-  if(startAt!==null){coding.currentTime=startAt;startAt=null}
-  renderTimeline()
-})
-for(const event of ['playing','pause','seeked','ended'])coding.addEventListener(event,playbackLabel)
-coding.addEventListener('error',()=>{
-  if(!coding.src)return
-  transport.hidden=true
-  pointer.hidden=true
-  q('.sequence').classList.add('unavailable')
-  steps.forEach(el=>el.disabled=true)
-})
-transport.hidden=false
-range.addEventListener('input',()=>{
-  const position=Number(range.value)
-  stopped=true;requested=false
-  coding.pause()
-  seekCode(position)
-})
-for (const step of steps)step.addEventListener('click',()=>{
-  requested=true;stopped=false
-  seekCode(Number(step.dataset.seek))
-  playCode()
 
-})
-if('IntersectionObserver' in window){
-  new IntersectionObserver(entries=>{
-    // A deep link may batch the initial offscreen and the final visible state.
-    inSight=entries.at(-1).intersectionRatio>=.32
-    updatePlayback()
-  },{threshold:[0,.32,.9]}).observe(coding)
+const coding=q('#coding')
+const stages=[1050,2440,3340,4240,4890]
+let visibleStep=-1,shownState=-1
+const states=Array.from({length:16},(_,i)=>'assets/stage/step-'+ui('zh','en')+i+'.webp')
+function showCode(pos){
+  const i=stages.slice(1,4).filter(v=>v<=pos).length
+  if(visibleStep!==i){
+    steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+    stepNote.textContent=steps[i].querySelector('span').textContent
+    visibleStep=i
+  }
+  const m=i*4+Math.round(3*clamp01((pos-stages[i])/(stages[i+1]-stages[i])))
+  if(m===shownState)return
+  shownState=m
+  coding.src=states[m]
+  coding.alt=steps[i].textContent
 }
-document.addEventListener('visibilitychange',updatePlayback)
-reduced.addEventListener('change',()=>{
-  if(reduced.matches)requested=false
-  updatePlayback()
-  renderTimeline()
+steps.forEach((button,i)=>button.onclick=()=>{
+  const area=q('.studio')
+  const pos=stages[i+1]-40
+  if(!area.hasAttribute('data-live'))return showCode(pos)
+  const top=scrollY+area.getBoundingClientRect().top-parseFloat(area.style.getPropertyValue('--head'))
+  scrollTo({top:top+pos*parseFloat(area.style.getPropertyValue('--travel'))/10460,behavior:'instant'})
 })
-movie.addEventListener('play',updatePlayback)
-movie.addEventListener('pause',updatePlayback)
-renderTimeline()
-
+showCode(2400)
 const sample=q('#sample'),copy=q('.copy-code'),scriptText=sample.querySelector('code')
 // Open the original samples without moving past the rest of the device sequence.
 const snippet=q('.snippet-dialog'),macDialog=q('.product-dialog')
@@ -483,7 +224,7 @@ const displayTitle=q('#mac-display-title')
 function showLayer(dialog){
   if(!dialog.open)dialog.showModal()
   dialog.querySelector('button.dismiss').focus({preventScroll:true})
-  updatePlayback()
+
 }
 for(const dialog of [snippet,macDialog]){
   dialog.querySelector('button.dismiss').onclick=()=>dialog.close()
@@ -497,7 +238,7 @@ for(const dialog of [snippet,macDialog]){
       history.replaceState(history.state,'','#coding-demo')
       updateLanguageLink()
     }
-    updatePlayback()
+
   })
 }
 for(const item of tools){

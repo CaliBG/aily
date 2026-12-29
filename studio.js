@@ -274,7 +274,7 @@
   const keep=window.matchMedia('(max-width:725px)').matches?6:9
   const cache=new Map(), loading=new Set(), skip=new Set()
   const reels=['hardware','landing'].map((name,i)=>({
-    src:'assets/stage/'+name+'.bin?v=studio-2',last:i?192:120
+    src:'assets/stage/'+name+'.bin?v=display-4',last:i?192:120
   }))
   const travel=10460
   let desired=60,facing=60,lastBody=0,phoneScale=1,phoneDY=0,closeScale=1
@@ -370,7 +370,7 @@
       prepared=true
       for(const i of studio.querySelectorAll('img'))i.loading='eager'
       skim.src='assets/stage/skim.webp'
-      still.src=coding.poster
+      states.forEach(src=>{const im=new Image();im.src=src})
       closedCase.onload=next
       closedCase.src='assets/stage/shut.webp'
     }
@@ -405,7 +405,7 @@
   // interactive at the head-on stop. A flattened hardware video layer on some WebKit
   // renderers otherwise discards the projective divide and spills past the hinge.
   const skin=panel.querySelector('.desktop-skin')
-  const still=new Image()
+
   const uiSurface=document.createElement('canvas')
   uiSurface.width=1512
   uiSurface.height=985
@@ -417,14 +417,12 @@
     applied=''
     if(near)next()
   }
-  for(const target of [skin,still])target.addEventListener('load',invalidate)
-  for(const name of ['loadeddata','seeked','pause'])coding.addEventListener(name,invalidate)
+  for(const target of [skin,coding])target.addEventListener('load',invalidate)
   function drawScreen(){
     if(!skin.naturalWidth||!ink)return false
-    const movieReady=coding.readyState>=2&&coding.videoWidth&&!coding.seeking
-    const key=movieReady?'t'+coding.currentTime.toFixed(3):'poster'
+    if(!coding.complete||!coding.naturalWidth)return !!stamp
+    const key=coding.currentSrc
     if(key===stamp)return true
-    if(!movieReady&&!still.naturalWidth)return !!stamp
     const W=1512,H=985,w=W*.705,h=w*736/940,l=(W-w)/2,t=H*.057
     ink.drawImage(skin,0,0,W,H)
     ink.save()
@@ -438,8 +436,7 @@
     ink.shadowBlur=ink.shadowOffsetY=0
     ink.shadowColor='transparent'
     ink.clip()
-    try{ink.drawImage(movieReady?coding:still,l,t,w,h)}
-    catch{if(still.naturalWidth)ink.drawImage(still,l,t,w,h)}
+    ink.drawImage(coding,l,t,w,h)
     ink.strokeStyle='#ffffff29'
     ink.lineWidth=1.6
     ink.stroke()
@@ -449,18 +446,6 @@
       ink.beginPath()
       ink.arc(l+w*(.0239+.0213*i),t+h*.0493+w*.0064,w*.0064,0,Math.PI*2)
       ink.fill()
-    }
-    if(movieReady&&Number(pointer.style.opacity)>0){
-      ink.globalAlpha=Number(pointer.style.opacity)
-      ink.translate(l+w*parseFloat(pointer.style.left)/100,t+h*parseFloat(pointer.style.top)/100)
-      const size=w*.029/22
-      ink.scale(size,size)
-      ink.strokeStyle='#fff'
-      ink.lineWidth=1.5
-      ink.lineJoin='round'
-      ink.fillStyle='black'
-      ink.fill(arrow)
-      ink.stroke(arrow)
     }
     ink.restore()
     stamp=key
@@ -591,18 +576,9 @@
     if(visible!==lastCoding){
       lastCoding=visible
       book.inert=!visible
-      updatePlayback()
+
     }
-    const ci=[2440,3340,4240].filter(stop=>v>=stop).length
-    if(v>=1230&&v<5110&&ci!==lastCode){
-      const shouldSeek=ci!==0||lastCode>=1
-      lastCode=ci
-      if(shouldSeek&&!stopped&&!navigator.connection?.saveData&&coding.readyState!==0){
-        seekCode(Number(steps[ci].dataset.seek))
-        updatePlayback()
-      }
-    }
-    if(v<600)lastCode=-1
+    showCode(v)
     const pi=[9260,9640,10020].filter(stop=>v>=stop).length
     if(v>8050&&pi!==lastPhone){
       showFeature(tools[pi].dataset.view)
@@ -627,7 +603,7 @@
     css(caption,'transform','translate(-50%,-50%) translateY('+px((1-titleIn)*15-(1-titleOut)*24)+')')
   }
   function paint(v){
-    // First move back from the iMac. Keep the notebook still for all four chapters.
+    // First move back from the Studio Display. Keep the notebook still for all four chapters.
     // After a full closure, lift the camera, set down the phone, pause, move overhead.
     const first=smooth(260,1560,v),second=smooth(4900,6200,v)
     const goal=(first+second)*60+42*smooth(6200,7240,v)+30*smooth(7520,8360,v)
@@ -669,7 +645,7 @@
     alpha(book,mobile?smooth(8,19,frame):1)
     css(monitor,'visibility',frame>96?'hidden':'visible')
     if(frame<=96){
-      pin(monitor,back,1600,904)
+      pin(monitor,back,1600,900)
       css(monitor,'filter',frame<.2?'none':'blur('+(focus*31).toFixed(2)+'px) brightness('+(1-smooth(10,36,frame)*.71-focus*.13).toFixed(4)+')')
     }
     alpha(lamp,(.03+.92*smooth(15,55,frame))*(1-smooth(98,121,frame)*.57)*(1-.79*smooth(120,181,frame)))
@@ -722,7 +698,7 @@
     lastCode=-1
     for(const attr of ['live','near','column','pose','section'])delete studio.dataset[attr]
     showFeature('context')
-    updatePlayback()
+
   }
   const probe=document.createElement('div')
   probe.style.cssText='position:fixed;inset:0 0 auto;width:1px;pointer-events:none;height:100vh;height:100svh;visibility:hidden'
@@ -746,8 +722,8 @@
     q('.at-code').style.removeProperty('top')
     planScale=Math.min(sw/1440,sh/900,1.54)
     ratio=mobile?Math.min(1,Math.max(.56,sh/1060)):planScale
-    openScale=mobile?1:Math.min(.91*sw/1564/planScale,.916*sh/1291/planScale)
-    startDY=mobile?0:(450-563)*openScale-.004*sh/planScale
+    openScale=mobile?1:Math.min(.91*sw/1564/planScale,.916*sh/1160/planScale)
+    startDY=mobile?0:(450-545)*openScale-.004*sh/planScale
     for(const [name,value] of Object.entries({visible:sh,head:inset,travel:travel*ratio,'code-at':1565*ratio,'phone-at':8930*ratio,'board-w':1440*planScale,'board-h':900*planScale})){
       studio.style.setProperty('--'+name,px(value))
     }
