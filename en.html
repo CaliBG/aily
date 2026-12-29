@@ -24,11 +24,12 @@
 <link rel="canonical" href="https://calibg.github.io/aily/en.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="en" href="https://calibg.github.io/aily/en.html">
-<link rel="preload" as="image" imagesrcset="assets/launch/aily-en-small.webp?v=display-5 1250w, assets/launch/aily-en.webp?v=display-5 2260w" imagesizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" fetchpriority="high">
 <link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=display-5">
 <link rel="stylesheet" href="studio.css?v=display-5">
-<script src="app.js?v=display-5" defer></script>
+<link rel="stylesheet" href="cover.css?v=cover-6">
+<script src="cover.js?v=cover-6" defer></script>
+<script src="app.js?v=cover-6" defer></script>
 <script src="studio.js?v=display-5" defer></script>
 </head>
 <body id="top">
@@ -67,17 +68,37 @@
   </nav>
 </header>
 <main>
-  <section id="about" class="hero" aria-labelledby="hero-title">
-    <div class="hero-light" aria-hidden="true"></div>
-    <figure class="hero-object">
-      <img width="2260" height="2644" fetchpriority="high" src="assets/launch/aily-en.webp?v=display-5" srcset="assets/launch/aily-en-small.webp?v=display-5 1250w, assets/launch/aily-en.webp?v=display-5 2260w" sizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" alt="AILY on iPhone continuing a Nasdaq-100 answer with a local model">
-    </figure>
-    <div class="page pitch">
-      <h1 id="hero-title">Same chat.<br>Even <em>offline.</em></h1>
-      <p>From cloud API to local AI, mid-chat.</p>
-      <div class="hero-actions">
-        <a class="cta main" data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download AILY</span></a>
-        <a class="cta trailer" href="#desktop">Explore the app ↓</a>
+  <section id="about" class="cover" aria-labelledby="hero-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <h1 id="hero-title">Same chat.<br>Even offline.</h1>
+        <p>Switch from a cloud API to a local model and pick up where you left off.</p>
+        <a href="#mobile">Explore on mobile <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="cover-devices" role="img" aria-label="AILY on MacBook Pro and iPhone continuing an answer with a local model">
+        <div class="cover-mac">
+          <div class="cover-screen">
+            <img src="assets/stage/pro-en.webp" alt="">
+            <div class="cover-window">
+              <img fetchpriority="high" src="assets/studio/context-en.webp" alt="">
+              <span class="window-lights"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <img src="assets/cover/macbook-pro-space-gray.png" alt="">
+        </div>
+        <div class="cover-phone">
+          <img src="assets/stage/phone.webp" alt="">
+          <div><img src="assets/stage/chat-en.webp" alt=""><span class="sensor"></span></div>
+        </div>
+      </figure>
+      <div class="cover-links">
+        <a data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download AILY</span></a>
+        <a href="#download">All downloads</a>
+        <a class="cover-demo" href="#desktop">
+          <div><img src="assets/stage/step-en15.webp" alt=""><span aria-hidden="true">↓</span></div>
+          Explore desktop <span aria-hidden="true">↘</span>
+        </a>
       </div>
     </div>
   </section>

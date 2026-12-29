@@ -80,10 +80,10 @@ document.addEventListener('keydown',e=>{
 })
 phoneLayout.addEventListener('change',()=>toggleMenu(false))
 const sections=links.map(a=>document.getElementById(a.hash.slice(1)))
-const handset=q('.hero-object')
+const handset=q('.cover-devices')
 function updateHero(){
   if (reduced.matches) {handset.style.removeProperty('--lift');return}
-  if (scrollY<innerHeight*1.45) handset.style.setProperty('--lift',Math.round(Math.min(scrollY,innerHeight)*.075)+'px')
+  if (scrollY<innerHeight*1.45) handset.style.setProperty('--lift',Math.round(Math.min(scrollY,innerHeight)*.026)+'px')
 }
 let scrollFrame
 function updateNavigation(){
@@ -152,12 +152,12 @@ for(const item of tools){
 }
 showFeature('context')
 
-const pitch=q('.hero')
+const pitch=q('.cover')
 pitch.addEventListener('pointermove',event=>{
   if(reduced.matches||event.pointerType!=='mouse'||phoneLayout.matches)return
   const b=pitch.getBoundingClientRect()
-  handset.style.setProperty('--px',((event.clientX/b.width-.5)*22).toFixed(1)+'px')
-  handset.style.setProperty('--py',(((event.clientY-b.top)/b.height-.5)*16).toFixed(1)+'px')
+  handset.style.setProperty('--px',((event.clientX/b.width-.5)*12).toFixed(1)+'px')
+  handset.style.setProperty('--py',(((event.clientY-b.top)/b.height-.5)*9).toFixed(1)+'px')
 })
 function clearTilt(){
   handset.style.removeProperty('--px')

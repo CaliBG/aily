@@ -24,11 +24,12 @@
 <link rel="canonical" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="zh-Hans" href="https://calibg.github.io/aily/">
 <link rel="alternate" hreflang="en" href="https://calibg.github.io/aily/en.html">
-<link rel="preload" as="image" imagesrcset="assets/launch/aily-zh-small.webp?v=display-5 1250w, assets/launch/aily-zh.webp?v=display-5 2260w" imagesizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" fetchpriority="high">
 <link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=display-5">
 <link rel="stylesheet" href="studio.css?v=display-5">
-<script src="app.js?v=display-5" defer></script>
+<link rel="stylesheet" href="cover.css?v=cover-6">
+<script src="cover.js?v=cover-6" defer></script>
+<script src="app.js?v=cover-6" defer></script>
 <script src="studio.js?v=display-5" defer></script>
 </head>
 <body id="top">
@@ -67,17 +68,37 @@
   </nav>
 </header>
 <main>
-  <section id="about" class="hero" aria-labelledby="hero-title">
-    <div class="hero-light" aria-hidden="true"></div>
-    <figure class="hero-object">
-      <img width="2260" height="2644" fetchpriority="high" src="assets/launch/aily-zh.webp?v=display-5" srcset="assets/launch/aily-zh-small.webp?v=display-5 1250w, assets/launch/aily-zh.webp?v=display-5 2260w" sizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" alt="AILY 手机端，切换本地模型后继续解释纳斯达克 100 指数">
-    </figure>
-    <div class="page pitch">
-      <h1 id="hero-title">网络断了，<br>对话<em>继续。</em></h1>
-      <p>云端 API 切到本地，接着聊。</p>
-      <div class="hero-actions">
-        <a class="cta main" data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>下载 AILY</span></a>
-        <a class="cta trailer" href="#desktop">滚动体验 ↓</a>
+  <section id="about" class="cover" aria-labelledby="hero-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <h1 id="hero-title">网络断了，<br>对话继续。</h1>
+        <p>从云端 API 切到本地模型，AILY 记得上文，你可以接着问。</p>
+        <a href="#mobile">了解手机端 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="cover-devices" role="img" aria-label="MacBook Pro 和 iPhone 上的 AILY，演示从云端切到本地模型后继续回答">
+        <div class="cover-mac">
+          <div class="cover-screen">
+            <img src="assets/stage/pro-zh.webp" alt="">
+            <div class="cover-window">
+              <img fetchpriority="high" src="assets/studio/context-zh.webp" alt="">
+              <span class="window-lights"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <img src="assets/cover/macbook-pro-space-gray.png" alt="">
+        </div>
+        <div class="cover-phone">
+          <img src="assets/stage/phone.webp" alt="">
+          <div><img src="assets/stage/chat-zh.webp" alt=""><span class="sensor"></span></div>
+        </div>
+      </figure>
+      <div class="cover-links">
+        <a data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>下载 AILY</span></a>
+        <a href="#download">所有平台</a>
+        <a class="cover-demo" href="#desktop">
+          <div><img src="assets/stage/step-zh15.webp" alt=""><span aria-hidden="true">↓</span></div>
+          体验桌面版 <span aria-hidden="true">↘</span>
+        </a>
       </div>
     </div>
   </section>
