@@ -6,7 +6,7 @@
   const space=q('.camera-space'), lamp=q('.pool'), shadow=q('.laptop-shadow')
   const monitor=q('.monitor-plane'), book=q('.book-plane'), panel=q('.panel')
   const shell=q('.open-case'), canvas=q('.fold'), ctx=canvas.getContext('2d')
-  const intro=q('.camera-hint'), caption=q('.code-scene'), pocket=q('.phone-scene')
+  const caption=q('.code-scene'), pocket=q('.phone-scene')
   const detail=q('.phone-scene .tools'), phoneTitle=pocket.querySelector('.scene-name')
   const phoneTarget=q('.at-phone'), sidebar=q('.code-side')
   if(!ctx || !CSS.supports('position','sticky'))return
@@ -567,8 +567,8 @@
 
   const lead=1880
   const ux=ui(
-    ['纳斯达克 100 指数是什么？','它追踪在纳斯达克上市的 100 家大型非金融公司的表现。举个例子，甲的权重比乙大。如果两只股票涨幅一样，','甲对指数的影响就更大。涨幅相同时，权重决定了每只股票对指数的贡献。','网络连接已中断','继续','本地模型','云端 API','切换模型','本地续答','同一段对话'],
-    ['What is the Nasdaq-100?','It tracks 100 large non-financial companies listed on Nasdaq. Suppose A has a higher weight than B. If both stocks rise by the same percentage,','A moves the index more. With equal returns, the weight determines how much each stock contributes.','Connection lost','Continue','Local model','Cloud API','Switch model','Continue offline','One conversation']
+    ['纳斯达克 100 指数是什么？','它追踪在纳斯达克上市的 100 家大型非金融公司的表现。举个例子，甲的权重比乙大。如果两只股票涨幅一样，','甲对指数的影响就更大。涨幅相同时，权重决定了每只股票对指数的贡献。','网络连接已中断','继续','本地模型','云端 API'],
+    ['What is the Nasdaq-100?','It tracks 100 large non-financial companies listed on Nasdaq. Suppose A has a higher weight than B. If both stocks rise by the same percentage,','A moves the index more. With equal returns, the weight determines how much each stock contributes.','Connection lost','Continue','Local model','Cloud API']
   )
   const introApp=q('.monitor-app'),glass=q('.monitor-screen')
   const mark='<svg aria-hidden="true"><use href="#i-aily"/></svg>'
@@ -583,7 +583,7 @@
   deskLight.parentElement.prepend(deskLight)
   const foot=part(monitor,'foot-light')
   const prompt=part(glass,'monitor-story')
-  const words=part(prompt,'desk-question','<small>AILY  ·  '+ux[9]+'</small><span>'+ux[0]+'</span>')
+  const words=part(prompt,'desk-question','<span>'+ux[0]+'</span>')
   const tab=part(introApp,'monitor-story')
   const model=part(tab,'cs-model')
   const body=part(tab,'chat-stage')
@@ -595,43 +595,50 @@
   const offline=part(body,'second')
   part(offline,'who',mark+'Qwen3.5 0.8B')
   const continued=part(offline,'reply')
-  const picker=part(tab,'cs-picker','<div>'+ux[5]+' · GGUF</div><div>'+ux[6]+'</div>')
+  const picker=part(tab,'cs-picker','<div>✓　'+ux[6]+'</div><div>　 '+ux[5]+' · Qwen3.5 0.8B</div>')
+  const pointer=part(tab,'demo-pointer','<svg viewBox="0 0 28 36"><path d="M2 2L25 22H15L20 33L14 35L9 24L2 31Z" fill="#121316" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>')
+  pointer.setAttribute('aria-hidden','true')
+  const draft=part(tab,'demo-draft',ux[4])
+  const send=part(tab,'demo-send','↑')
   part(glass,'screen-glass')
-  const switches=part(stage,'desk-actions')
+  // Keep the tip fixed to the window coordinates as the camera moves.
+  function movePointer(pos){
+    const up=smooth(750,948,pos),down=smooth(990,1140,pos),across=smooth(1230,1400,pos)
+    const x=690-176*up+37*down+216*across+55*Math.sin(Math.PI*across)
+    const y=310-280*up+133*down+524*across-38*Math.sin(Math.PI*up)
+    const pulse=Math.max(...[957,1160,1410].map(at=>smooth(at-28,at,pos)*(1-smooth(at,at+52,pos))))
+    css(pointer,'transform','translate('+x+'px,'+y+'px) scale('+(1-.23*pulse)+')')
+    css(pointer,'--pulse',pulse.toFixed(3))
+    alpha(pointer,smooth(710,775,pos)*(1-smooth(1450,1530,pos)))
+    picker.classList.toggle('choosing',pos>=1095)
+    const typing=smooth(1240,1305,pos)*(1-smooth(1410,1430,pos))
+    alpha(draft,typing)
+    alpha(send,typing)
+  }
   const head=part(stage,'display-head')
   const messages=ui(['在同一段对话里，接着问。','云端回答中断了。','换到已下载的本地模型。','接上刚才的例子，继续回答。'],['One chat, online or off.','The cloud reply stops.','Switch to a downloaded model.','The example continues offline.'])
-  const points=[830,1110,1780]
-  const controls=points.map((at,i)=>{
-    const button=document.createElement('button')
-    button.type='button'
-    button.textContent=ux[6+i]
-    button.onclick=()=>scrollTo({top:scrollY+studio.getBoundingClientRect().top-inset+ratio*at,behavior:'instant'})
-    switches.append(button)
-    return button
-  })
   function type(el,text,fraction){
     const end=Math.floor(text.length*clamp01(fraction))
     if(el.textContent.length!==end)el.textContent=text.slice(0,end)
   }
   function desktopStory(pos,frame){
     const enter=smooth(55,380,pos),exit=smooth(lead+170,lead+600,pos)
-    const lose=smooth(730,820,pos),pick=smooth(890,1040,pos)*(1-smooth(1160,1260,pos))
-    const resume=smooth(1210,1320,pos)
+    const lose=smooth(730,820,pos),pick=smooth(957,1010,pos)*(1-smooth(1160,1210,pos))
+    const resume=smooth(1410,1460,pos)
+    movePointer(pos)
     alpha(words,1-smooth(20,205,pos))
     alpha(introApp,enter)
     css(introApp,'transform','translateY('+(1-enter)*160+'px) scale('+(0.56+.44*enter)+')')
     type(reply,ux[1],(pos-315)/391)
-    alpha(status,lose*(1-resume))
+    alpha(status,lose*(1-smooth(1180,1250,pos)))
     alpha(picker,pick)
     css(picker,'transform','translateX(-50%) scale('+(0.9+.1*pick)+')')
     const name=pos<1190?'deepseek-chat':'Qwen3.5 0.8B'
     if(model.textContent!==name)model.textContent=name
     alpha(follow,resume)
-    alpha(offline,smooth(1310,1380,pos))
-    type(continued,ux[2],(pos-1360)/386)
+    alpha(offline,smooth(1450,1490,pos))
+    type(continued,ux[2],(pos-1480)/305)
     const step=pos<870?0:pos<1230?1:2
-    for(const [i,button] of controls.entries())button.setAttribute('aria-pressed',String(step===i))
-    mount(switches,1-exit)
     alpha(head,1-exit)
     const message=messages[pos<725?0:step+1]
     if(head.textContent!==message)head.textContent=message
@@ -644,8 +651,6 @@
 
   function setVisibility(v,frame,endFade){
     const titleIn=smooth(900,1190,v),titleOut=1-smooth(4900,5180,v)
-    const introOpacity=1-smooth(190,775,v)
-    mount(intro,introOpacity)
     mount(caption,titleIn*titleOut)
     const ready=mobile?smooth(1370,1560,v):smooth(1345,1555,v)
     mount(sidebar,ready*(1-smooth(4900,5075,v)))
@@ -773,7 +778,7 @@
     live=false
     near=false
     purge(true)
-    for(const el of [intro,caption,sidebar,pocket,space,rig,book,monitor,detail,phoneTitle,panel,showcase,handset]){
+    for(const el of [caption,sidebar,pocket,space,rig,book,monitor,detail,phoneTitle,panel,showcase,handset]){
       el.removeAttribute('style')
       el.inert=false
     }
@@ -786,7 +791,6 @@
     lastCode=-1
     for(const attr of ['live','near','column','pose','section'])delete studio.dataset[attr]
     introApp.removeAttribute('style')
-    switches.removeAttribute('style')
     deskLight.removeAttribute('style')
     showFeature('context')
 
