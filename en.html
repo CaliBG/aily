@@ -27,13 +27,14 @@
 <link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=display-5">
 <link rel="stylesheet" href="studio.css?v=display-5">
-<link rel="stylesheet" href="cover.css?v=cover-6">
-<script src="cover.js?v=cover-6" defer></script>
-<script src="app.js?v=cover-6" defer></script>
+<link rel="stylesheet" href="cover.css?v=light-7">
+<script src="cover.js?v=light-7" defer></script>
+<script src="app.js?v=light-7" defer></script>
 <script src="studio.js?v=display-5" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<clipPath id="phone-edge" clipPathUnits="objectBoundingBox"><path d="M.214 0H.786C.87 0 .898 .006 .93 .018S1 .054 1 .099V.901C1 .946 .962 .97 .93 .982S.87 1 .786 1H.214C.13 1 .102 .994 .07 .982S0 .946 0 .901V.099C0 .054 .038 .03 .07 .018S.13 0 .214 0Z"/></clipPath>
 <symbol id="apple" viewBox="0 0 24 24"><path d="M17.1 1c.15 1.4-.43 2.83-1.27 3.85-.88 1.02-2.31 1.81-3.76 1.7-.19-1.38.55-2.87 1.34-3.76C14.24 1.85 15.83 1.1 17.1 1ZM20.95 17.17c-.45 1.12-.66 1.62-1.23 2.54-.81 1.26-1.96 2.87-3.39 2.9-1.26.02-1.59-.83-3.32-.82-1.71.01-2.08.85-3.34.83-1.44-.02-2.51-1.47-3.32-2.73-2.28-3.52-2.54-7.64-1.13-9.81C6.21 8.54 7.77 7.6 9.23 7.6c1.49 0 2.43.82 3.67.82 1.2 0 1.94-.82 3.65-.82 1.31 0 2.69.72 3.68 1.97-3.25 1.78-2.69 6.43.72 7.6Z"/></symbol>
 <symbol id="i-android" viewBox="0 0 24 24"><path d="M17.74 8.41 19.9 4.7a.48.48 0 0 0-.83-.49l-2.18 3.76a12.45 12.45 0 0 0-9.78 0L4.93 4.21a.48.48 0 0 0-.83.49l2.16 3.71A11.5 11.5 0 0 0 .5 17.67h23a11.5 11.5 0 0 0-5.76-9.26ZM6.73 14.33a1 1 0 1 1 .01-2 1 1 0 0 1-.01 2Zm10.54 0a1 1 0 1 1 .01-2 1 1 0 0 1-.01 2Z" fill-rule="evenodd"/></symbol>
 <symbol id="i-windows" viewBox="0 0 24 24"><path d="M2 2h9.25v9.25H2zm10.75 0H22v9.25h-9.25zM2 12.75h9.25V22H2zm10.75 0H22V22h-9.25z"/></symbol>
@@ -56,13 +57,14 @@
   <nav class="page" aria-label="Main navigation">
     <a class="brand" href="#top" aria-label="AILY home"><svg aria-hidden="true"><use href="#i-aily"/></svg>AILY</a>
     <div id="navigation">
-      <a href="#mobile">Mobile</a>
+      <a href="#mobile">Overview</a>
       <a href="#desktop">Desktop</a>
-      <a href="#features">Models</a>
-      <a href="#download">Download</a>
+      <a href="#features">Mobile</a>
+      <a href="#models">Models</a>
     </div>
     <div class="nav-tools">
       <a class="lang" href="index.html" hreflang="zh-Hans" lang="zh-Hans" aria-label="简体中文">中文</a>
+      <a class="nav-get" href="#download">Get AILY　↓</a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </nav>
@@ -72,14 +74,17 @@
     <canvas aria-hidden="true"></canvas>
     <div class="cover-grid">
       <div class="cover-copy">
-        <h1 id="hero-title">Same chat.<br>Even offline.</h1>
-        <p>Switch from a cloud API to a local model and pick up where you left off.</p>
-        <a href="#mobile">Explore on mobile <span aria-hidden="true">↓</span></a>
+        <h1 id="hero-title">One conversation. <em>Online or off.</em></h1>
+        <p>Switch from a cloud API to a local model without losing the thread.</p>
+        <div class="cover-links">
+          <a data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Get AILY</span>　↓</a>
+          <a href="#download">All platforms　↗</a>
+        </div>
       </div>
       <figure class="cover-devices" role="img" aria-label="AILY on MacBook Pro and iPhone continuing an answer with a local model">
         <div class="cover-mac">
           <div class="cover-screen">
-            <img src="assets/stage/pro-en.webp" alt="">
+            <img src="assets/cover/pro-en.webp" alt="">
             <div class="cover-window">
               <img fetchpriority="high" src="assets/studio/context-en.webp" alt="">
               <span class="window-lights"><i></i><i></i><i></i></span>
@@ -89,17 +94,16 @@
         </div>
         <div class="cover-phone">
           <img src="assets/stage/phone.webp" alt="">
-          <div><img src="assets/stage/chat-en.webp" alt=""><span class="sensor"></span></div>
+          <div><img src="assets/stage/chat-en.webp" alt=""><svg class="status" viewBox="0 0 402 56" aria-hidden="true">
+              <text x="76" y="37" text-anchor="middle" font-size="17" font-weight="600">10:14</text>
+              <rect x="138" y="12" width="126" height="37" rx="18.5" fill="#020204"/>
+              <circle cx="245" cy="30.5" r="8" fill="#0c101a"/><circle cx="246" cy="29" r="3.6" fill="#162443"/>
+              <path d="M298 34v-3m5 3v-6m5 6v-9m5 9V22" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M319 26q9-8 18 0m-15 4q6-5 12 0m-9 4q3-3 6 0" fill="none" stroke="#111" stroke-width="3"/>
+              <rect x="344" y="23" width="25" height="12" rx="3.5" fill="none" stroke="#888"/><rect x="346" y="25" width="21" height="8" rx="2"/><path d="M370 27q4 2 0 4" fill="#777"/>
+            </svg></div>
         </div>
       </figure>
-      <div class="cover-links">
-        <a data-primary href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Download AILY</span></a>
-        <a href="#download">All downloads</a>
-        <a class="cover-demo" href="#desktop">
-          <div><img src="assets/stage/step-en15.webp" alt=""><span aria-hidden="true">↓</span></div>
-          Explore desktop <span aria-hidden="true">↘</span>
-        </a>
-      </div>
     </div>
   </section>
   <section id="mobile" class="mobile sky" aria-labelledby="mobile-title">

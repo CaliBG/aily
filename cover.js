@@ -12,19 +12,19 @@
     }
     ctx.setTransform(scale,0,0,scale,0,0)
     ctx.clearRect(0,0,w,h)
-    const size = Math.max(13, Math.min(25, w/80))
+    const size = Math.max(13, Math.min(25, w/86))
     ctx.font = '600 '+size*.86+'px monospace'
     const t = time/3100
     for(let x=4; x<w; x+=size) {
       const u = x/w
-      const mid = .25+.14*Math.sin(u*10+t)+.08*Math.sin(u*15-t)
+      const mid = .48+.14*Math.sin(u*10+t)+.08*Math.sin(u*15-t)
       for(let y=size; y<h; y+=size) {
         const v = y/h
         const d = Math.abs(mid-v+.065*Math.sin(21*u+v*7+t))
         const light = Math.max(0,1-d*2.55)*Math.min(1,v*6)
         if(light < .04) continue
-        ctx.globalAlpha = light*(w<901?.52:.89)
-        ctx.fillStyle = Math.sin(u*17+v*3-t)>.1 ? (u<.5?'#295bff':'#2ba9e4') : '#d7e3f6'
+        ctx.globalAlpha = light*(w<901?.26:.43)
+        ctx.fillStyle = Math.sin(u*17+v*3-t)>.1 ? (u<.5?'#295bff':'#3580df') : '#7088b4'
         ctx.fillText('  -=+xxX00S88#@'[Math.floor(light*14)],x,y)
       }
     }
