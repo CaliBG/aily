@@ -24,7 +24,7 @@ function prepareNavigation(){
 }
 prepareNavigation()
 const english = document.documentElement.lang === 'en'
-const mediaVersion = '?v=display-4'
+const mediaVersion = '?v=display-5'
 const filmVersion = mediaVersion
 const ui = (zh,en) => english ? en : zh
 const q = selector => document.querySelector(selector)
@@ -212,7 +212,7 @@ steps.forEach((button,i)=>button.onclick=()=>{
   const pos=stages[i+1]-40
   if(!area.hasAttribute('data-live'))return showCode(pos)
   const top=scrollY+area.getBoundingClientRect().top-parseFloat(area.style.getPropertyValue('--head'))
-  scrollTo({top:top+pos*parseFloat(area.style.getPropertyValue('--travel'))/10460,behavior:'instant'})
+  scrollTo({top:top+(pos+1880)*parseFloat(area.style.getPropertyValue('--travel'))/12340,behavior:'instant'})
 })
 showCode(2400)
 const sample=q('#sample'),copy=q('.copy-code'),scriptText=sample.querySelector('code')

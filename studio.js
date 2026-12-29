@@ -274,9 +274,9 @@
   const keep=window.matchMedia('(max-width:725px)').matches?6:9
   const cache=new Map(), loading=new Set(), skip=new Set()
   const reels=['hardware','landing'].map((name,i)=>({
-    src:'assets/stage/'+name+'.bin?v=display-4',last:i?192:120
+    src:'assets/stage/'+name+'.bin?v=display-5',last:i?192:120
   }))
-  const travel=10460
+  const travel=12340
   let desired=60,facing=60,lastBody=0,phoneScale=1,phoneDY=0,closeScale=1
   let schedule=0, near=false, live=false, active=false, wantedDir=1, prepared=false
   let mobile, sw, sh, inset, ratio, planScale, openScale, startDY, lastPos=-1e6
@@ -565,8 +565,85 @@
     canvas.hidden=false
   }
 
+  const lead=1880
+  const ux=ui(
+    ['纳斯达克 100 指数是什么？','它追踪在纳斯达克上市的 100 家大型非金融公司的表现。举个例子，甲的权重比乙大。如果两只股票涨幅一样，','甲对指数的影响就更大。涨幅相同时，权重决定了每只股票对指数的贡献。','网络连接已中断','继续','本地模型','云端 API','切换模型','本地续答','同一段对话'],
+    ['What is the Nasdaq-100?','It tracks 100 large non-financial companies listed on Nasdaq. Suppose A has a higher weight than B. If both stocks rise by the same percentage,','A moves the index more. With equal returns, the weight determines how much each stock contributes.','Connection lost','Continue','Local model','Cloud API','Switch model','Continue offline','One conversation']
+  )
+  const introApp=q('.monitor-app'),glass=q('.monitor-screen')
+  const mark='<svg aria-hidden="true"><use href="#i-aily"/></svg>'
+  const part=(node,cls,body='')=>{
+    const el=document.createElement('div')
+    el.className=cls
+    el.innerHTML=body
+    node.append(el)
+    return el
+  }
+  const deskLight=part(q('.shoot'),'desk-light')
+  deskLight.parentElement.prepend(deskLight)
+  const foot=part(monitor,'foot-light')
+  const prompt=part(glass,'monitor-story')
+  const words=part(prompt,'desk-question','<small>AILY  ·  '+ux[9]+'</small><span>'+ux[0]+'</span>')
+  const tab=part(introApp,'monitor-story')
+  const model=part(tab,'cs-model')
+  const body=part(tab,'chat-stage')
+  part(body,'sent',ux[0])
+  part(body,'who',mark+'deepseek-chat')
+  const reply=part(body,'reply')
+  const status=part(body,'net-state',ux[3])
+  const follow=part(body,'sent',ux[4])
+  const offline=part(body,'second')
+  part(offline,'who',mark+'Qwen3.5 0.8B')
+  const continued=part(offline,'reply')
+  const picker=part(tab,'cs-picker','<div>'+ux[5]+' · GGUF</div><div>'+ux[6]+'</div>')
+  part(glass,'screen-glass')
+  const switches=part(stage,'desk-actions')
+  const head=part(stage,'display-head')
+  const messages=ui(['在同一段对话里，接着问。','云端回答中断了。','换到已下载的本地模型。','接上刚才的例子，继续回答。'],['One chat, online or off.','The cloud reply stops.','Switch to a downloaded model.','The example continues offline.'])
+  const points=[830,1110,1780]
+  const controls=points.map((at,i)=>{
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=ux[6+i]
+    button.onclick=()=>scrollTo({top:scrollY+studio.getBoundingClientRect().top-inset+ratio*at,behavior:'instant'})
+    switches.append(button)
+    return button
+  })
+  function type(el,text,fraction){
+    const end=Math.floor(text.length*clamp01(fraction))
+    if(el.textContent.length!==end)el.textContent=text.slice(0,end)
+  }
+  function desktopStory(pos,frame){
+    const enter=smooth(55,380,pos),exit=smooth(lead+170,lead+600,pos)
+    const lose=smooth(730,820,pos),pick=smooth(890,1040,pos)*(1-smooth(1160,1260,pos))
+    const resume=smooth(1210,1320,pos)
+    alpha(words,1-smooth(20,205,pos))
+    alpha(introApp,enter)
+    css(introApp,'transform','translateY('+(1-enter)*160+'px) scale('+(0.56+.44*enter)+')')
+    type(reply,ux[1],(pos-315)/391)
+    alpha(status,lose*(1-resume))
+    alpha(picker,pick)
+    css(picker,'transform','translateX(-50%) scale('+(0.9+.1*pick)+')')
+    const name=pos<1190?'deepseek-chat':'Qwen3.5 0.8B'
+    if(model.textContent!==name)model.textContent=name
+    alpha(follow,resume)
+    alpha(offline,smooth(1310,1380,pos))
+    type(continued,ux[2],(pos-1360)/386)
+    const step=pos<870?0:pos<1230?1:2
+    for(const [i,button] of controls.entries())button.setAttribute('aria-pressed',String(step===i))
+    mount(switches,1-exit)
+    alpha(head,1-exit)
+    const message=messages[pos<725?0:step+1]
+    if(head.textContent!==message)head.textContent=message
+    studio.dataset.desk=String(step)
+    const bloom=smooth(0,16,frame)*(1-smooth(18,41,frame))
+    deskLight.style.setProperty('--floor',String(bloom))
+    alpha(deskLight,(1-smooth(26,46,frame))*(.54+.46*bloom))
+    alpha(foot,.15+.85*bloom)
+  }
+
   function setVisibility(v,frame,endFade){
-    const titleIn=mobile?1:smooth(730,1100,v),titleOut=1-smooth(4900,5180,v)
+    const titleIn=smooth(900,1190,v),titleOut=1-smooth(4900,5180,v)
     const introOpacity=1-smooth(190,775,v)
     mount(intro,introOpacity)
     mount(caption,titleIn*titleOut)
@@ -602,20 +679,23 @@
     css(detail,'transform','translateY('+px((1-labels)*12)+')')
     css(caption,'transform','translate(-50%,-50%) translateY('+px((1-titleIn)*15-(1-titleOut)*24)+')')
   }
-  function paint(v){
+  function paint(pos){
+    const v=Math.max(0,pos-lead)
     // First move back from the Studio Display. Keep the notebook still for all four chapters.
     // After a full closure, lift the camera, set down the phone, pause, move overhead.
     const first=smooth(260,1560,v),second=smooth(4900,6200,v)
     const goal=(first+second)*60+42*smooth(6200,7240,v)+30*smooth(7520,8360,v)
     const frame=choose(goal)
     facing=frame
+    desktopStory(pos,frame)
     setCase(frame)
     const shift=smooth(260,1040,v)*(1-smooth(4900,5680,v))
     const opening=smooth(260,1040,v)
     const leaving=frame===192||v>8610||reels[1].failed?smooth(8450,8620,v):0
-    const zoom=mix(openScale,1,opening)
+    const focusApp=smooth(30,430,pos)*(1-smooth(1740,lead+350,pos))
+    const zoom=mix(openScale,1,opening)+focusApp*(mobile?.51:Math.min(.32,.99-openScale))
     const tx=mobile?-16*shift:-165*shift
-    const ty=startDY*(1-opening)
+    const ty=startDY*(1-opening)*(1-focusApp)
     let scale=planScale,by=0
     if(mobile){
       const sizeAtHold=Math.min(sw/1398,sh*(innerHeight<=765?.44:.46)/1040)
@@ -625,7 +705,7 @@
       scale=mix(mix(sizeAtStart,sizeAtHold,into),sizeAtEnd,out)
       const deviceY=mix(mix(563,730,into),474,out)
       const center=mix(mix(.484,innerHeight<=765?.378:.39,into),.5,out)
-      by=sh*(center-.5)-(deviceY-450)*scale
+      by=sh*(center-.5)-(deviceY-450)*scale-sh*.04*focusApp
       const lift=smooth(120,162,frame)
       by=mix(by,0,lift)
       scale=mix(scale,Math.min(sw/1278,sh*.8/890),lift)
@@ -645,8 +725,16 @@
     alpha(book,mobile?smooth(8,19,frame):1)
     css(monitor,'visibility',frame>96?'hidden':'visible')
     if(frame<=96){
-      pin(monitor,back,1600,900)
-      css(monitor,'filter',frame<.2?'none':'blur('+(focus*31).toFixed(2)+'px) brightness('+(1-smooth(10,36,frame)*.71-focus*.13).toFixed(4)+')')
+      // Counteract the foreground camera push. A distant display recedes
+      // before the notebook comes into focus, without a scale jump at the cut.
+      const retreat=smooth(0,49,frame)
+      const k=mix(mobile?1:openScale,.86,retreat)/mix(openScale,1,opening)
+      const correction=mobile?0:(startDY*(1-retreat)*(1-focusApp)-ty-108*retreat)/zoom
+      const pan=-tx*(1-retreat)/zoom
+      const x=n=>720+(n-720)*k+pan
+      const y=n=>450+(n-450)*k+correction
+      pin(monitor,[x(back[0]),y(back[1]),back[2]*k,x(back[3]),y(back[4]),back[5]*k],1600,900)
+      css(monitor,'filter',frame<.2?'none':'blur('+(focus*31).toFixed(2)+'px) brightness('+(1-smooth(13,40,frame)*.735-focus*.19).toFixed(4)+')')
     }
     alpha(lamp,(.03+.92*smooth(15,55,frame))*(1-smooth(98,121,frame)*.57)*(1-.79*smooth(120,181,frame)))
     css(shadow,'transform','translateY('+px((info?info.foot:front[4]+.43*front[5])-77)+')')
@@ -697,6 +785,9 @@
     lastPhone=-1
     lastCode=-1
     for(const attr of ['live','near','column','pose','section'])delete studio.dataset[attr]
+    introApp.removeAttribute('style')
+    switches.removeAttribute('style')
+    deskLight.removeAttribute('style')
     showFeature('context')
 
   }
@@ -722,9 +813,9 @@
     q('.at-code').style.removeProperty('top')
     planScale=Math.min(sw/1440,sh/900,1.54)
     ratio=mobile?Math.min(1,Math.max(.56,sh/1060)):planScale
-    openScale=mobile?1:Math.min(.91*sw/1564/planScale,.916*sh/1160/planScale)
+    openScale=mobile?1:Math.min(.91*sw/1564/planScale,.87*sh/1220/planScale)
     startDY=mobile?0:(450-545)*openScale-.004*sh/planScale
-    for(const [name,value] of Object.entries({visible:sh,head:inset,travel:travel*ratio,'code-at':1565*ratio,'phone-at':8930*ratio,'board-w':1440*planScale,'board-h':900*planScale})){
+    for(const [name,value] of Object.entries({visible:sh,head:inset,travel:travel*ratio,'code-at':(lead+1565)*ratio,'phone-at':(lead+8930)*ratio,'board-w':1440*planScale,'board-h':900*planScale})){
       studio.style.setProperty('--'+name,px(value))
     }
     studio.toggleAttribute('data-column',mobile)
