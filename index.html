@@ -26,8 +26,10 @@
 <link rel="alternate" hreflang="en" href="https://calibg.github.io/aily/en.html">
 <link rel="preload" as="image" imagesrcset="assets/launch/aily-zh-small.webp?v=flight19-r1 1250w, assets/launch/aily-zh.webp?v=flight19-r1 2260w" imagesizes="(max-width: 700px) 155vw, (max-aspect-ratio: 5/4) 119vw, min(89vw, 154svh, 2220px)" fetchpriority="high">
 <link rel="preload" href="assets/type/chakrapetch-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=flight19-r1">
-<script src="app.js?v=flight19-r1" defer></script>
+<link rel="stylesheet" href="style.css?v=studio-2">
+<link rel="stylesheet" href="studio.css?v=studio-2">
+<script src="app.js?v=studio-2" defer></script>
+<script src="studio.js?v=studio-2" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -130,38 +132,119 @@
       <p class="credit">iPhone 与 Android 端提供对话问答。画面为示例，实际回复因模型而异。</p>
     </div>
   </section>
-  <section class="computer" id="desktop" aria-labelledby="coding-title">
-    <div class="page">
-      <h2 class="cursor" id="coding-title">用 AILY 写 Python。</h2>
-      <p class="deck">在 Mac 或 Windows 上，把一份持仓表按行业汇总。</p>
-      <div class="computer-layout">
-        <figure class="notebook">
-          <img class="housing" src="assets/studio/macbook.webp" width="830" height="503" loading="lazy" alt="">
-          <div class="display">
-            <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>文件　编辑　显示　窗口　帮助</span><small>9:41</small></div>
-            <div class="app-window">
-              <video id="coding" muted playsinline preload="none" poster="assets/studio/code-zh.webp" data-src="assets/studio/code-zh.mp4" width="1410" height="1104" aria-label="在 Mac 版 AILY 输入编程需求，生成并复制按行业排序的 Python 代码"></video>
-              <svg class="pointer" viewBox="0 0 22 29" aria-hidden="true"><path d="M2 2v23l6-6 4 8 4-2-4-8h8Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="black"/></svg>
-            </div>
+  <section id="desktop" class="studio" aria-labelledby="coding-title">
+    <a class="skip stage-skip" href="#models">跳过设备演示</a>
+    <span class="camera-stop at-code" id="coding-demo" aria-hidden="true"></span>
+    <span class="camera-stop at-phone" id="features" aria-hidden="true"></span>
+    <div class="studio-stage">
+      <div class="shoot">
+        <div class="camera-space">
+          <div class="camera">
+            <div class="pool"></div>
+            <figure class="monitor-plane">
+              <img class="monitor-frame" src="assets/stage/display.webp" width="1812" height="1546" loading="lazy" alt="">
+              <div class="monitor-screen">
+                <img class="desktop-skin" src="assets/stage/desk-zh.webp" loading="lazy" alt="">
+                <div class="monitor-app">
+                  <img class="display-content" src="assets/studio/context-zh.webp?v=flight19-r1" width="1696" height="1280" loading="lazy" decoding="async" alt="iMac 上的 AILY 显示纳斯达克 100 指数对话">
+                  <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+            </figure>
+            <div class="laptop-shadow"></div>
+            <canvas class="fold" width="1920" height="1440" aria-hidden="true" hidden></canvas>
+            <figure class="book-plane">
+              <img class="open-case" src="assets/stage/body.webp" loading="lazy" width="1920" height="1920" alt="">
+              <div class="panel">
+                <img class="desktop-skin" src="assets/stage/pro-zh.webp" loading="lazy" alt="">
+                <div class="app-window">
+                  <video id="coding" muted playsinline preload="none" poster="assets/studio/code-zh.webp" data-src="assets/studio/code-zh.mp4" width="1410" height="1104" aria-label="在 Mac 版 AILY 输入编程需求，生成并复制按行业排序的 Python 代码"></video>
+                  <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <svg class="pointer" viewBox="0 0 22 29" aria-hidden="true"><path d="M2 2v23l6-6 4 8 4-2-4-8h8Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="black"/></svg>
+                </div>
+              </div>
+            </figure>
           </div>
-          <figcaption>
-            <div class="transport" hidden>
+        </div>
+      </div>
+      <a class="camera-hint" href="#coding-demo"><svg aria-hidden="true"><use href="#i-down"/></svg>向下滚动，查看 Mac 桌面版</a>
+      <div class="code-scene overlay-scene">
+        <header class="scene-name">
+          <h2 class="cursor" id="coding-title">在电脑上，用 AILY 写代码。</h2>
+          <p>Mac 与 Windows，试试用 Python 分析一份持仓表。</p>
+        </header>
+        <div class="code-side">
+          <div class="sequence" role="group" aria-label="选择编程演示步骤">
+            <button type="button" data-seek="0" aria-controls="coding" aria-pressed="true"><b>写下需求</b><span>用 Python 读取持仓表，列出权重最高的三个行业。</span></button>
+            <button type="button" data-seek="2.47" aria-controls="coding" aria-pressed="false"><b>读取表格</b><span>用 csv.DictReader 逐行读取 holdings.csv。</span></button>
+            <button type="button" data-seek="5.2" aria-controls="coding" aria-pressed="false"><b>按行业汇总</b><span>用 Counter 把同一行业的权重加起来。</span></button>
+            <button type="button" data-seek="8.28" aria-controls="coding" aria-pressed="false"><b>取出前三名</b><span>用 most_common(3) 排序，复制代码后检查运行。</span></button>
+          </div>
+          <div class="transport" hidden>
               <button type="button" class="run-code" aria-controls="coding" aria-label="播放演示"><i class="play" aria-hidden="true"></i></button>
               <input type="range" min="0" max="11.6" step=".01" value="0" aria-label="编程演示进度">
               <span>0:00 / 0:11</span>
             </div>
-            <span class="credit">Mac 端演示回放 · 本地模型 Qwen3.5 0.8B</span>
-          </figcaption>
-        </figure>
-        <div class="sequence" role="group" aria-label="跳到编程演示的指定步骤">
-          <button type="button" data-seek="0" aria-controls="coding" aria-pressed="true"><b>写下需求</b><span>用 Python 读取 holdings.csv，按行业汇总权重，列出前三名。</span></button>
-          <button type="button" data-seek="2.47" aria-controls="coding" aria-pressed="false"><b>逐行生成</b><span>用 csv 读入每一行，把同一行业的权重加起来。</span></button>
-          <button type="button" data-seek="8.28" aria-controls="coding" aria-pressed="false"><b>复制结果</b><span>用 most_common(3) 取出前三名。复制代码，检查后再运行。</span></button>
-          <a class="view-source" href="#sample"><svg aria-hidden="true"><use href="#i-down"/></svg>查看完整代码</a>
-          <noscript><a href="assets/studio/code-zh.mp4">播放编程录屏</a></noscript>
+          <div class="code-more">
+            <a class="view-source" href="#sample" aria-haspopup="dialog">查看完整代码 <span aria-hidden="true">↗</span></a>
+            <a class="to-phone" href="#features">手机端 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="credit">Mac 演示回放 · Qwen3.5 0.8B</p>
+          <noscript><a href="assets/studio/code-zh.mp4">打开编程演示</a></noscript>
         </div>
       </div>
-      <details id="sample">
+      <section class="phone-scene overlay-scene" aria-labelledby="features-title">
+        <header class="scene-name">
+          <h2 class="cursor" id="features-title">在 iPhone 上，接着问。</h2>
+          <p>iOS 和 Android 都能在同一段对话里切换模型。</p>
+        </header>
+        <div class="showcase" data-show="context">
+          <div class="phone-frame">
+            <img class="metal" src="assets/stage/phone.webp" loading="lazy" width="986" height="1998" alt="">
+            <div class="small-device">
+              <img src="assets/launch/context-zh.webp?v=flight19-r1" width="710" height="1544" loading="lazy" alt="在 iPhone 的当前对话中选择模型">
+              <img class="held-screen" loading="lazy" src="assets/stage/chat-zh.webp" width="1005" height="2185" alt="">
+              <svg class="mobile-status" preserveAspectRatio="none" aria-hidden="true" viewBox="0 0 1206 177" fill="currentColor">
+                <rect width="1206" height="177" class="bar-fill"/>
+                <text x="215" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="51" letter-spacing="-.8" font-weight="600">10:14</text>
+                <g transform="translate(923 108)" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round">
+                  <path d="M-28-16Q0-39 28-16M-18-4Q0-19 18-4M-7 8Q0 2 7 8"/>
+                </g>
+                <rect x="974" y="80" width="72" height="35" rx="10" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/>
+                <rect x="979" y="85" width="57" height="25" rx="5.5"/>
+                <path d="M1051 90q9 8 0 15Z" opacity=".55"/>
+              </svg>
+              <span class="sensor" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="tools" aria-label="切换功能预览">
+        <article data-view="context">
+          <h3><button aria-expanded="true" aria-controls="tool-context"><svg aria-hidden="true"><use href="#i-context"/></svg>同一段对话<span></span></button></h3>
+          <div id="tool-context"><p>云端回答中断时，手动切到已下载的本地模型，发送「继续」。它能读到当前上下文里的提问和已生成的回答。</p><small>记录保存在当前设备，电脑和手机不会自动同步。</small><button class="mac-preview" type="button" aria-haspopup="dialog">查看 Mac 界面 <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-view="local">
+          <h3><button aria-expanded="false" aria-controls="tool-local"><svg aria-hidden="true"><use href="#i-cpu"/></svg>离线运行<span></span></button></h3>
+          <div id="tool-local"><p>按设备算力和内存选好模型，提前下载或导入 GGUF 文件。输入框上方可查看速度、内存和上下文用量。</p><small>速度和可用模型取决于设备配置。</small><button class="mac-preview" type="button" aria-haspopup="dialog">查看 Mac 界面 <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-view="cloud">
+          <h3><button aria-expanded="false" aria-controls="tool-cloud"><svg aria-hidden="true"><use href="#i-cloud"/></svg>接入云端 API<span></span></button></h3>
+          <div id="tool-cloud"><p>选用 Claude、DeepSeek 或 Gemini，也能自填模型名和兼容 Anthropic Messages 或 OpenAI Chat Completions 的接口地址。</p><small>服务商会收到相关上下文和图片。要隔离本地内容，请新建对话。</small><button class="mac-preview" type="button" aria-haspopup="dialog">查看 Mac 界面 <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-view="controls">
+          <h3><button aria-expanded="false" aria-controls="tool-controls"><svg aria-hidden="true"><use href="#i-tune"/></svg>调整回答方式<span></span></button></h3>
+          <div id="tool-controls"><p>修改系统提示词，调整温度、上下文长度、Top K 和 Top P。整理资料时可以调低温度，构思故事时再调高。</p><small>可用参数取决于模型和平台。</small><button class="mac-preview" type="button" aria-haspopup="dialog">查看 Mac 界面 <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+      </section>
+    </div>
+  </section>
+  <dialog class="product-dialog" aria-labelledby="mac-display-title">
+    <div class="dialog-head"><h3 id="mac-display-title">AILY · Mac</h3><button class="dismiss" type="button" aria-label="关闭 Mac 预览">×</button></div>
+    <div class="mac-inspect"><img class="imac-app" src="assets/studio/context-zh.webp?v=flight19-r1" width="1696" height="1280" loading="lazy" decoding="async" alt="iMac 上的 AILY 显示纳斯达克 100 指数对话"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  </dialog>
+  <div class="sample-wrap page">
+    <details id="sample">
         <summary>holdings.py <span>示例代码</span></summary>
         <div class="source-panel">
           <pre tabindex="0"><code>import csv
@@ -184,47 +267,10 @@ print(totals.most_common(3))</code></pre>
           <span role="status"></span></div>
         </div>
       </details>
-    </div>
-  </section>
-  <section class="features" id="features" aria-labelledby="features-title">
-    <div class="page">
-      <h2 class="cursor" id="features-title">模型怎么用，你来选。</h2>
-      <p class="deck">带上自己的 API，或挑一个适合设备的本地模型。</p>
-      <div class="feature-layout">
-        <div class="showcase" data-show="context">
-          <figure class="desktop-preview">
-            <img class="housing" src="assets/studio/imac.webp" width="1024" height="1024" loading="lazy" alt="">
-            <div class="display">
-              <div class="menubar" aria-hidden="true"><svg aria-hidden="true"><use href="#apple"/></svg><b>AILY</b><span>文件　编辑　显示　窗口　帮助</span><small>9:41</small></div>
-              <img class="imac-app" src="assets/studio/context-zh.webp?v=flight19-r1" width="1696" height="1280" loading="lazy" decoding="async" alt="iMac 上的 AILY 显示纳斯达克 100 指数对话">
-            </div>
-          </figure>
-          <div class="device small-device">
-            <img src="assets/launch/context-zh.webp?v=flight19-r1" width="710" height="1544" loading="lazy" alt="在 iPhone 的当前对话中选择模型">
-          </div>
-          <p class="preview-label">Mac 与 iPhone · 界面示例</p>
-        </div>
-      <div class="tools" aria-label="切换功能预览">
-        <article data-view="context">
-          <h3><button aria-expanded="true" aria-controls="tool-context"><svg aria-hidden="true"><use href="#i-context"/></svg>同一段对话<span></span></button></h3>
-          <div id="tool-context"><p>在一段对话里提问，发现云端回答中断，手动切到本地并发送「继续」。模型会收到当前上下文里的问题和已生成的部分回答。</p><small>记录保存在当前设备，电脑和手机之间不会自动同步。</small></div>
-        </article>
-        <article data-view="local">
-          <h3><button aria-expanded="false" aria-controls="tool-local"><svg aria-hidden="true"><use href="#i-cpu"/></svg>离线运行<span></span></button></h3>
-          <div id="tool-local"><p>出发前，按设备算力和内存从模型库挑选下载，或导入 GGUF 文件。离线运行时，可以在输入框上方查看速度、内存和上下文用量。</p><small>实际速度和可用模型取决于设备配置。</small></div>
-        </article>
-        <article data-view="cloud">
-          <h3><button aria-expanded="false" aria-controls="tool-cloud"><svg aria-hidden="true"><use href="#i-cloud"/></svg>接入云端 API<span></span></button></h3>
-          <div id="tool-cloud"><p>选用 DeepSeek、Claude、Gemini 等预设，或自填兼容接口的地址和模型名。支持 Anthropic Messages 和 OpenAI Chat Completions。</p><small>发送时，相关上下文和图片会交给所选服务商。想隔离本地内容，请先新建对话。</small></div>
-        </article>
-        <article data-view="controls">
-          <h3><button aria-expanded="false" aria-controls="tool-controls"><svg aria-hidden="true"><use href="#i-tune"/></svg>调整回答方式<span></span></button></h3>
-          <div id="tool-controls"><p>修改系统提示词，或调整温度、上下文长度、Top K 和 Top P。整理资料时降低温度，构思故事时适当调高。</p><small>可调参数取决于当前模型和平台。</small></div>
-        </article>
-      </div>
-    </div>
-    </div>
-  </section>
+  </div>
+  <dialog class="snippet-dialog" aria-label="Python 示例代码">
+    <div class="dialog-head"><h3>holdings.py</h3><button class="dismiss" type="button" aria-label="关闭示例代码">×</button></div>
+  </dialog>
   <section class="compat page" id="models" aria-labelledby="supported">
     <h2 id="supported">支持的云端模型</h2>
     <ul class="services">
@@ -255,6 +301,7 @@ print(totals.most_common(3))</code></pre>
       </div>
       <div class="film">
         <div class="device">
+          <img class="demo-case" src="assets/stage/phone.webp" loading="lazy" width="986" height="1998" alt="">
           <video id="movie" playsinline muted preload="none" poster="assets/reply.png" aria-label="AILY 对话逐字渐显演示" src="assets/demo.mp4"></video>
         </div>
       </div>
@@ -266,14 +313,13 @@ print(totals.most_common(3))</code></pre>
     <p class="eyebrow">下载中心</p>
     <h2 id="download-title">下载 AILY</h2>
     <p>手机上接着问，电脑上还能写代码。选好你的设备，再下载适合它的模型。</p>
-    <button class="sculpture" type="button" aria-label="重播 AILY 标志的绘制动画" title="重播标志动画">
-          <span class="object">
-            <img src="assets/aily-crystal.webp" width="1736" height="1736" alt="蓝色透明玻璃带交织成的 AILY 三环标志" decoding="async" loading="lazy">
-            <svg class="ink" viewBox="0 0 1000 1000" fill="none" aria-hidden="true" focusable="false">
-              <defs><linearGradient id="blue-ink" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#071f5e"/><stop offset=".56" stop-color="#2359ff"/><stop offset="1" stop-color="#56bcff"/></linearGradient></defs>
-              <path pathLength="1" d="M-284 497C-84 497 119 573 247.9 481.9C280.5 458.8 315.0 441.4 350.7 429.4C386.4 418.1 423.4 412.1 460.8 410.9C498.2 410.4 536.2 414.7 573.9 423.4C611.6 432.6 649.1 446.1 685.6 463.6C716.0 478.9 744.2 496.9 769.4 516.6C794.0 536.5 815.5 557.9 832.5 580.1C849.1 602.3 861.1 625.2 867.6 648.1C873.2 671.0 873.0 693.8 865.8 715.8C857.8 737.6 844.3 754.7 826.3 767.6C807.8 780.0 785.0 788.2 759.0 792.4C732.6 796.2 703.1 796.1 671.8 792.2C640.3 787.9 607.3 779.8 574.0 768.0C532.6 752.0 493.9 732.2 458.4 709.0C423.4 685.5 391.8 658.7 364.2 629.1C337.2 599.2 314.3 566.6 296.1 531.8C278.6 496.7 266.1 459.5 259.0 420.8C253.4 388.2 253.0 355.8 257.2 324.7C262.2 293.8 271.9 264.5 285.9 238.1C300.5 212.0 319.4 189.1 342.0 170.8C365.2 153.2 392.0 140.4 421.8 134.0C451.8 128.5 480.4 129.9 506.9 137.5C532.9 145.9 556.6 160.3 577.1 179.7C597.2 199.9 614.0 224.9 626.6 253.8C638.9 283.3 647.0 316.4 650.4 351.9C654.4 396.4 652.3 440.9 644.8 484.3C636.6 527.6 623.1 569.8 605.2 609.7C586.7 649.3 563.9 686.5 537.5 720.4C510.7 753.8 480.4 783.6 447.4 809.0C419.2 830.0 390.0 846.1 361.1 856.9C332.3 866.9 304.1 871.6 277.4 870.7C251.0 869.1 226.5 861.9 204.7 849.0C183.3 835.3 164.9 816.0 150.3 791.0C136.5 765.6 129.1 738.0 127.5 709.9C126.5 681.6 131.0 652.9 140.1 625.1C149.8 597.5 164.0 570.8 182.0 546.4C200.4 522.3 222.6 500.4 247.9 481.9" stroke="url(#blue-ink)" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
+    <button class="brand-motion" type="button" aria-label="重播 AILY 标志的绘制动画" title="重播标志动画">
+          <span class="signature" aria-hidden="true">
+          <svg class="signature-trace" viewBox="0 0 1000 1000" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M-284 497C-84 497 119 573 247.9 481.9C280.5 458.8 315.0 441.4 350.7 429.4C386.4 418.1 423.4 412.1 460.8 410.9C498.2 410.4 536.2 414.7 573.9 423.4C611.6 432.6 649.1 446.1 685.6 463.6C716.0 478.9 744.2 496.9 769.4 516.6C794.0 536.5 815.5 557.9 832.5 580.1C849.1 602.3 861.1 625.2 867.6 648.1C873.2 671.0 873.0 693.8 865.8 715.8C857.8 737.6 844.3 754.7 826.3 767.6C807.8 780.0 785.0 788.2 759.0 792.4C732.6 796.2 703.1 796.1 671.8 792.2C640.3 787.9 607.3 779.8 574.0 768.0C532.6 752.0 493.9 732.2 458.4 709.0C423.4 685.5 391.8 658.7 364.2 629.1C337.2 599.2 314.3 566.6 296.1 531.8C278.6 496.7 266.1 459.5 259.0 420.8C253.4 388.2 253.0 355.8 257.2 324.7C262.2 293.8 271.9 264.5 285.9 238.1C300.5 212.0 319.4 189.1 342.0 170.8C365.2 153.2 392.0 140.4 421.8 134.0C451.8 128.5 480.4 129.9 506.9 137.5C532.9 145.9 556.6 160.3 577.1 179.7C597.2 199.9 614.0 224.9 626.6 253.8C638.9 283.3 647.0 316.4 650.4 351.9C654.4 396.4 652.3 440.9 644.8 484.3C636.6 527.6 623.1 569.8 605.2 609.7C586.7 649.3 563.9 686.5 537.5 720.4C510.7 753.8 480.4 783.6 447.4 809.0C419.2 830.0 390.0 846.1 361.1 856.9C332.3 866.9 304.1 871.6 277.4 870.7C251.0 869.1 226.5 861.9 204.7 849.0C183.3 835.3 164.9 816.0 150.3 791.0C136.5 765.6 129.1 738.0 127.5 709.9C126.5 681.6 131.0 652.9 140.1 625.1C149.8 597.5 164.0 570.8 182.0 546.4C200.4 522.3 222.6 500.4 247.9 481.9"/>
+          </svg>
+          <svg class="signature-mark" viewBox="0 0 1000 1000"><use href="#i-aily" x="117" y="136" width="766" height="724"/></svg>
+        </span>
         </button>
   </div>
   <div class="downloads">

@@ -1,3 +1,28 @@
+// During a fresh deep link WebKit can resolve the fragment against the
+// pre-layout track. Correct it once after its final size is known. Leave
+// manual scrolling, reloads and back/forward history restoration alone.
+function prepareNavigation(){
+  const hash=location.hash
+  const initial=['#desktop','#coding-demo','#features'].includes(hash)
+    && performance.getEntriesByType('navigation')[0]?.type==='navigate'
+  const intent=new AbortController()
+  if(initial){
+    for(const type of ['pointerdown','wheel','touchstart','keydown']){
+      addEventListener(type,()=>intent.abort(),{passive:true,signal:intent.signal})
+    }
+  }
+  addEventListener('pageshow',async event=>{
+    if(initial)await document.fonts?.ready
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(initial&&!event.persisted&&!intent.signal.aborted&&hash===location.hash){
+        document.querySelector(hash).scrollIntoView({block:'start',behavior:'instant'})
+      }
+      intent.abort()
+      document.documentElement.classList.add('scroll-ready')
+    }))
+  },{once:true})
+}
+prepareNavigation()
 const english = document.documentElement.lang === 'en'
 const mediaVersion = '?v=flight19-r1'
 const filmVersion = mediaVersion
@@ -45,13 +70,13 @@ function toggleMenu(open) {
 menu.onclick=event=>{
   const open=!mast.classList.contains('open')
   toggleMenu(open)
-  if(open&&event.detail===0) requestAnimationFrame(()=>links[0].focus())
+  if(open&&event.detail===0) requestAnimationFrame(()=>{if(mast.classList.contains('open'))links[0].focus({preventScroll:true})})
 }
 mast.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)})
 document.addEventListener('click',e=>{if(!mast.contains(e.target))toggleMenu(false)})
 document.addEventListener('focusin',e=>{if(!mast.contains(e.target))toggleMenu(false)})
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&mast.classList.contains('open')){toggleMenu(false);menu.focus()}
+  if(e.key==='Escape'&&mast.classList.contains('open')){toggleMenu(false);menu.focus({preventScroll:true})}
 })
 phoneLayout.addEventListener('change',()=>toggleMenu(false))
 const sections=links.map(a=>document.getElementById(a.hash.slice(1)))
@@ -77,40 +102,33 @@ addEventListener('scroll',updateOnFrame,{passive:true})
 addEventListener('resize',updateOnFrame)
 updateNavigation()
 
-// Projected from the same curve as the glass. Keep all text and downloads usable during the drawing.
-const sculpture=q('.sculpture'), object=q('.object'), crystal=q('.object img')
+// A single-colour signature, also fully readable without JS.
+const markButton=q('.brand-motion'), signature=q('.signature')
 function draw(){
   if(reduced.matches||document.hidden)return
-  object.classList.remove('drawing')
-  void object.offsetWidth
-  object.classList.add('drawing')
+  signature.classList.remove('drawing')
+  void signature.offsetWidth
+  signature.classList.add('drawing')
 }
 function configureMotion(){
-  object.classList.remove('drawing')
-  sculpture.disabled=reduced.matches
-  if(reduced.matches)sculpture.removeAttribute('title')
-  else sculpture.title=ui('重播标志动画','Replay logo animation')
+  signature.classList.remove('drawing')
+  markButton.disabled=reduced.matches
+  if(reduced.matches)markButton.removeAttribute('title')
+  else markButton.title=ui('重播标志动画','Replay logo animation')
 }
 configureMotion()
 reduced.addEventListener('change',configureMotion)
-sculpture.addEventListener('click',draw)
-object.addEventListener('animationend',e=>{if(e.animationName==='form')object.classList.remove('drawing')})
+markButton.addEventListener('click',draw)
+signature.addEventListener('animationend',event=>{if(event.animationName==='sign')signature.classList.remove('drawing')})
 if ('IntersectionObserver' in window) {
-  const watchLogo = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && crystal.complete) {
+  const watchLogo = new IntersectionObserver(entries => {
+    if (entries.at(-1).isIntersecting) {
       draw()
       watchLogo.disconnect()
     }
   }, {threshold:.38})
-  watchLogo.observe(sculpture)
+  watchLogo.observe(markButton)
 }
-sculpture.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||reduced.matches)return
-  const box=sculpture.getBoundingClientRect()
-  object.style.setProperty('--dx',((e.clientX-box.left)/box.width-.5)*28+'px')
-  object.style.setProperty('--dy',((e.clientY-box.top)/box.height-.5)*22+'px')
-})
-sculpture.addEventListener('pointerleave',()=>{object.style.removeProperty('--dx');object.style.removeProperty('--dy')})
 
 // Keep the two feature previews in sync without linking the two devices.
 const previews=english ? {
@@ -126,15 +144,17 @@ const previews=english ? {
 }
 const tools=[...document.querySelectorAll('.tools article')]
 const showcase=q('.showcase')
-function showFeature(name,focusPreview=false){
+function showFeature(name){
   const suffix=name+ui('-zh.webp','-en.webp')+mediaVersion
-  const prefix=ui('iMac 界面，','iMac preview, ')
+  const prefix=ui('Mac 界面，','Mac preview, ')
   const [mobile,mac]=previews[name]
   showcase.dataset.show=name
+  showcase.closest(".phone-scene").dataset.current=name
   ;[[q('.small-device img'),'assets/launch/',mobile],[q('.imac-app'),'assets/studio/',prefix+mac]].forEach(([img,folder,alt])=>{
     img.alt=alt
     if(img.getAttribute('src')!==folder+suffix){
       img.src=folder+suffix
+      if(img.classList.contains('imac-app'))return
       const expected=img.src
       img.decode().then(()=>{
         if(!reduced.matches&&img.src===expected)img.animate?.([{opacity:.42},{opacity:1}],{duration:345,easing:'ease-out'})
@@ -147,9 +167,7 @@ function showFeature(name,focusPreview=false){
     text.hidden=!active
     text.classList.toggle('active-description',active)
   }
-  if(focusPreview&&phoneLayout.matches&&showcase.getBoundingClientRect().top<30){
-    showcase.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
-  }
+
 }
 for(const item of tools){
   const control=item.querySelector('button')
@@ -157,7 +175,7 @@ for(const item of tools){
     if(control.getAttribute('aria-expanded')==='true'){
       control.setAttribute('aria-expanded','false')
       item.querySelector('div').hidden=true
-    }else showFeature(item.dataset.view,true)
+    }else showFeature(item.dataset.view)
   }
 }
 showFeature('context')
@@ -277,13 +295,12 @@ demos.forEach((control,i)=>control.onclick=()=>{
   updateTime()
 })
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{
-    if(entry.intersectionRatio<.08)movie.pause()
+  new IntersectionObserver(entries=>{
+    if(entries.at(-1).intersectionRatio<.08)movie.pause()
   },{rootMargin:'-64px 0px 0px',threshold:[0,.08]}).observe(movie)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)movie.pause()})
 document.documentElement.classList.add('js')
-
 
 // The clip is user-initiated. Its mp4 is never fetched on initial page load.
 const reel = q('.trailer-dialog')
@@ -390,6 +407,13 @@ function seekCode(time){
   renderTimeline()
 }
 function playCode(){
+  if(requested&&!q('.studio').hasAttribute('data-live')){
+    const box=coding.getBoundingClientRect(),safe=mast.getBoundingClientRect().bottom+16
+    if(box.top<safe||box.bottom>innerHeight-6){
+      const top=window.scrollY+box.top-safe
+      window.scrollTo({top,behavior:'instant'})
+    }
+  }
   ensureCode()
   if(coding.ended)seekCode(0)
   coding.play().catch(e=>{
@@ -397,7 +421,7 @@ function playCode(){
   })
 }
 function updatePlayback(){
-  const possible=inSight&&!document.hidden&&!reel.open&&movie.paused
+  const possible=inSight&&!coding.closest("[inert]")&&!document.hidden&&!document.querySelector("dialog[open]")&&movie.paused
   if(possible&&!stopped&&!coding.ended&&(requested||(!reduced.matches&&!navigator.connection?.saveData))){
     if(coding.paused)playCode()
   }else if(!possible||stopped||reduced.matches&&!requested)coding.pause()
@@ -431,11 +455,12 @@ for (const step of steps)step.addEventListener('click',()=>{
   requested=true;stopped=false
   seekCode(Number(step.dataset.seek))
   playCode()
-  if(coding.getBoundingClientRect().top<0)coding.scrollIntoView({block:'center'})
+
 })
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{
-    inSight=entry.intersectionRatio>=.32
+  new IntersectionObserver(entries=>{
+    // A deep link may batch the initial offscreen and the final visible state.
+    inSight=entries.at(-1).intersectionRatio>=.32
     updatePlayback()
   },{threshold:[0,.32,.9]}).observe(coding)
 }
@@ -450,16 +475,62 @@ movie.addEventListener('pause',updatePlayback)
 renderTimeline()
 
 const sample=q('#sample'),copy=q('.copy-code'),scriptText=sample.querySelector('code')
+// Open the original samples without moving past the rest of the device sequence.
+const snippet=q('.snippet-dialog'),macDialog=q('.product-dialog')
+const sampleLink=q('.view-source')
+const displayPreview=macDialog.querySelector('img')
+const displayTitle=q('#mac-display-title')
+function showLayer(dialog){
+  if(!dialog.open)dialog.showModal()
+  dialog.querySelector('button.dismiss').focus({preventScroll:true})
+  updatePlayback()
+}
+for(const dialog of [snippet,macDialog]){
+  dialog.querySelector('button.dismiss').onclick=()=>dialog.close()
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return
+    const r=dialog.getBoundingClientRect()
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()
+  })
+  dialog.addEventListener('close',()=>{
+    if(dialog===snippet&&location.hash==='#sample'){
+      history.replaceState(history.state,'','#coding-demo')
+      updateLanguageLink()
+    }
+    updatePlayback()
+  })
+}
+for(const item of tools){
+  item.querySelector('.mac-preview').onclick=()=>{
+    displayPreview.loading='eager'
+    const name=item.dataset.view
+    showFeature(name)
+    displayTitle.textContent=ui('Mac 版 AILY · ','AILY for Mac · ')+item.querySelector('h3').textContent.trim()
+    showLayer(macDialog)
+  }
+}
 function openSample(){
-  if(location.hash==='#sample')sample.open=true
-}
-q('.view-source').onclick=event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
   sample.open=true
-  if(event.detail===0)sample.querySelector('summary').focus({preventScroll:true})
+  showLayer(snippet)
 }
-openSample()
-window.addEventListener('hashchange',openSample)
+if(typeof snippet.showModal==='function'){
+  snippet.append(sample)
+  q('.sample-wrap').remove()
+  sampleLink.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+    event.preventDefault()
+    openSample()
+  })
+  const deepLink=()=>{
+    if(location.hash==='#sample'&&!snippet.open){
+      q('#coding-demo').scrollIntoView({behavior:'instant'})
+      openSample()
+    }
+  }
+  window.addEventListener('load',deepLink,{once:true})
+  window.addEventListener('hashchange',deepLink)
+}
+
 if(navigator.clipboard?.writeText){
   copy.hidden=false
   const notice=sample.querySelector('[role=status]')
