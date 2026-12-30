@@ -326,3 +326,19 @@ body:not(.legal) [data-column] :is(.code-scene,.phone-scene) .scene-name h2{font
 .demo-pointer::before {content:"";position:absolute;left:-24px;top:-24px;width:48px;height:48px;border:3px solid #4782ff;background:#5c93ff33;border-radius:50%;opacity:var(--pulse)}
 .demo-draft {top:87.5%;left:20.3%;width:27%;padding:3px 0 4px 10px;background:linear-gradient(#dbeaff,#d5e8ff);mask-image:linear-gradient(90deg,transparent,black 3% 84%,transparent);color:#171a21;font:18px/1.4 -apple-system,sans-serif}
 .demo-send {left:76.5%;top:92.1%;width:34px;height:34px;border-radius:50%;background:#2560e9;color:white;font:600 24px/34px system-ui;text-align:center}
+
+/* Fixed dimensions in the 1512 x 985 notebook coordinate space. */
+.live-code {display:none}
+[data-live] .live-code {
+  display:block;position:absolute;inset:10.5% 0 15.6%;overflow:hidden;
+  background:linear-gradient(white 66%,#f5f9ff 84%,#e2eeff);
+  color:#161a21;contain:layout paint;font:23px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;
+  mask-image:linear-gradient(transparent,#000 4%,#000 98%,transparent)
+}
+.live-log {padding:42px 15.4% 0}
+.live-log .sent {margin-left:auto;width:fit-content;min-height:60px;max-width:100%;font-size:18px;padding:13px 21px;background:#f1f2f6;border-radius:29px}
+.live-log .who {display:flex;align-items:center;gap:10px;margin:36px 0 12px;font-size:18px;color:#535c6c}
+.live-log .who svg {width:23px;height:23px}
+.live-log .python {white-space:pre;font:18.5px/31.7px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.live-log .python:after {content:'';display:inline-block;background:#356cff;width:3px;height:23px;vertical-align:middle}
+.studio[data-near] .demo-pointer,.studio[data-near] .live-log {will-change:transform}

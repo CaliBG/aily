@@ -278,13 +278,20 @@
   }))
   const travel=12340
   let desired=60,facing=60,lastBody=0,phoneScale=1,phoneDY=0,closeScale=1
-  let schedule=0, near=false, live=false, active=false, wantedDir=1, prepared=false
+  let schedule=0, near=false, live=false, wantedDir=1, prepared=false
   let mobile, sw, sh, inset, ratio, planScale, openScale, startDY, lastPos=-1e6
-  let lastCode=-1,lastPhone=-1,lastCoding=null,lastVisible=false
+  let lastPhone=-1,lastCoding=null,lastVisible=false
 
   const mix=(a,b,t)=>a+(b-a)*t
   const smooth=(a,b,x)=>ease((x-a)/(b-a))
-  const css=(o,k,x)=>{const s=String(x);if(o.style[k]!==s)o.style[k]=s}
+  // CSSOM serializes transforms with different whitespace and precision.
+  // Compare the generated values before paying for a style write.
+  let styles=new WeakMap()
+  function css(o,k,x){
+    let prev=styles.get(o)
+    if(!prev){prev=Object.create(null);styles.set(o,prev)}
+    if(prev[k]!==x){o.style[k]=x;prev[k]=x}
+  }
   const px=a=>a.toFixed(3)+'px'
   const alpha=(o,n)=>css(o,'opacity',n.toFixed(4))
   const mount=(o,n,enabled=n>.9)=>{
@@ -310,7 +317,7 @@
   }
   function free(bmp){if(bmp?.close)bmp.close()}
   function purge(all=false){
-    const rank=n=>2*Math.abs(n-desired)-(Math.sign(n-desired)===wantedDir?1:0)
+    const rank=n=>Math.abs(n-desired)*(Math.sign(n-desired)===wantedDir?1:3)
     const ranks=[...cache.keys()].sort((a,b)=>rank(a)-rank(b))
     for(const f of ranks.slice(all?0:keep)){
       free(cache.get(f))
@@ -326,7 +333,7 @@
   }
   function plan(){
     if(!live||!near||document.hidden||desired<60||loading.size>=2)return
-    const order=[0,1,-1,2,-2,3,-3,4,-4]
+    const order=[0,1,2,3,-1,4,5,-2,6]
     for(const d of order.slice(0,keep)){
       const f=desired+d*wantedDir
       if(f<61||f>192||!plates[f-60]||loading.has(f)||cache.has(f)||skip.has(f))continue
@@ -370,7 +377,7 @@
       prepared=true
       for(const i of studio.querySelectorAll('img'))i.loading='eager'
       skim.src='assets/stage/skim.webp'
-      states.forEach(src=>{const im=new Image();im.src=src})
+      coding.decode?.().catch(()=>{})
       closedCase.onload=next
       closedCase.src='assets/stage/shut.webp'
     }
@@ -380,7 +387,7 @@
     const id=Math.min(192,Math.round(frame))
     if(id!==desired)wantedDir=id>desired?1:-1
     desired=id
-    if(id<60)return frame
+    if(frame<60)return frame
     const group=Number(id>120)
     if(!navigator.connection?.saveData&&!reels[group].data)prime(group)
     if(!navigator.connection?.saveData&&!reels[1].data&&(id>=90||id===60))prime(1)
@@ -531,11 +538,16 @@
     // keeps every corner on the glass even during fast scrolling on WebKit.
     const start=Math.max(-180,Math.floor(y)),limit=Math.min(1260,Math.ceil(y2))
     let u=source(clamp01((start-y)/height))
-    for(let j=start;j<limit;j++){
-      const t=clamp01((j+.5-y)/height)
-      const end=source(clamp01((j+1-y)/height))
+    // Batch rows on nearly front-facing surfaces. Bound horizontal
+    // drift to half a design pixel, falling back to single rows near closure.
+    const drift=Math.max(Math.abs(x2-left),Math.abs(x2+w2-left-w))
+    const stride=Math.max(1,Math.min(24,Math.floor(height/Math.max(1,drift))))
+    for(let j=start;j<limit;j+=stride){
+      const rows=Math.min(stride,limit-j)
+      const t=clamp01((j+.5*rows-y)/height)
+      const end=source(clamp01((j+rows-y)/height))
       const x=mix(left,x2,t),span=mix(w,w2,t)
-      if(end-u>.001)ctx.drawImage(surface,0,u,W,end-u,x-.42,180+j,span+.84,1)
+      if(end-u>.001)ctx.drawImage(surface,0,u,W,end-u,x-.42,180+j,span+.84,rows)
       u=end
     }
     ctx.restore()
@@ -608,7 +620,7 @@
     const y=310-280*up+133*down+524*across-38*Math.sin(Math.PI*up)
     const pulse=Math.max(...[957,1160,1410].map(at=>smooth(at-28,at,pos)*(1-smooth(at,at+52,pos))))
     css(pointer,'transform','translate('+x+'px,'+y+'px) scale('+(1-.23*pulse)+')')
-    css(pointer,'--pulse',pulse.toFixed(3))
+    if(pointer.style.getPropertyValue('--pulse')!==pulse.toFixed(3))pointer.style.setProperty('--pulse',pulse.toFixed(3))
     alpha(pointer,smooth(710,775,pos)*(1-smooth(1450,1530,pos)))
     picker.classList.toggle('choosing',pos>=1095)
     const typing=smooth(1240,1305,pos)*(1-smooth(1410,1430,pos))
@@ -622,7 +634,13 @@
     if(el.textContent.length!==end)el.textContent=text.slice(0,end)
   }
   function desktopStory(pos,frame){
-    const enter=smooth(55,380,pos),exit=smooth(lead+170,lead+600,pos)
+    const bloom=smooth(0,16,frame)*(1-smooth(18,41,frame))
+    if(frame||lastPos!==0)deskLight.style.setProperty('--floor',String(bloom))
+    alpha(deskLight,(1-smooth(26,46,frame))*(.54+.46*bloom))
+    alpha(foot,.15+.85*bloom)
+    alpha(head,1-smooth(lead+170,lead+600,pos))
+    if(pos>=lead&&lastStory>=lead&&lastPos>=0)return
+    const enter=smooth(55,380,pos)
     const lose=smooth(730,820,pos),pick=smooth(957,1010,pos)*(1-smooth(1160,1210,pos))
     const resume=smooth(1410,1460,pos)
     movePointer(pos)
@@ -639,14 +657,9 @@
     alpha(offline,smooth(1450,1490,pos))
     type(continued,ux[2],(pos-1480)/305)
     const step=pos<870?0:pos<1230?1:2
-    alpha(head,1-exit)
     const message=messages[pos<725?0:step+1]
     if(head.textContent!==message)head.textContent=message
-    studio.dataset.desk=String(step)
-    const bloom=smooth(0,16,frame)*(1-smooth(18,41,frame))
-    deskLight.style.setProperty('--floor',String(bloom))
-    alpha(deskLight,(1-smooth(26,46,frame))*(.54+.46*bloom))
-    alpha(foot,.15+.85*bloom)
+    if(studio.dataset.desk!==String(step))studio.dataset.desk=String(step)
   }
 
   function setVisibility(v,frame,endFade){
@@ -660,7 +673,6 @@
       book.inert=!visible
 
     }
-    showCode(v)
     const pi=[9260,9640,10020].filter(stop=>v>=stop).length
     if(v>8050&&pi!==lastPhone){
       showFeature(tools[pi].dataset.view)
@@ -684,16 +696,58 @@
     css(detail,'transform','translateY('+px((1-labels)*12)+')')
     css(caption,'transform','translate(-50%,-50%) translateY('+px((1-titleIn)*15-(1-titleOut)*24)+')')
   }
+  // Keep one decoded screenshot for the header, composer and closed-lid transition.
+  // Stream the same Python source used in the copy dialog into a clipped viewport.
+  const liveCode=part(panel.querySelector('.app-window'),'live-code')
+  liveCode.setAttribute('aria-hidden','true')
+  const log=part(liveCode,'live-log')
+  const request=ui('用 Python 读取 holdings.csv，按行业汇总权重，列出前三名。','Read holdings.csv in Python. Show the three sectors with the largest weights.')
+  const question=part(log,'sent')
+  const answer=part(log,'code-answer')
+  part(answer,'who',mark+'Qwen3.5 0.8B')
+  const block=part(answer,'python')
+  const sourceText=scriptText.textContent
+  const split=[0,sourceText.indexOf('    totals'),sourceText.lastIndexOf('\n#')+1,sourceText.length]
+  const offsetAt=split.map(n=>sourceText.slice(0,n).split('\n').length-1)
+  function writeCode(v){
+    showCode(v)
+    const send=smooth(2100,2380,v)
+    alpha(question,smooth(1070,1170,v)*(1-smooth(4280,4670,v)))
+    type(question,request,(v-1090)/1030)
+    css(question,'transform','translateY('+px(245*(1-send))+')')
+    alpha(answer,smooth(2300,2440,v))
+    const i=v<3340?0:v<4240?1:2
+    const t=clamp01((v-stages[i+1])/(stages[i+2]-stages[i+1]-38))
+    const chars=Math.round(mix(split[i],split[i+1],t))
+    if(block.textContent.length!==chars)block.textContent=sourceText.slice(0,chars)
+    const lines=mix(offsetAt[i],offsetAt[i+1],t)
+    css(log,'transform','translate3d(0,'+px(-Math.max(0,lines*31.7-338))+',0)')
+    alpha(liveCode,1-smooth(4850,4940,v))
+  }
+  let priorV=-1, lastStory=-1
   function paint(pos){
+    // No moving camera or hardware while the desktop conversation types.
+    if(lastPos===0&&pos>=430&&pos<=1740&&lastStory>=430&&lastStory<=1740){
+      desktopStory(pos,0)
+      lastStory=pos
+      return
+    }
     const v=Math.max(0,pos-lead)
+    const prev=priorV
+    priorV=v
+    // Once the camera locks, touch only the code display. No matrix, focus,
+    // plate selection or hidden scene work until the next camera movement.
+    if(lastPos<0||(v!==prev&&(v<4950||prev<4950)))writeCode(v)
+    if(v>=1560&&v<=4900&&prev>=1560&&prev<=4900&&lastPos>=0)return
     // First move back from the Studio Display. Keep the notebook still for all four chapters.
     // After a full closure, lift the camera, set down the phone, pause, move overhead.
     const first=smooth(260,1560,v),second=smooth(4900,6200,v)
     const goal=(first+second)*60+42*smooth(6200,7240,v)+30*smooth(7520,8360,v)
     const frame=choose(goal)
     facing=frame
-    desktopStory(pos,frame)
-    setCase(frame)
+    if(pos<lead+1500||lastStory<lead+1500||lastPos<0)desktopStory(pos,frame)
+    lastStory=pos
+    if(frame>60||lastBody>0||lastPos<0)setCase(frame)
     const shift=smooth(260,1040,v)*(1-smooth(4900,5680,v))
     const opening=smooth(260,1040,v)
     const leaving=frame===192||v>8610||reels[1].failed?smooth(8450,8620,v):0
@@ -722,14 +776,14 @@
     css(rig,'transform','translate3d('+px(tx)+','+px(ty)+',0) scale('+zoom+')')
     alpha(rig,1-leaving)
     const info=frame>60?plates[frame-60]:null
-    const back=figure(Math.min(frame,120),0)
+
     const front=info?info.uv:figure(frame,1)
-    const focus=smooth(4,58,frame)
-    const soften=1-smooth(36,60,frame)
+    const focus=smooth(6,53,frame)
     const present=frame>=7
-    alpha(book,mobile?smooth(8,19,frame):1)
-    css(monitor,'visibility',frame>96?'hidden':'visible')
-    if(frame<=96){
+    alpha(book,smooth(7,22,frame))
+    css(monitor,'visibility',frame>=53?'hidden':'visible')
+    if(frame<53){
+      const back=figure(frame,0)
       // Counteract the foreground camera push. A distant display recedes
       // before the notebook comes into focus, without a scale jump at the cut.
       const retreat=smooth(0,49,frame)
@@ -739,7 +793,7 @@
       const x=n=>720+(n-720)*k+pan
       const y=n=>450+(n-450)*k+correction
       pin(monitor,[x(back[0]),y(back[1]),back[2]*k,x(back[3]),y(back[4]),back[5]*k],1600,900)
-      css(monitor,'filter',frame<.2?'none':'blur('+(focus*31).toFixed(2)+'px) brightness('+(1-smooth(13,40,frame)*.735-focus*.19).toFixed(4)+')')
+      alpha(monitor,1-focus)
     }
     alpha(lamp,(.03+.92*smooth(15,55,frame))*(1-smooth(98,121,frame)*.57)*(1-.79*smooth(120,181,frame)))
     css(shadow,'transform','translateY('+px((info?info.foot:front[4]+.43*front[5])-77)+')')
@@ -747,16 +801,23 @@
     css(book,'visibility',present&&frame<=60?'visible':'hidden')
     if(present&&frame<=60){
       pin(book,front,1512,985)
-      css(book,'filter',soften>.016?'blur('+(soften*9).toFixed(2)+'px)':'none')
     }
-    setVisibility(v,frame,leaving)
-    studio.dataset.pose=String(Math.round(frame))
-    studio.dataset.section=v<1170?'desktop':v<5120?'coding':v<6200?'hinge':v<8610?'placement':'mobile'
+    if(v>0||prev>0||lastPos<0)setVisibility(v,frame,leaving)
+    const pose=String(Math.round(frame))
+    if(studio.dataset.pose!==pose)studio.dataset.pose=pose
+    const section=v<1170?'desktop':v<5120?'coding':v<6200?'hinge':v<8610?'placement':'mobile'
+    if(studio.dataset.section!==section)studio.dataset.section=section
     lastPos=v
   }
 
 
-  function draw(){
+  // Interpolate isolated wheel steps, but keep continuous trackpad/touch
+  // input close to the native position. Anchors and explicit seeks snap.
+  let cursor=NaN,target=NaN,updated=0,changed=0,coarse=false,origin=0
+  function resetMotion(){cursor=target=NaN;changed=updated=0}
+  studio.addEventListener('studio-seek',resetMotion)
+  window.addEventListener('hashchange',resetMotion)
+  function draw(now=performance.now()){
     schedule=0
     if(!live)return
     const box=studio.getBoundingClientRect()
@@ -771,7 +832,27 @@
     if(!shown&&!lastVisible&&lastPos>-9e5)return
     lastVisible=shown
     const v=Math.max(0,Math.min(travel,(inset-box.top)/ratio))
-    paint(v)
+    const jump=!Number.isFinite(cursor)||!shown||v===0||v===travel||Math.abs(v-target)>380
+    if(v!==target){
+      coarse=now-changed>35
+      origin=cursor
+      changed=now
+      target=v
+    }
+    if(jump){cursor=v;coarse=false}
+    else if(coarse){
+      // Traverse isolated mouse ticks evenly enough to expose the hinge poses.
+      const t=clamp01((now-changed+12)/112)
+      cursor=mix(origin,target,1.3*t-.3*t*t)
+      if(t===1)cursor=target
+    }else{
+      const dt=Math.min(34,Math.max(1,now-updated))
+      cursor+= (target-cursor)*(1-Math.exp(-dt/13))
+      if(Math.abs(target-cursor)<.35||now-changed>120)cursor=target
+    }
+    updated=now
+    if(cursor!==target)next()
+    paint(cursor)
   }
   function clearPosition(){
     if(!live)return
@@ -788,7 +869,8 @@
     lastBody=0
     lastCoding=null
     lastPhone=-1
-    lastCode=-1
+    shownState=-1
+    showCode(2400)
     for(const attr of ['live','near','column','pose','section'])delete studio.dataset[attr]
     introApp.removeAttribute('style')
     deskLight.removeAttribute('style')
@@ -800,6 +882,7 @@
   probe.setAttribute('aria-hidden','true')
   document.body.appendChild(probe)
   function layout(){
+    styles=new WeakMap()
     const start=studio.getBoundingClientRect()
     const prior=live?Math.max(0,Math.min(travel,(inset-start.top)/ratio)):null
     sw=document.documentElement.clientWidth
@@ -835,6 +918,7 @@
       if(Math.abs(delta)>.8)window.scrollBy({top:delta,behavior:'instant'})
     }
     lastPos=-1e6
+    resetMotion()
     draw()
     updateOnFrame()
   }
@@ -854,7 +938,7 @@
     })
   })
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)purge(true)
+    if(document.hidden){resetMotion();purge(true)}
     else if(live)next()
   })
   layout()

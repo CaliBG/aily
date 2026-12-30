@@ -93,8 +93,8 @@ function updateNavigation(){
   const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2
   const idx=bottom?sections.length-1:sections.reduce((n,section,i)=>section.getBoundingClientRect().top<=innerHeight*.34?i:n,-1)
   links.forEach((a,i)=>{
-    if(i===idx)a.setAttribute('aria-current','location')
-    else a.removeAttribute('aria-current')
+    if(i===idx){if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location')}
+    else if(a.hasAttribute('aria-current'))a.removeAttribute('aria-current')
   })
 }
 function updateOnFrame(){if(!scrollFrame) scrollFrame=requestAnimationFrame(updateNavigation)}
@@ -191,17 +191,18 @@ const clamp01=v=>Math.min(1,Math.max(0,v))
 function ease(t){const x=clamp01(t);return x*x*(3-2*x)}
 
 const coding=q('#coding')
+const codeStage=coding.closest(".studio")
 const stages=[1050,2440,3340,4240,4890]
 let visibleStep=-1,shownState=-1
 const states=Array.from({length:16},(_,i)=>'assets/stage/step-'+ui('zh','en')+i+'.webp')
 function showCode(pos){
-  const i=stages.slice(1,4).filter(v=>v<=pos).length
+  const i=pos<stages[1]?0:pos<stages[2]?1:pos<stages[3]?2:3
   if(visibleStep!==i){
     steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
     stepNote.textContent=steps[i].querySelector('span').textContent
     visibleStep=i
   }
-  const m=i*4+Math.round(3*clamp01((pos-stages[i])/(stages[i+1]-stages[i])))
+  const m=codeStage.hasAttribute('data-live')?15:i*4+Math.round(3*clamp01((pos-stages[i])/(stages[i+1]-stages[i])))
   if(m===shownState)return
   shownState=m
   coding.src=states[m]
@@ -211,6 +212,7 @@ steps.forEach((button,i)=>button.onclick=()=>{
   const area=q('.studio')
   const pos=stages[i+1]-40
   if(!area.hasAttribute('data-live'))return showCode(pos)
+  area.dispatchEvent(new Event('studio-seek'))
   const top=scrollY+area.getBoundingClientRect().top-parseFloat(area.style.getPropertyValue('--head'))
   scrollTo({top:top+(pos+1880)*parseFloat(area.style.getPropertyValue('--travel'))/12340,behavior:'instant'})
 })
