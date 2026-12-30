@@ -2,7 +2,7 @@
    This module runs after app.js. It never captures the wheel or touch gestures. */
 ;(() => {
   'use strict'
-  const studio=q('.studio'), stage=q('.studio-stage'), rig=q('.camera')
+  const studio=q('.studio'), rig=q('.camera')
   const space=q('.camera-space'), lamp=q('.pool'), shadow=q('.laptop-shadow')
   const monitor=q('.monitor-plane'), book=q('.book-plane'), panel=q('.panel')
   const shell=q('.open-case'), canvas=q('.fold'), ctx=canvas.getContext('2d')
@@ -627,8 +627,6 @@
     alpha(draft,typing)
     alpha(send,typing)
   }
-  const head=part(stage,'display-head')
-  const messages=ui(['在同一段对话里，接着问。','云端回答中断了。','换到已下载的本地模型。','接上刚才的例子，继续回答。'],['One chat, online or off.','The cloud reply stops.','Switch to a downloaded model.','The example continues offline.'])
   function type(el,text,fraction){
     const end=Math.floor(text.length*clamp01(fraction))
     if(el.textContent.length!==end)el.textContent=text.slice(0,end)
@@ -638,7 +636,6 @@
     if(frame||lastPos!==0)deskLight.style.setProperty('--floor',String(bloom))
     alpha(deskLight,(1-smooth(26,46,frame))*(.54+.46*bloom))
     alpha(foot,.15+.85*bloom)
-    alpha(head,1-smooth(lead+170,lead+600,pos))
     if(pos>=lead&&lastStory>=lead&&lastPos>=0)return
     const enter=smooth(55,380,pos)
     const lose=smooth(730,820,pos),pick=smooth(957,1010,pos)*(1-smooth(1160,1210,pos))
@@ -656,10 +653,6 @@
     alpha(follow,resume)
     alpha(offline,smooth(1450,1490,pos))
     type(continued,ux[2],(pos-1480)/305)
-    const step=pos<870?0:pos<1230?1:2
-    const message=messages[pos<725?0:step+1]
-    if(head.textContent!==message)head.textContent=message
-    if(studio.dataset.desk!==String(step))studio.dataset.desk=String(step)
   }
 
   function setVisibility(v,frame,endFade){

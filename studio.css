@@ -316,8 +316,6 @@ body:not(.legal) [data-column] :is(.code-scene,.phone-scene) .scene-name h2{font
 .chat-stage{background:linear-gradient(#fff 65%,#f2f7ff 85%,#e0edff)}
 .chat-stage .second .who{margin-top:10px}
 .net-state{margin-top:10px}
-.display-head{display:none}
-[data-column] .display-head{display:block;position:absolute;left:6%;top:8%;width:88%;font:500 clamp(21px,5.6vw,34px)/1.25 -apple-system,sans-serif;letter-spacing:-.035em;text-align:center;text-wrap:balance;color:#f3f5ff;pointer-events:none}
 .cs-picker div {white-space:nowrap}
 .cs-picker.choosing div:last-child {background:#2964e9;color:white}
 .demo-pointer,.demo-send,.demo-draft {position:absolute;pointer-events:none;opacity:0}
